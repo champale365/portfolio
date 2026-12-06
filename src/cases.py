@@ -9,22 +9,19 @@ CASES=[
  dict(slug='jeep',key='jeep',name='Jeep',line='Mars Rover, and a few years of very good cars.',tag='Film · Print',hero='jeep-1.jpg',film=('318806313',540,360,'Mars Rover, the Jeep commercial'),
   body=['I’m a car buff. I was lucky enough to work on Jeep for a few years at BBDO Detroit. Jeep was and still is one of the best car brands ever. We had the pleasure of shooting a few spots with Michael Bay. He gave us some of the footage from Armageddon and even flipped an 18-wheeler for us. Good times.'],
   meta=[('Role','Associate Creative Director'),('Agency','BBDO Detroit')],films=[('Watch Mars Rover with sound',V+'318806313'),('Watch Murphy’s Law',V+'319094465')],gallery=['jeep-1.jpg','jeep-2.jpg','jeep-3.jpg','jeep-4.jpg','jeep-5.jpg'],gclass=''),
- dict(slug='second-nature',key='camelot',name='Second Nature',line='Leading brand and creative at a PE-backed company.',tag='Executive leadership · In-house',hero='sn-4.jpg',
-  body=['Second Nature is a private-equity-backed property technology company serving property managers across the country.',
-        'As Executive Creative Director, I owned the brand and everything the company said in public, through a period when it grew from a set of products into a platform.',
-        '## Repositioning the company',
-        'I worked with the founder and the C-suite to reposition Second Nature from a product suite to a single platform. That meant one brand narrative and one visual system, built so every team could use them without rewriting them.',
-        'It also meant changing how the company sold. We moved from sales-led messaging to messaging built on the product and its value to property managers and owners.',
-        '## Building the studio',
-        'I built and led the in-house agency and production studio: designers, writers, illustrators, videographers, motion artists, and photographers. It carried the company’s campaigns from concept through production, and managed outside agencies where they were the better choice.',
-        'I put in the intake and prioritization systems that let a small team handle a high volume of work without losing speed or accountability.',
-        '## Working with leadership',
-        'I was a senior communications partner to the VP and C-suite team. That covered corporate messaging and executive presentations, plus the sales materials that turned strategy into something a customer would believe.',
-        'As the organization changed and products were added, my job was to keep the brand consistent while the company moved around it.',
-        '## Staying close to the work',
-        'I stayed hands-on in concepting and art direction throughout. Camelot, the film on this page, came out of that studio.',
-        'The company’s promise is a triple win for residents, property managers, and owners. The brand had to make that promise clear to all three.'],
-  meta=[('Role','Executive Creative Director'),('Tenure','March 2020 to January 2026'),('Company','PE-backed property technology, Raleigh'),('Worked with','Founder and C-suite'),('Led','In-house agency and production studio')],films=[('Watch Camelot',V+'693107508')],gallery=['sn-loop.mp4','sn-1.jpg','sn-2.jpg','sn-3.jpg'],gclass=''),
+ dict(slug='second-nature',key='camelot',name='Second Nature',line='I built the creative team that helped it grow beyond air filters.',tag='Executive leadership · In-house',film=('693107508',1920,1080,'Camelot, a brand film from the in-house team'),
+  body=['When I joined in 2020, Second Nature was best known for delivering air filters on subscription. Its property management business was growing, and it needed a brand that could explain what it offered beyond the filter in the box.',
+        'As Executive Creative Director, I built and led the in-house creative team. We gave Second Nature’s property management business an identity distinct from FilterEasy, partnered with Blend to launch a dedicated HubSpot site, and turned the Resident Benefits Package into a story the sales team could tell.',
+        'We carried that story into sales materials, films, and national industry events, and supported the launch of the Resident Experience Platform in 2025.'],
+  meta=[('Role','Executive Creative Director'),('Tenure','March 2020 to January 2026'),('Company','Property technology, Raleigh'),('Led','In-house creative team'),('Website partner','Blend, on HubSpot')],
+  films=[('Blend case study','https://www.blendb2b.com/work/second-nature'),('The 2025 platform launch','https://www.secondnature.com/blog/introducing-resident-experience-platform'),('Watch Camelot',V+'693107508')],
+  blocks=[dict(kind='img',file='sn-site.jpg',label='The website',caption='The dedicated HubSpot site for the property management business, built with Blend.'),
+          dict(kind='img',file='sn-brand.jpg',label='The identity',caption='Logo, mark, type and color for the property management brand.'),
+          dict(kind='film',file='sn-manifesto.mp4',label='NARPM 2024 manifesto film',caption='The manifesto film for the 2024 NARPM Nationals.')],
+  stats=dict(label='Results',items=[('2,500+','Property managers served. Company scale, as Second Nature reported in January 2026.'),('401','VIP registrations at 2024 NARPM Nationals'),('226','Sales-accepted leads at 2024 NARPM Nationals')],
+        note='The first number is company scale. The NARPM results come from a cross-functional activation led by Event Marketing. My team made the on-site creative.',
+        source=('Source','https://www.secondnature.com/blog/what-is-a-resident-benefits-package')),
+  gallery=[],gclass=''),
  dict(slug='state-farm',key='statefarm',name='State Farm',line='NFL sponsorship work for DDB.',tag='Campaign · Sponsorship',hero='sf-1.jpg',
   body=['State Farm is a major sponsor of the NFL. Why? Because football is awesome.'],
   meta=[('Role','Creative Director'),('Agency','DDB'),('Credits','Alex Zamiar, Art Director. Jonathan Richman, Copywriter. John Siebert, GCD. Liat Ebersohl, Producer.')],films=[('Watch film one',V+'85062379'),('Watch film two',V+'85062233')],gallery=['sf-loop.webp'],gclass='one'),
@@ -137,6 +134,7 @@ def case_html(c,i,bar):
     for b in c.get('blocks',[]):
         if b['kind']=='video': m=f'<video src="img/{b["file"]}" poster="img/{b["file"][:-4]}-poster.jpg" loop muted playsinline preload="none" aria-label="{b["label"]}"></video>'
         elif b['kind']=='strip': m='<div class="strip">'+''.join(f'<img src="img/{f}" alt="{b["label"]}, frame {n+1}" loading="lazy">' for n,f in enumerate(b['files']))+'</div>'
+        elif b['kind']=='film': m=f'<video src="img/{b["file"]}" poster="img/{b["file"][:-4]}-poster.jpg" controls playsinline preload="none" aria-label="{b["label"]}"></video>'
         else: m=f'<img src="img/{b["file"]}" alt="{b["label"]}" loading="lazy">'
         blocks+=f'<figure class="xblock xb-{b["kind"]}"><p class="xlabel">{b["label"]}</p>{m}<figcaption>{b["caption"]}</figcaption></figure>'
     st=c.get('stats'); stats=''
