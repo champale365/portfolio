@@ -47,6 +47,27 @@ CASES=[
         'The job turns out to be the same one. Set the bar, and say no to the work that isn’t there yet.',
         'Pocket Agency started as a question about who gets good advertising. It became a product. It is live and still getting better.'],
   meta=[('Role','Founder'),('Company','Paladin House'),('Built with','Claude, ChatGPT'),('Stack','GitHub, Railway, PostgreSQL')],films=[],gallery=[],gclass='',side='pocket-1.jpg',link=('Visit thepocketagency.com','https://www.thepocketagency.com/')),
+ dict(slug='choose-new-jersey',key=None,name='Choose New Jersey',line='Put New Jersey on the shortlist.',tag='Life sciences · Digital · Print',
+  hero='cnj-hero.jpg',heroalt='Choose New Jersey life sciences banner: With over 4,500 life sciences companies',
+  body=['## The challenge',
+        'New Jersey had the talent, research institutions and access to global markets that companies look for. The problem was timing. Business leaders weren’t putting the state on their shortlist early enough.',
+        'Digital Pulp’s This Is New Jersey platform gave the state one confident way to make its case across industries. Life sciences needed a sharper pitch of its own.',
+        '## The work',
+        'We turned the broad platform into a specific case for life sciences. Consideration ads made the state’s lab space and research talent tangible. Conversion ads used real relocation stories to give decision-makers a reason to act.',
+        '## My role',
+        'I consulted for Digital Pulp and led the creative work on the Choose New Jersey account, with a team of four. Digital Pulp created the This Is New Jersey platform and ran the wider program, including media buying and CRM.'],
+  meta=[('Credit','Choose New Jersey, via Digital Pulp'),('Role','Creative lead, consulting for Digital Pulp'),('Scope','Life sciences display and LinkedIn')],films=[],
+  blocks=[dict(kind='video',file='cnj-microbe.mp4',label='Consideration · 970 x 250 display',
+               caption='Fact-led banners made the state’s life sciences strength concrete. This one goes from 4,500 companies to New Jersey’s official state microbe. Shown here as the approved frames in sequence.'),
+          dict(kind='strip',files=['cnj-enzene-1.jpg','cnj-enzene-2.jpg','cnj-enzene-3.jpg','cnj-enzene-4.jpg'],label='Conversion · 250 x 250 display',
+               caption='Conversion ads named companies that had already made the move. This one tells Enzene’s story, with Choose New Jersey supporting the relocation every step of the way.'),
+          dict(kind='img',file='cnj-fortune.jpg',label='From the same account · Fortune print spread',
+               caption='The This Is New Jersey platform at work in print, introducing New Jersey to global business readers as The World’s State.')],
+  stats=dict(label='Overall program results, reported by Digital Pulp',
+             items=[('760M+','Digital impressions'),('3,000+','Business contacts generated'),('~10×','Growth in qualified leads')],
+             note='These cover the full This Is New Jersey program across industries. They are not life sciences results, and they are not mine alone.',
+             source=('Digital Pulp case study','https://www.digitalpulp.com/work/choose-new-jersey-0')),
+  gallery=[],gclass=''),
  dict(slug='tepper',key='tepper',name='Carnegie Mellon: Tepper School',line='A brand vision for the business school.',tag='Brand · Anthem film',hero='tepper-loop.mp4',
   body=['The Tepper School of Business at Carnegie Mellon wanted to update their image.','They asked us to create a modern, exciting vision of what their brand could mean for a next generation of leaders. This is what we delivered.'],
   meta=[('Client','Tepper School of Business, Carnegie Mellon University')],films=[('Watch the film',V+'601354341')],gallery=[],gclass=''),
@@ -99,7 +120,7 @@ CASES=[
 ARROW='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def case_html(c,i,bar):
     prev=CASES[(i-1)%len(CASES)]; nxt=CASES[(i+1)%len(CASES)]
-    hero=f'<div class="hero-media"><img src="img/{c["hero"]}" alt="{c["name"]}" loading="lazy"></div>' if c.get('hero') else ''
+    hero=f'<div class="hero-media"><img src="img/{c["hero"]}" alt="{c.get("heroalt",c["name"])}" loading="lazy"></div>' if c.get('hero') else ''
     if c.get('hero','') and c['hero'].endswith('.mp4'):   # a silent looping clip of our own: starts when the page opens
         hero=f'<div class="hero-media"><video src="img/{c["hero"]}" poster="img/{c["hero"][:-4]}-poster.jpg" loop muted playsinline preload="none" aria-label="{c["name"]}"></video></div>'
     if c.get('film'):   # (vimeo id, width, height, label): the film plays muted on a loop as the hero. The player is only created while the page is open.
@@ -113,6 +134,17 @@ def case_html(c,i,bar):
     side=f'<div class="side-media"><img src="img/{c["side"]}" alt="{c["name"]}" loading="lazy"></div>' if c.get('side') else ''
     gal=''.join((f'<video src="img/{g.lstrip("*")}" poster="img/{g.lstrip("*")[:-4]}-poster.jpg" loop muted playsinline preload="none" aria-label="{c["name"]}, film {n+1}"></video>' if g.endswith('.mp4') else f'<img{" class=\"wide\"" if g.startswith("*") else ""} src="img/{g.lstrip("*")}" alt="{c["name"]}, image {n+1}" loading="lazy">') for n,g in enumerate(c['gallery']))  # a leading * makes an image span the full row
     gal=f'<div class="gallery {c["gclass"]}">{gal}</div>' if gal else ''
+    blocks=''   # optional labelled executions with captions, shown after the copy
+    for b in c.get('blocks',[]):
+        if b['kind']=='video': m=f'<video src="img/{b["file"]}" poster="img/{b["file"][:-4]}-poster.jpg" loop muted playsinline preload="none" aria-label="{b["label"]}"></video>'
+        elif b['kind']=='strip': m='<div class="strip">'+''.join(f'<img src="img/{f}" alt="{b["label"]}, frame {n+1}" loading="lazy">' for n,f in enumerate(b['files']))+'</div>'
+        else: m=f'<img src="img/{b["file"]}" alt="{b["label"]}" loading="lazy">'
+        blocks+=f'<figure class="xblock xb-{b["kind"]}"><p class="xlabel">{b["label"]}</p>{m}<figcaption>{b["caption"]}</figcaption></figure>'
+    st=c.get('stats'); stats=''
+    if st:
+        items=''.join(f'<div><b>{n}</b><span>{t}</span></div>' for n,t in st['items'])
+        src=f' <a href="{st["source"][1]}">{st["source"][0]}</a>' if st.get('source') else ''
+        stats=f'<section class="stats" aria-label="{st["label"]}"><p class="xlabel">{st["label"]}</p><div class="nums">{items}</div><p class="note">{st["note"]}{src}</p></section>'
     return f'''<div id="v-{c["slug"]}" class="view sub" hidden>
 {bar}
 <article class="case">
@@ -121,7 +153,7 @@ def case_html(c,i,bar):
   <h1 class="headline flow">{c["name"]}. <span>{c["line"]}</span></h1>
   {hero}
   <div class="cols"><div class="body">{body}</div><aside class="meta"><dl>{meta}</dl>{films}{side}</aside></div>
-  {gal}
+  {blocks}{gal}{stats}
   <nav class="pager" aria-label="More work"><a href="#{prev["slug"]}"><small>Previous</small>{prev["name"]}</a><a class="nx" href="#{nxt["slug"]}"><small>Next</small>{nxt["name"]}</a></nav>
 </article>
 </div>'''

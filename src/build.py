@@ -50,7 +50,8 @@ orbs='\n'.join(card(c,i) for i,c in enumerate(cards))
 desc={'samsung':'Galaxy S III launch in Times Square','jeep':'Film, BBDO Detroit','camelot':'In-house agency and production studio','statefarm':'NFL sponsorship, DDB',
  'adlandgigs':'AI-assisted job digest for ad people','pocket':'AI marketing service for small businesses','tepper':'Brand vision for Carnegie Mellon\'s business school',
  'crackerbarrel':'Campfire Meals relaunch','tusk':'','sony':'Launch of Sony\'s first digital SLR, Bagby','filtereasy':'Brand refresh, WMH','jimbeam':'Bourbon with honey campaign, Proof'}
-extra=[('DePaul University','Branding campaign','#depaul'),
+extra=[('Choose New Jersey','Life sciences campaign, Digital Pulp','#choose-new-jersey'),
+ ('DePaul University','Branding campaign','#depaul'),
  ('Princeton University','Branding and annual giving campaign, Digital Pulp','#princeton'),
  ('TransUnion','Rebrand and website overhaul, Avenue','#transunion'),
  ('Equal','Rebrand for the 80-year-old sweetener','#equal'),
