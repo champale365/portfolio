@@ -14,10 +14,11 @@ CASES=[
         'As Executive Creative Director, I built and led the in-house creative team. We gave Second Nature’s property management business an identity distinct from FilterEasy, partnered with Blend to launch a dedicated HubSpot site, and turned the Resident Benefits Package into a story the sales team could tell.',
         'We carried that story into sales materials, films, and national industry events, and supported the launch of the Resident Experience Platform in 2025.'],
   meta=[('Role','Executive Creative Director'),('Tenure','March 2020 to January 2026'),('Company','Property technology, Raleigh'),('Led','In-house creative team'),('Website partner','Blend, on HubSpot')],
-  films=[('Blend case study','https://www.blendb2b.com/work/second-nature'),('The 2025 platform launch','https://www.secondnature.com/blog/introducing-resident-experience-platform'),('Watch Camelot',V+'693107508')],
+  films=[('Blend case study','https://www.blendb2b.com/work/second-nature'),('The 2025 platform launch','https://www.secondnature.com/blog/introducing-resident-experience-platform'),('Watch Camelot',V+'693107508'),('Watch Manage This!','https://www.secondnature.com/series/manage-this')],
   blocks=[dict(kind='img',file='sn-site.jpg',label='The website',caption='The dedicated HubSpot site for the property management business, built with Blend.'),
           dict(kind='img',file='sn-brand.jpg',label='The identity',caption='Logo, mark, type and color for the property management brand.'),
-          dict(kind='film',file='sn-manifesto.mp4',label='NARPM 2024 manifesto film',caption='The manifesto film for the 2024 NARPM Nationals.')],
+          dict(kind='film',file='sn-manifesto.mp4',label='NARPM 2024 manifesto film',caption='The manifesto film for the 2024 NARPM Nationals.'),
+          dict(kind='wistia',id='a3h7tlt1o8',label='Manage This! original series',caption='A video series for property managers. Each guest answers questions about their business while getting through an obstacle course. I led it from the concept through the shoot, including finding the production vendors.')],
   stats=dict(label='Results',items=[('2,500+','Property managers served. Company scale, as Second Nature reported in January 2026.'),('401','VIP registrations at 2024 NARPM Nationals'),('226','Sales-accepted leads at 2024 NARPM Nationals')],
         note='The first number is company scale. The NARPM results come from a cross-functional activation led by Event Marketing. My team made the on-site creative.',
         source=('Source','https://www.secondnature.com/blog/what-is-a-resident-benefits-package')),
@@ -133,6 +134,7 @@ def case_html(c,i,bar):
     blocks=''   # optional labelled executions with captions, shown after the copy
     for b in c.get('blocks',[]):
         if b['kind']=='video': m=f'<video src="img/{b["file"]}" poster="img/{b["file"][:-4]}-poster.jpg" loop muted playsinline preload="none" aria-label="{b["label"]}"></video>'
+        elif b['kind']=='wistia': m=f'<div class="embed"><iframe src="https://fast.wistia.net/embed/iframe/{b["id"]}?videoFoam=true" title="{b["label"]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
         elif b['kind']=='strip': m='<div class="strip">'+''.join(f'<img src="img/{f}" alt="{b["label"]}, frame {n+1}" loading="lazy">' for n,f in enumerate(b['files']))+'</div>'
         elif b['kind']=='film': m=f'<video src="img/{b["file"]}" poster="img/{b["file"][:-4]}-poster.jpg" controls playsinline preload="none" aria-label="{b["label"]}"></video>'
         else: m=f'<img src="img/{b["file"]}" alt="{b["label"]}" loading="lazy">'
