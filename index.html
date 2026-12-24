@@ -1,852 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>David Shih, creative leader and author</title>
-<meta name="description" content="David Shih. Executive Creative Director and author. Selected work for Samsung, Jeep, State Farm, Sony, and others.">
-<meta property="og:title" content="David Shih, creative leader and author">
-<meta property="og:description" content="Executive Creative Director solving business problems with ideas and elbow grease.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.davidvshih.com/">
-<meta property="og:image" content="https://www.davidvshih.com/img/home/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="David Shih. Executive Creative Director and author. Selected work for Jeep, State Farm, Samsung, Sony, and others.">
+<link rel="canonical" href="https://www.davidvshih.com/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#d2d2d1">
+<meta property="og:title" content="David Shih, creative leader and author"><meta property="og:description" content="Within chaos lives an idea. You just need to see differently.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.davidvshih.com/"><meta property="og:image" content="https://www.davidvshih.com/media/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<noscript><style>html,html.locked,html.locked body{overflow:auto}main{opacity:1}.world,#birds,#line{display:none}.case[hidden],.cv[hidden]{display:block}</style></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap">
 <style>
-:root{
-  /* layout: one-screen white hero, David in profile against the left edge and sharp to the fold, tiles on a half shell in front of and behind his head, black band below */
-  --bg:#f15a0a; --ink:#0b0b0d; --soft:#3d1803; --rule:rgba(11,11,13,.28); --accent:#0b0b0d; --navy:#ffffff; --signal:#f15a0a; --pop:#ffffff;
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  color-scheme:light;
-}
+@font-face{font-family:Literata;src:url(media/literata.woff2) format('woff2');font-weight:200 900}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.hero{position:relative;height:100%;min-height:520px}
-.pitch{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);z-index:55;width:min(34vw,540px)}
-.proof{font-family:"Poppins",var(--display);font-weight:500;font-size:clamp(14px,1.2vw,18px);line-height:1.45;max-width:34ch;margin:1.1em 0 0;text-wrap:balance}
-.pitch .cta{margin:1.3em 0 0 !important}
-.headline{margin:0;font-family:"Poppins",var(--display);font-weight:700;font-size:clamp(22px,2.65vw,41px);line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance}
-.headline span{display:block;color:var(--navy);margin-top:0}
-.who{display:flex;flex-direction:column;gap:2px}
-.tag{font-size:11.5px;letter-spacing:.02em;text-transform:none;color:var(--soft)}
-.stage{position:relative;height:100%;min-height:520px;overflow:hidden;background:var(--bg)}
-.bar{position:absolute;left:0;right:0;top:0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px clamp(16px,3vw,40px);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
-.bar nav{display:flex;gap:22px}
-.bar a{text-decoration:none}
-.bar a:hover{color:var(--accent)}
-.me{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:none}
-.david{position:absolute;left:0;bottom:0;height:74%;z-index:5;pointer-events:none}
-.david img{display:block;height:100%;width:auto}
-.cloud{list-style:none;margin:0;padding:0;position:absolute;inset:0}
-.orb{position:absolute;left:0;top:0;width:150px;font-size:9px;transform:translate(-999px,-999px)}
-.tile{position:relative;display:block;border-radius:6px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.92),6px 14px 20px rgba(60,18,0,.5),1px 2px 4px rgba(60,18,0,.35);transition:box-shadow .28s ease;cursor:pointer;text-decoration:none;color:#fff}
-.media{position:relative;display:block;aspect-ratio:3/2;background:var(--ink)}
-.sq .media{aspect-ratio:1/1}
-.tall .media{aspect-ratio:3/4}
-.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.media img.scroller{object-position:50% 0;animation:pagescroll 18s ease-in-out infinite alternate}
-@keyframes pagescroll{0%,10%{object-position:50% 0}90%,100%{object-position:50% 100%}}
-@media (prefers-reduced-motion:reduce){.media img.scroller{animation:none}}
-.mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:5em;letter-spacing:-.03em}
-.info{display:block;max-height:0;overflow:hidden;padding:0 1em;transition:max-height .28s ease,padding .28s ease}
-.info .nm{display:block;font-family:"Poppins",var(--display);font-weight:700;font-size:1.2em;line-height:1.15}
-.info .ln{display:block;font-family:"Poppins",var(--display);font-weight:400;font-size:.95em;line-height:1.35;margin-top:.35em;color:rgba(255,255,255,.86)}
-.info .tg{display:block;font-family:"Poppins",var(--display);font-weight:700;font-size:.86em;letter-spacing:.07em;text-transform:uppercase;margin-top:.85em;padding-top:.7em;border-top:1px solid rgba(255,255,255,.28);color:#fff}
-.orb:hover .info,.orb:focus-within .info{max-height:14em;padding:.9em 1em 1em}
-.orb:hover .tile,.orb:focus-within .tile{box-shadow:0 0 0 1.5px #fff,10px 20px 30px rgba(60,18,0,.55),1px 2px 4px rgba(60,18,0,.3)}
-.band{background:var(--ink);color:#fff;padding:clamp(28px,5vw,60px) clamp(16px,4vw,48px)}
-.clients{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(20px,4vw,56px);font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.01em}
-.clients li.alt{color:var(--signal)}
-/* client band: one row, drifting right to left; the list is doubled so the loop has no seam */
-.band{padding-left:0;padding-right:0;overflow:hidden}
-.clients{flex-wrap:nowrap;gap:0;width:max-content;animation:drift 84s linear infinite}
-.clients li{white-space:nowrap;padding-right:clamp(28px,4vw,56px)}
-.band:hover .clients{animation-play-state:paused}
-@keyframes drift{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.clients{animation:none;flex-wrap:wrap;width:auto;padding:0 clamp(16px,4vw,48px);row-gap:6px}.clients li[aria-hidden]{display:none}}
-.clients a{color:inherit;text-decoration:none}
-.clients a:hover,.clients a:focus-visible{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:.08em}
-.index .t a{color:inherit;text-decoration:none}
-.index .t a:hover,.index .t a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-.rest{max-width:820px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(16px,4vw,48px) 72px}
-h2{font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--soft)}
-.index{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.index li{display:grid;grid-template-columns:36px minmax(160px,260px) 1fr auto;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
-.index .n{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
-.index .t{font-family:var(--display);font-weight:800;font-size:18px}
-.index .soon{color:var(--soft)}
-.index .d{color:var(--soft);font-size:13px}
-@media (max-width:700px){.index li{grid-template-columns:30px 1fr auto}.index .d{grid-column:2 / 4;grid-row:2}}
-.note{margin:26px 0 0;color:var(--soft);max-width:65ch}
-
-.view{display:block}
-.view[hidden]{display:none}
-#v-home{height:100%}
-.bar.static{position:static}
-.bar a.me{text-decoration:none;color:inherit}
-.headline.flow{max-width:17ch;font-size:clamp(28px,4.4vw,64px)}
-.sub p{font-family:"Poppins",var(--display);font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:60ch;margin:0 0 1.1em}
-.about{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:clamp(24px,5vw,80px);min-height:calc(100vh - 90px);align-items:center;padding:clamp(16px,3vw,40px) clamp(16px,4vw,64px) clamp(40px,7vw,96px)}
-.about .portrait{line-height:0;display:flex;justify-content:flex-end}
-.about .portrait img{display:block;width:100%;max-width:400px;height:auto;border:3px solid var(--frame,var(--ink));box-shadow:12px 12px 0 var(--frameshadow,var(--ink));transform:rotate(-2deg)}
-.about .copy{align-self:center}
-.about .lede{font-weight:500;margin-top:1.4em}
-.about .aside{border-left:4px solid var(--ink);padding-left:16px;font-weight:500}
-.about .aside b{color:var(--navy);font-weight:700}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8em !important}
-.cbtn{display:inline-flex;align-items:center;gap:.6em;font-family:"Poppins",var(--display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:12px 16px 12px 14px;border:2.5px solid var(--ink);border-radius:999px;transition:transform .16s ease,box-shadow .16s ease}
-.cbtn svg{width:18px;height:18px;flex:none}
-.cbtn .go{transition:transform .2s ease}
-.cbtn.mail{background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.cbtn.li{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--pop)}
-.cbtn .in{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:#fff;color:var(--ink);font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
-.cbtn:hover,.cbtn:focus-visible{transform:translate(3px,3px)}
-.cbtn.mail:hover,.cbtn.mail:focus-visible{box-shadow:2px 2px 0 var(--ink)}
-.cbtn.li:hover,.cbtn.li:focus-visible{box-shadow:2px 2px 0 var(--pop)}
-.cbtn:hover .go,.cbtn:focus-visible .go{transform:translate(3px,-3px)}
-.cta{gap:16px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-family:"Poppins",var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:13px 20px;border:2px solid var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:hover{background:#fff;color:var(--ink);border-color:#fff}
-.resume{max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) clamp(48px,8vw,96px)}
-.resume .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);margin-top:clamp(24px,4vw,48px)}
-.resume h2{font-family:"Poppins",var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.resume .facts h2:not(:first-child){margin-top:36px}
-.jobs{list-style:none;margin:0;padding:0}
-.jobs li{display:grid;grid-template-columns:118px 1fr;column-gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.jobs .yr{font-size:12px;grid-row:1 / 3;padding-top:3px;color:var(--soft);font-variant-numeric:tabular-nums}
-.jobs .co{font-family:"Poppins",var(--display);font-weight:700;font-size:17px}
-.jobs .ro{font-family:"Poppins",var(--display);font-size:14px;line-height:1.45}
-.resume .plain{font-size:15px;margin:0}
-@keyframes rise{from{transform:translateY(90px)}to{transform:none}}
-.case{max-width:1180px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(16px,4vw,48px) clamp(56px,8vw,110px)}
-.back{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin:0 0 22px;color:var(--soft)}
-.back:hover{text-decoration:underline}
-.kicker{font-family:"Poppins",var(--display) !important;font-weight:700;font-size:13px !important;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px !important;color:var(--soft)}
-.case .headline.flow{max-width:21ch}
-.hero-media{margin:clamp(26px,4vw,46px) 0 0;line-height:0}
-.hero-media.film{position:relative;line-height:0;background:var(--ink);border:3px solid var(--frame,var(--ink));box-shadow:12px 12px 0 var(--frameshadow,var(--ink))}
-.hero-media.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.hero-media video{display:block;width:100%;height:auto;border:3px solid var(--frame,var(--ink));box-shadow:12px 12px 0 var(--frameshadow,var(--ink))}
-.hero-media img{display:block;width:100%;height:auto;border:3px solid var(--frame,var(--ink));box-shadow:12px 12px 0 var(--frameshadow,var(--ink))}
-.case .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);margin-top:clamp(38px,5vw,66px)}
-.case .body p{font-size:clamp(16px,1.35vw,19px);max-width:62ch}
-.case .body h3{font-family:"Poppins",var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:2.2em 0 .7em;padding-top:1.1em;border-top:2px solid var(--frame,var(--ink));max-width:62ch}
-.meta dl{margin:0}
-.meta dt{font-family:"Poppins",var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:18px}
-.meta dt:first-child{margin-top:4px}
-.meta dd{margin:4px 0 0;font-family:"Poppins",var(--display);font-size:15px;line-height:1.45}
-.films{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:26px}
-.side-media{margin-top:28px;line-height:0}
-.side-media img{display:block;width:100%;max-width:380px;height:auto;border:3px solid var(--frame,var(--ink));box-shadow:10px 10px 0 var(--frameshadow,var(--ink))}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(38px,5vw,66px);align-items:start}
-.gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gallery.one{grid-template-columns:minmax(0,760px)}
-.gallery video{display:block;width:100%;height:auto;border:2px solid var(--frame,var(--ink))}
-.gallery img{display:block;width:100%;height:auto;border:2px solid var(--frame,var(--ink))}
-.gallery img.wide{grid-column:1 / -1}
-.pager{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(44px,6vw,84px);padding-top:22px;border-top:2px solid var(--frame,var(--ink))}
-.pager a{font-family:"Poppins",var(--display);font-weight:700;text-decoration:none;font-size:clamp(16px,1.8vw,22px)}
-.pager a:hover{text-decoration:underline}
-.pager .nx{text-align:right}
-.pager small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:400}
-.case>*{animation:rise .7s cubic-bezier(.16,.8,.24,1) both}
-.case>*:nth-child(3){animation-delay:.06s}
-.case>*:nth-child(4){animation-delay:.14s}
-.case>*:nth-child(5){animation-delay:.22s}
-.case>*:nth-child(6){animation-delay:.3s}
-.case>*:nth-child(n+7){animation-delay:.36s}
-@media (prefers-reduced-motion:reduce){.case>*{animation:none}}
-/* labelled executions and a compact results strip (used by case pages that define them) */
-.xblock{margin:clamp(44px,6vw,80px) 0 0}
-.xlabel{font-family:"Poppins",var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
-.xblock>img,.xblock>video{display:block;width:100%;height:auto;border:3px solid var(--frame,var(--ink));box-shadow:12px 12px 0 var(--frameshadow,var(--ink))}
-.xblock .embed{position:relative;aspect-ratio:16/9;background:#000}.xblock .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.xblock .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
-.xblock .strip img{display:block;width:100%;height:auto;border:2px solid var(--frame,var(--ink))}
-.xblock figcaption{font-family:"Poppins",var(--display);font-size:clamp(15px,1.2vw,17px);max-width:62ch;margin-top:18px}
-.stats{margin:clamp(52px,7vw,90px) 0 0;padding-top:22px;border-top:2px solid var(--frame,var(--ink))}
-.stats .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.stats b{display:block;font-family:"Poppins",var(--display);font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em}
-.stats span{display:block;font-family:"Poppins",var(--display);font-size:14px;margin-top:8px}
-.stats .note{font-size:14px;max-width:70ch;margin-top:20px;color:var(--soft)}
-.stats .note a{color:inherit}
-@media (max-width:600px){.xblock .strip{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .nums{grid-template-columns:1fr}}
-@media (max-width:820px){.case .cols{grid-template-columns:1fr}.gallery,.gallery.three{grid-template-columns:1fr}}
-
-#v-resume .headline,#v-resume .cta,#v-resume .summary,#v-resume .facts h2,#v-resume .facts .plain,#v-resume .jobs li{animation:rise .75s cubic-bezier(.16,.8,.24,1) both}
-#v-resume .cta{animation-delay:.1s}
-#v-resume .summary{animation-delay:.2s}
-#v-resume .facts h2:first-child{animation-delay:.28s}
-#v-resume .jobs li:nth-child(1){animation-delay:.34s}
-#v-resume .jobs li:nth-child(2){animation-delay:.40s}
-#v-resume .jobs li:nth-child(3){animation-delay:.46s}
-#v-resume .jobs li:nth-child(4){animation-delay:.52s}
-#v-resume .jobs li:nth-child(5){animation-delay:.58s}
-#v-resume .jobs li:nth-child(6){animation-delay:.64s}
-#v-resume .jobs li:nth-child(7){animation-delay:.70s}
-#v-resume .jobs li:nth-child(8){animation-delay:.76s}
-#v-resume .jobs li:nth-child(9){animation-delay:.82s}
-#v-resume .facts h2:not(:first-child),#v-resume .facts .plain{animation-delay:.9s}
-@media (prefers-reduced-motion:reduce){#v-resume .headline,#v-resume .cta,#v-resume .summary,#v-resume .facts h2,#v-resume .facts .plain,#v-resume .jobs li{animation:none}}
-@media (max-width:820px){
-  .about{grid-template-columns:1fr;min-height:0}
-  .about .copy{order:1}
-  .about .portrait{order:2}
-  .about .portrait{justify-content:flex-start;margin-top:28px}
-  .about .portrait img{max-width:70%}
-  .resume .cols{grid-template-columns:1fr}
-}
-@media (max-width:900px){
-  .stage{touch-action:pan-y}
-  .hero{height:auto}
-  .stage{height:100vh;height:100svh}
-  .pitch{position:static;transform:none;width:auto;background:var(--ink);color:#fff;padding:28px clamp(16px,4vw,48px) 4px}
-  .pitch .headline{font-size:clamp(28px,7vw,44px)}
-  .pitch .headline span{color:var(--signal)}
-  .pitch .cbtn{border-color:#fff}
-  .pitch .cbtn.mail{box-shadow:5px 5px 0 var(--signal)}
-  .pitch .cbtn.li{box-shadow:5px 5px 0 #fff}
-}
-@media (max-width:700px){
-  .stage{height:86vh;height:86svh;min-height:480px}
-  .david{height:46%}
-  .bar .tag{display:none}
-  .bar .me{white-space:nowrap}
-  .stage{touch-action:pan-y}
-  .bar{z-index:80;background:linear-gradient(var(--bg) 80%,transparent);padding-bottom:26px}
-}
-/* contact: split-flap board cycling name, phone, email */
-.contact{min-height:calc(100vh - 90px);min-height:calc(100svh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,34px);padding:24px clamp(12px,3vw,40px) clamp(48px,8vh,96px);text-align:center}
-.contact .headline{font-size:clamp(26px,4.4vw,60px);line-height:1.02;font-weight:700}
-.contact .what{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
-.board{display:grid;grid-template-columns:repeat(var(--cols,20),.86em);gap:max(2px,.07em);font-family:"Poppins",var(--display);font-size:min(4.15vw,74px);font-weight:700;padding:.32em;background:var(--ink);border-radius:.16em;box-shadow:10px 10px 0 var(--frameshadow,var(--ink))}
-.cell{position:relative;height:1.5em;display:flex;align-items:center;justify-content:center;background:var(--brown,#2a2a30);color:var(--pale,#fff);border-radius:.08em;overflow:hidden;line-height:1}
-.cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(1px,.03em);background:var(--ink);opacity:.75}
-.cell.tick{animation:tick .09s linear}
-@keyframes tick{50%{transform:scaleY(.55)}}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;font-size:clamp(13px,1.5vw,16px)}
-.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 14px 10px 16px;border:2px solid var(--frame,var(--ink));border-radius:999px;background:var(--pale,#fff);color:var(--brown,var(--ink));box-shadow:4px 4px 0 var(--frameshadow,var(--ink))}
-.chip a{color:inherit;text-decoration:none}
-.chip a:hover{text-decoration:underline;text-underline-offset:3px}
-.chip button,.chip small{font:inherit;font-size:.78em;text-transform:uppercase;letter-spacing:.06em;color:inherit;opacity:.75;background:none;border:0;border-left:1px solid currentColor;padding:2px 0 2px 12px;cursor:pointer}
-.chip button:hover{opacity:1}
-@media (max-width:700px){
-  .bar nav{gap:14px}
-  .board{font-size:min(7vw,34px);box-shadow:6px 6px 0 var(--frameshadow,var(--ink))}
-}
-@media (max-width:380px){.bar{font-size:12px;letter-spacing:.03em}.bar nav{gap:10px}}
-@media (prefers-reduced-motion:reduce){.cell.tick{animation:none}}
-
-/* palette: Brown #603E1E, Pale Gold #F1D9A8, Glowing Gold #FFC34D */
-:root{--bg:#FFC34D;--soft:#603E1E;--rule:rgba(96,62,30,.32);--navy:#603E1E;--signal:#FFC34D;--pop:#0b0b0d;--brown:#603E1E;--pale:#F1D9A8}
-.band{background:var(--brown)}
-.clients li{color:var(--pale)}
-.clients li.alt{color:#FFC34D}
-.tile{background:var(--brown);color:var(--pale)}
-.info .ln{color:rgba(241,217,168,.9)}
-.info .tg{color:#FFC34D;border-top-color:rgba(241,217,168,.3)}
-.cbtn{border-color:var(--brown)}
-.cbtn.mail{background:var(--pale);color:var(--brown);box-shadow:5px 5px 0 var(--brown)}
-.cbtn.mail:hover,.cbtn.mail:focus-visible{box-shadow:2px 2px 0 var(--brown)}
-.cbtn.li{background:var(--brown);color:var(--pale);box-shadow:5px 5px 0 #0b0b0d}
-.cbtn.li:hover,.cbtn.li:focus-visible{box-shadow:2px 2px 0 #0b0b0d}
-.cbtn .in{background:var(--pale);color:var(--brown)}
-.btn{background:var(--brown);border-color:var(--brown);color:var(--pale)}
-.btn.ghost{color:var(--brown);background:transparent}
-.btn:hover{background:var(--pale);color:var(--brown);border-color:var(--pale)}
-.resume h2{border-bottom-color:var(--brown);color:var(--brown)}
-.index{border-top-color:var(--brown)}
-.about .aside{border-left-color:var(--brown)}
-:root{--frame:var(--brown);--frameshadow:var(--brown)}
-.me,.bar nav a{color:var(--brown)}
-:focus-visible{outline-color:var(--brown)}
-</style>
-</head>
-<body>
-<div id="v-home" class="view">
-<div class="hero">
-<section class="stage" id="stage" aria-label="Selected projects around David Shih">
-  <header class="bar"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-  <div class="david"><img id="david" src="img/home/profile_edge.webp" alt="David Shih in profile at the left edge, looking right toward the projects"></div>
-  <ul class="cloud">
-<li class="orb " data-th="17" data-r="400" data-y="232" data-w="168"><a class="tile" href="#samsung" aria-label="Samsung"><span class="media"><img src="img/home/samsung.jpg" alt=""></span><span class="info"><span class="nm">Samsung</span><span class="ln">The Galaxy S III launch that took over Times Square.</span><span class="tg">Campaign · Brand launch</span></span></a></li>
-<li class="orb " data-th="36" data-r="460" data-y="-219" data-w="158"><a class="tile" href="#jeep" aria-label="Jeep"><span class="media"><img src="img/home/jeep.webp" alt=""></span><span class="info"><span class="nm">Jeep</span><span class="ln">Mars Rover. Film for BBDO Detroit.</span><span class="tg">Film · Broadcast</span></span></a></li>
-<li class="orb " data-th="60" data-r="465" data-y="-60" data-w="166"><a class="tile" href="#second-nature" aria-label="Second Nature"><span class="media"><img src="img/home/camelot.webp" alt=""></span><span class="info"><span class="nm">Second Nature</span><span class="ln">Camelot. A brand film from the in-house studio.</span><span class="tg">Film · In-house</span></span></a></li>
-<li class="orb sq" data-th="84" data-r="462" data-y="103" data-w="120"><a class="tile" href="#adland-gigs" aria-label="AdLand Gigs"><span class="media"><img src="img/home/adlandgigs.jpg" alt=""></span><span class="info"><span class="nm">AdLand Gigs</span><span class="ln">A daily job digest for ad people, built with AI.</span><span class="tg">Product · AI build</span></span></a></li>
-<li class="orb " data-th="68" data-r="412" data-y="228" data-w="160"><a class="tile" href="#state-farm" aria-label="State Farm"><span class="media"><img src="img/home/statefarm.webp" alt=""></span><span class="info"><span class="nm">State Farm</span><span class="ln">NFL sponsorship work for DDB.</span><span class="tg">Campaign · Sponsorship</span></span></a></li>
-<li class="orb sq" data-th="96" data-r="544" data-y="-334" data-w="118"><a class="tile" href="#pocket-agency" aria-label="Pocket Agency"><span class="media"><img src="img/home/pocket.jpg" alt=""></span><span class="info"><span class="nm">Pocket Agency</span><span class="ln">An AI marketing service for small businesses.</span><span class="tg">Product · AI build</span></span></a></li>
-<li class="orb " data-th="118" data-r="235" data-y="-160" data-w="150"><a class="tile" href="#tepper" aria-label="Carnegie Mellon: Tepper School"><span class="media"><img src="img/home/tepper.webp" alt=""></span><span class="info"><span class="nm">Carnegie Mellon: Tepper School</span><span class="ln">A brand vision for the business school.</span><span class="tg">Brand · Anthem film</span></span></a></li>
-<li class="orb " data-th="210" data-r="480" data-y="-330" data-w="150" data-fx="104" data-fy="124"><a class="tile" href="#filter-easy" aria-label="Filter Easy"><span class="media"><img src="img/home/filtereasy.webp" alt=""></span><span class="info"><span class="nm">Filter Easy</span><span class="ln">A full brand refresh for a filter company.</span><span class="tg">Brand · Identity</span></span></a></li>
-<li class="orb " data-th="140" data-r="480" data-y="-40" data-w="150"><a class="tile" href="#cracker-barrel" aria-label="Cracker Barrel"><span class="media"><img src="img/home/crackerbarrel.jpg" alt=""></span><span class="info"><span class="nm">Cracker Barrel</span><span class="ln">Campfire Meals relaunch. The Worst Camper in the World.</span><span class="tg">Campaign · Relaunch</span></span></a></li>
-<li class="orb " data-th="150" data-r="470" data-y="175" data-w="150"><a class="tile" href="#tusk-wine" aria-label="Tusk Wine"><span class="media"><img src="img/home/tusk.jpg" alt=""></span><span class="info"><span class="nm">Tusk Wine</span><span class="ln">Packaging for a boxed set.</span><span class="tg">Design · Packaging</span></span></a></li>
-<li class="orb " data-th="210" data-r="480" data-y="-330" data-w="150" data-fx="305" data-fy="146" data-pin="mid"><a class="tile" href="#sony" aria-label="Sony Alpha"><span class="media"><img src="img/home/sony.jpg" alt=""></span><span class="info"><span class="nm">Sony Alpha</span><span class="ln">Launch of Sony's first digital SLR.</span><span class="tg">Campaign · Print</span></span></a></li>
-<li class="orb tall" data-th="218" data-r="520" data-y="280" data-w="100"><a class="tile" href="#jim-beam" aria-label="Jim Beam Honey"><span class="media"><img src="img/home/jimbeam.jpg" alt=""></span><span class="info"><span class="nm">Jim Beam Honey</span><span class="ln">Sweet. With an uppercut.</span><span class="tg">Campaign · Print</span></span></a></li>
-  </ul>
+html{background:#dcdcda;scroll-behavior:smooth;scroll-padding-top:17vh}html.locked,html.locked body{overflow:hidden}
+body{margin:0;color:#1b1b1b;font:500 17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#b8160d}:focus-visible{outline:2px solid #b8160d;outline-offset:4px}
+/* two worlds, one above the other: the city, and the same city hanging below it */
+.world{position:fixed;left:0;top:0;width:100%;height:200vh;height:200lvh;pointer-events:none}.world canvas{position:absolute;left:0;width:100%;height:50%;display:block}.world canvas+canvas{top:calc(50% - 1px);transform:scaleY(-1)}
+#sky{z-index:0}#city{z-index:3}#birds{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+header{position:fixed;z-index:5;top:0;left:0;width:100vw;display:flex;justify-content:space-between;align-items:center;padding:4px 5vw;transition:color 1.2s}
+header.dark{color:#f3f3f0}header.dark a:hover{color:#fff}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}header a:hover{text-decoration:underline}
+header>a{font:400 20px Literata,Georgia,serif}header nav{display:flex;gap:26px}
+.type{position:fixed;z-index:1;margin:0;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;padding:0 24px;font-family:Literata,Georgia,serif;line-height:1.3}.type.on{opacity:1}
+#line{top:15vh;font-weight:250;font-size:clamp(25px,3.1vw,46px)}
+.w{opacity:0;transition:opacity 1.2s}.on .w{opacity:1;transition-delay:calc(var(--i)*.42s)}
+main,.case{position:relative;z-index:1}main{opacity:0;transition:opacity 2s}main.on{opacity:1}
+#turn{width:100vw;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh 24px 0}
+#turn p{margin:0;font:250 clamp(32px,5vw,74px)/1.12 Literata,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+#turn>span{opacity:0;transition:opacity 1.6s;margin-top:30px;font:300 19px/1.4 Literata,Georgia,serif;color:#3f3f3f}
+main.on #turn>span{opacity:1;transition-delay:3.4s}
+#projects{padding:8vh 0 20vh}
+.proj{display:block;width:min(44vw,680px);margin:0 0 46vh 13vw;text-decoration:none}.proj:nth-child(even){margin-left:auto;margin-right:12vw;width:min(38vw,600px)}.proj:nth-child(3n){width:min(50vw,780px)}
+.proj img,.proj video{display:block;width:100%;height:auto;filter:grayscale(1) contrast(.94) brightness(1.04);transition:filter 1.6s}.proj.near img,.proj.near video,.proj:hover img,.proj:hover video,.proj:focus-visible img{filter:none}
+.proj b{display:block;margin-top:16px;font:300 30px/1.2 Literata,Georgia,serif}.proj span{color:#3f3f3f;font-size:16px;line-height:1.45;display:block;margin-top:4px}
+section.read{padding:10vh 14vw 14vh}
+h2{font:250 clamp(34px,4.4vw,58px)/1.12 Literata,Georgia,serif;margin:0 0 36px;letter-spacing:-.01em;text-wrap:balance}
+#work ul{list-style:none;margin:0;padding:0}#work li{border-top:1px solid #17171738}#work li:last-child{border-bottom:1px solid #17171738}
+#work ul{columns:2;column-gap:48px}#work li{break-inside:avoid}#work li:nth-child(9){border-bottom:1px solid #17171738}#work li a{display:block;padding:9px 0;text-decoration:none}
+#work b{font:300 23px/1.3 Literata,Georgia,serif}
+#about p{max-width:62ch;margin:0 0 1.1em}#about p:first-of-type{font:300 23px/1.5 Literata,Georgia,serif}
+.me{float:right;width:min(34%,280px);margin:6px 0 24px 36px}
+#contact{min-height:100vh;min-height:100svh;padding:30vh 24px 8vh;text-align:center;position:relative}#wires{position:absolute;left:0;right:0;top:36vh;height:0}
+#contact p{font:300 clamp(21px,2vw,27px)/1.5 Literata,Georgia,serif;max-width:36ch;margin:22vh auto 26px}
+#mail{display:inline-block;font:250 clamp(26px,4.4vw,60px)/1.2 Literata,Georgia,serif;text-decoration:none;padding:8px 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}#contact .links{justify-content:center}.links a{display:inline-flex;align-items:center;min-height:44px}
+.incase main{display:none}
+#sheet{position:fixed;inset:0;z-index:1;background:#fff}#sheet i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#0000 32.9%,#00000014 33.3%,#0000 37%,#0000 66.2%,#00000014 66.7%,#0000 70%),linear-gradient(#0000 49.6%,#00000012 50%,#0000 54%)}
+.case{padding:0 0 12vh}.case[hidden]{display:none}
+.head{min-height:78vh;min-height:78svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18vh 24px 4vh}
+.head h1{margin:0;font:250 clamp(44px,6.6vw,104px)/1.04 Literata,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}.head p{margin:22px 0 0;font:300 clamp(20px,1.9vw,27px)/1.4 Literata,Georgia,serif;color:#4b4b4b;max-width:30ch;text-wrap:balance}
+.m{--w:min(46vw,760px);margin:0 auto 26vh;width:min(var(--w),76vh*var(--r,1.6))}.m.wide{--w:min(64vw,1120px)}.m.l{margin-left:11vw}.m.r{margin-right:11vw}
+.m img,.m video{display:block;width:100%;height:auto}
+figcaption{margin-top:16px;font-size:15px;line-height:1.5;color:#4b4b4b;max-width:46ch}figcaption b{display:block;font:300 24px/1.3 Literata,Georgia,serif;color:#1b1b1b}
+.copy{width:min(600px,100% - 48px);margin:0 auto 26vh}.copy p{margin:0 0 1.15em;font:300 21px/1.6 Literata,Georgia,serif}.copy h2{font-size:30px;margin:1.6em 0 .5em}.copy .links{margin:28px 0 0;font-size:16px}
+dl{margin:34px 0 0;padding-top:22px;border-top:1px solid #17171730;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;font-size:15px;line-height:1.45}dt{color:#5c5c5c}dd{margin:0}
+.stats{width:min(860px,100% - 48px);margin:0 auto 26vh;text-align:center}.stats div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.stats p{margin:0;font-size:15px;line-height:1.45}.stats b{display:block;font:250 clamp(44px,5.8vw,84px)/1.15 Literata,Georgia,serif;letter-spacing:-.02em}.stats i{font:300 .72em/1 "Inter Tight",system-ui,sans-serif;vertical-align:.08em}.stats>p{color:#4b4b4b;max-width:56ch;margin:34px auto 0}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.play{font:250 clamp(30px,3.6vw,54px)/1.2 Literata,Georgia,serif}
+.end{text-align:center;padding:4vh 24px 0;display:flex;flex-direction:column;align-items:center;gap:26px}.nx{font:250 clamp(32px,4.6vw,66px)/1.15 Literata,Georgia,serif;text-decoration:none}.nx span{color:#767676}.end a:last-child{min-height:44px;display:inline-flex;align-items:center}
+.case.in .head>*,.case.in .m.wide:nth-child(2){animation:rise 1.4s both cubic-bezier(.2,.7,.2,1)}.case.in .head p{animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.proj b,#work b,.head h1,.nx,#about h2{color:#b3140b}.proj:hover b,#work a:hover b,.nx:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.proj:hover span{color:#1b1b1b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){header{padding:4px 16px}header nav{gap:18px}.proj,.proj:nth-child(even),.proj:nth-child(3n){width:72vw;margin:0 0 40vh 7vw}.proj:nth-child(even){margin-left:auto;margin-right:7vw}.proj b{font-size:26px}section.read{padding:8vh 24px 12vh}#work ul{columns:1}#work li:nth-child(9){border-bottom:0}#work li a{padding:7px 0}h2{margin-bottom:26px}.me{width:44%;margin:4px 0 14px 18px}
+.m,.m.wide,.m.l,.m.r{width:calc(100% - 48px);margin:0 auto 20vh}.copy,.stats{margin-bottom:20vh}.copy p{font-size:20px}.stats div,dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+#projects .proj[href="#adland-gigs"]{max-width:56vh}
+/*cv*/
+.incv main,.incv .world,.incv #birds,.incv #sheet{display:none}.cv[hidden]{display:none}.cv{position:relative;z-index:1}
+#air{position:fixed;left:0;top:0;width:130%;height:100%;z-index:-1;pointer-events:none}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#strip{position:absolute;inset:0;will-change:transform}#cvhead{position:absolute;left:0;top:19%;width:100vw;padding:0 24px;text-align:center}
+#cvhead h1{margin:0 auto;max-width:16ch;font:250 clamp(34px,5vw,74px)/1.1 Literata,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}#cvhead a{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-size:16px}
+.stop{position:absolute;width:min(330px,76vw)}.stop i,#plain i{font-style:normal;font-size:15px;color:#4b4b4b}.stop b{display:block;font:300 34px/1.2 Literata,Georgia,serif;margin:3px 0 6px}.stop span{display:block;font-size:16px;line-height:1.45;color:#333}
+.incv header.dark{background:#19191a}#hang canvas{display:block;width:100%}
+#plain{max-width:808px;margin:0 auto;padding:9vh 24px 16vh}#plain h2{margin-bottom:28px}#plain p{max-width:62ch;margin:0 0 1.1em}#plain .lede{font:300 23px/1.5 Literata,Georgia,serif}
+#plain h3{font:300 28px/1.3 Literata,Georgia,serif;margin:56px 0 16px}#plain ol{list-style:none;margin:0;padding:0}#plain li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid #17171738}#plain li:last-child{border-bottom:1px solid #17171738}
+#plain b{display:block;font:300 23px/1.3 Literata,Georgia,serif}#plain li span{font-size:16px;line-height:1.45;color:#333}#plain .links{margin-top:48px}
+@media(max-width:700px){header nav{gap:15px}#plain li{grid-template-columns:minmax(0,1fr)}.stop b{font-size:30px}}
+@media print{.incv header,#flight,#hang,#air,#plain .links{display:none!important}html,body{background:#fff}#plain{padding:0;max-width:none}#plain p,#plain li span{font-size:11pt}#plain .lede{font-size:13pt;line-height:1.4}#plain h3{margin:20pt 0 6pt;font-size:15pt}#plain li{padding:5pt 0;break-inside:avoid;grid-template-columns:110pt 1fr}#plain b{font-size:13pt}}
+/*/cv*/
+</style></head><body>
+<div class="world" id="sky" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+<canvas id="birds" aria-hidden="true"></canvas>
+<div class="world" id="city" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+<header id="top"><a href="#home">David Shih</a><nav aria-label="Main"><a href="#projects">work</a><a href="#about">about</a><a href="#resume">resume</a><a href="#contact">contact</a></nav></header>
+<h1 class="sr">David Shih, creative leader and author. Within chaos lives an idea. You just need to see differently.</h1>
+<p id="line" class="type" aria-hidden="true"></p><main id="page">
+<section id="turn"><p>you just need to see differently.</p><span>scroll down. the red bird knows the way.</span></section>
+<section id="projects" aria-label="Featured work">
+<a class="proj" href="#jeep"><video src="media/mars-rover-loop.mp4" poster="media/mars-rover-poster.jpg" muted loop playsinline preload="none" width="960" height="704" aria-hidden="true"></video><b>Jeep</b><span>Mars Rover, and a few years of very good cars.</span></a>
+<a class="proj" href="#state-farm"><video src="media/lebron-loop.mp4" poster="media/lebron-loop-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-hidden="true"></video><b>State Farm</b><span>NFL sponsorship work for DDB.</span></a>
+<a class="proj" href="#pocket-agency"><video src="media/pocket-loop.mp4" poster="media/pocket-film-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-hidden="true"></video><b>Pocket Agency</b><span>I built an AI agency for small businesses.</span></a>
+<a class="proj" href="#second-nature"><video src="media/sn-loop.mp4" poster="media/sn-loop-poster.jpg" muted loop playsinline preload="none" width="738" height="414" aria-hidden="true"></video><b>Second Nature</b><span>I built the creative team that helped it grow beyond air filters.</span></a>
+<a class="proj" href="#adland-gigs"><img src="media/adland.jpg" width="779" height="779" alt=""><b>AdLand Gigs</b><span>A job search secret weapon for creative and marketing people.</span></a>
+<a class="proj" href="#sony"><img src="media/sony.jpg" width="950" height="646" alt=""><b>Sony Alpha</b><span>Launch of Sony’s first digital SLR.</span></a>
 </section>
-<div class="pitch">
-<h1 class="headline">Creative leader and author. <span>Occasionally breaking, mostly building things with AI.</span></h1>
-
-<p class="cta"><a class="cbtn mail" href="mailto:davidvshih@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://www.linkedin.com/in/david-shih-creative/"><span class="in" aria-hidden="true">in</span><span>LinkedIn</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
-</div>
-<div class="band"><ul class="clients" aria-label="Clients"><li><a href="#jeep">Jeep</a></li><li class="alt"><a href="#samsung">Samsung</a></li><li><a href="#sony">Sony</a></li><li class="alt"><a href="#state-farm">State Farm</a></li><li><a href="#jim-beam">Jim Beam</a></li><li class="alt"><a href="#cracker-barrel">Cracker Barrel</a></li><li><a href="#coleman">Coleman</a></li><li class="alt"><a href="#transunion">TransUnion</a></li><li><a href="#equal">Equal</a></li><li aria-hidden="true"><a href="#jeep" tabindex="-1">Jeep</a></li><li class="alt" aria-hidden="true"><a href="#samsung" tabindex="-1">Samsung</a></li><li aria-hidden="true"><a href="#sony" tabindex="-1">Sony</a></li><li class="alt" aria-hidden="true"><a href="#state-farm" tabindex="-1">State Farm</a></li><li aria-hidden="true"><a href="#jim-beam" tabindex="-1">Jim Beam</a></li><li class="alt" aria-hidden="true"><a href="#cracker-barrel" tabindex="-1">Cracker Barrel</a></li><li aria-hidden="true"><a href="#coleman" tabindex="-1">Coleman</a></li><li class="alt" aria-hidden="true"><a href="#transunion" tabindex="-1">TransUnion</a></li><li aria-hidden="true"><a href="#equal" tabindex="-1">Equal</a></li><li aria-hidden="true"><a href="#jeep" tabindex="-1">Jeep</a></li><li class="alt" aria-hidden="true"><a href="#samsung" tabindex="-1">Samsung</a></li><li aria-hidden="true"><a href="#sony" tabindex="-1">Sony</a></li><li class="alt" aria-hidden="true"><a href="#state-farm" tabindex="-1">State Farm</a></li><li aria-hidden="true"><a href="#jim-beam" tabindex="-1">Jim Beam</a></li><li class="alt" aria-hidden="true"><a href="#cracker-barrel" tabindex="-1">Cracker Barrel</a></li><li aria-hidden="true"><a href="#coleman" tabindex="-1">Coleman</a></li><li class="alt" aria-hidden="true"><a href="#transunion" tabindex="-1">TransUnion</a></li><li aria-hidden="true"><a href="#equal" tabindex="-1">Equal</a></li><li aria-hidden="true"><a href="#jeep" tabindex="-1">Jeep</a></li><li class="alt" aria-hidden="true"><a href="#samsung" tabindex="-1">Samsung</a></li><li aria-hidden="true"><a href="#sony" tabindex="-1">Sony</a></li><li class="alt" aria-hidden="true"><a href="#state-farm" tabindex="-1">State Farm</a></li><li aria-hidden="true"><a href="#jim-beam" tabindex="-1">Jim Beam</a></li><li class="alt" aria-hidden="true"><a href="#cracker-barrel" tabindex="-1">Cracker Barrel</a></li><li aria-hidden="true"><a href="#coleman" tabindex="-1">Coleman</a></li><li class="alt" aria-hidden="true"><a href="#transunion" tabindex="-1">TransUnion</a></li><li aria-hidden="true"><a href="#equal" tabindex="-1">Equal</a></li></ul></div>
-<main class="rest" id="work">
-  <h2>All work</h2>
-  <ol class="index">
-<li><span class="n">01</span><span class="t"><a href="#samsung">Samsung</a></span><span class="d">Galaxy S III launch in Times Square</span><a href="#samsung">Open</a></li>
-<li><span class="n">02</span><span class="t"><a href="#jeep">Jeep</a></span><span class="d">Film, BBDO Detroit</span><a href="#jeep">Open</a></li>
-<li><span class="n">03</span><span class="t"><a href="#second-nature">Second Nature</a></span><span class="d">In-house agency and production studio</span><a href="#second-nature">Open</a></li>
-<li><span class="n">04</span><span class="t"><a href="#adland-gigs">AdLand Gigs</a></span><span class="d">AI-assisted job digest for ad people</span><a href="#adland-gigs">Open</a></li>
-<li><span class="n">05</span><span class="t"><a href="#state-farm">State Farm</a></span><span class="d">NFL sponsorship, DDB</span><a href="#state-farm">Open</a></li>
-<li><span class="n">06</span><span class="t"><a href="#pocket-agency">Pocket Agency</a></span><span class="d">AI marketing service for small businesses</span><a href="#pocket-agency">Open</a></li>
-<li><span class="n">07</span><span class="t"><a href="#tepper">Carnegie Mellon: Tepper School</a></span><span class="d">Brand vision for Carnegie Mellon's business school</span><a href="#tepper">Open</a></li>
-<li><span class="n">08</span><span class="t"><a href="#filter-easy">Filter Easy</a></span><span class="d">Brand refresh, WMH</span><a href="#filter-easy">Open</a></li>
-<li><span class="n">09</span><span class="t"><a href="#cracker-barrel">Cracker Barrel</a></span><span class="d">Campfire Meals relaunch</span><a href="#cracker-barrel">Open</a></li>
-<li><span class="n">10</span><span class="t"><a href="#tusk-wine">Tusk Wine</a></span><span class="d"></span><a href="#tusk-wine">Open</a></li>
-<li><span class="n">11</span><span class="t"><a href="#sony">Sony Alpha</a></span><span class="d">Launch of Sony's first digital SLR, Bagby</span><a href="#sony">Open</a></li>
-<li><span class="n">12</span><span class="t"><a href="#jim-beam">Jim Beam Honey</a></span><span class="d">Bourbon with honey campaign, Proof</span><a href="#jim-beam">Open</a></li>
-<li><span class="n">13</span><span class="t"><a href="#choose-new-jersey">Choose New Jersey</a></span><span class="d">Full funnel campaigns, Digital Pulp</span><a href="#choose-new-jersey">Open</a></li>
-<li><span class="n">14</span><span class="t"><a href="#depaul">DePaul University</a></span><span class="d">Branding campaign</span><a href="#depaul">Open</a></li>
-<li><span class="n">15</span><span class="t"><a href="#princeton">Princeton University</a></span><span class="d">Branding and annual giving campaign, Digital Pulp</span><a href="#princeton">Open</a></li>
-<li><span class="n">16</span><span class="t"><a href="#transunion">TransUnion</a></span><span class="d">Rebrand and website overhaul, Avenue</span><a href="#transunion">Open</a></li>
-<li><span class="n">17</span><span class="t"><a href="#equal">Equal</a></span><span class="d">Rebrand for the 80-year-old sweetener</span><a href="#equal">Open</a></li>
-<li><span class="n">18</span><span class="t"><a href="#samsung-facebook">Samsung Facebook</a></span><span class="d">Interactive Galaxy phone guide inside Facebook</span><a href="#samsung-facebook">Open</a></li>
-<li><span class="n">19</span><span class="t"><a href="#chicago-tech-plan">City of Chicago Tech Plan</a></span><span class="d">Print and web, Digitas</span><a href="#chicago-tech-plan">Open</a></li>
-<li><span class="n">20</span><span class="t"><a href="#farm-to-fork">Farm to Fork</a></span><span class="d">Launch of Mizkan's premium pasta sauce</span><a href="#farm-to-fork">Open</a></li>
-<li><span class="n">21</span><span class="t"><a href="#coleman">Coleman</a></span><span class="d">Kelly Award finalist, BBDO</span><a href="#coleman">Open</a></li>
-<li><span class="n">22</span><span class="t"><a href="#reel">The reel</a></span><span class="d">Selected commercials</span><a href="#reel">Open</a></li>
-  </ol>
-  
+<section id="work" class="read" data-quiet><h2>all the work</h2><ul>
+<li><a href="#samsung"><b>Samsung</b></a></li>
+<li><a href="#jeep"><b>Jeep</b></a></li>
+<li><a href="#second-nature"><b>Second Nature</b></a></li>
+<li><a href="#adland-gigs"><b>AdLand Gigs</b></a></li>
+<li><a href="#state-farm"><b>State Farm</b></a></li>
+<li><a href="#pocket-agency"><b>Pocket Agency</b></a></li>
+<li><a href="#tepper"><b>Carnegie Mellon: Tepper School</b></a></li>
+<li><a href="#filter-easy"><b>Filter Easy</b></a></li>
+<li><a href="#cracker-barrel"><b>Cracker Barrel</b></a></li>
+<li><a href="#sony"><b>Sony Alpha</b></a></li>
+<li><a href="#jim-beam"><b>Jim Beam Honey</b></a></li>
+<li><a href="#choose-new-jersey"><b>Choose New Jersey</b></a></li>
+<li><a href="#depaul"><b>DePaul University</b></a></li>
+<li><a href="#princeton"><b>Princeton University</b></a></li>
+<li><a href="#transunion"><b>TransUnion</b></a></li>
+<li><a href="#farm-to-fork"><b>Farm to Fork</b></a></li>
+<li><a href="#coleman"><b>Coleman</b></a></li>
+<li><a href="#reel"><b>The reel</b></a></li>
+</ul></section>
+<section id="about" class="read" data-quiet><h2>Executive creative and brand leader, writer, and Oxford comma loyalist.</h2>
+<img class="me" src="media/about.jpg" alt="David Shih, smiling at the camera"><p>Executive Creative Director solving business problems with ideas and elbow grease. Based in Chicago.</p>
+<p>I’ve spent more than 20 years leading creative at agencies and brands, including DDB Chicago, Razorfish, Digitas and Epsilon. Most recently I was Executive Creative Director at Second Nature, where I built the in-house creative team.</p>
+<p>Along the way I’ve led work for Samsung, Jeep, Sony and State Farm. The Samsung Galaxy S3 launch in Times Square won an Effie.</p>
+<p>These days I build things. I’m the founder of <a href="https://www.adlandgigs.com/" target="_blank" rel="noopener">AdLand Gigs</a>, a daily job digest for creative and marketing people, and <a href="https://www.thepocketagency.com/" target="_blank" rel="noopener">Pocket Agency</a>, an AI marketing service for small businesses. Pocket Agency picks the one marketing move worth making each week and makes the finished ad.</p>
+<p>I also write. I’m the author of <a href="https://www.amazon.com/dp/B0FVW3YSR7" target="_blank" rel="noopener">Offline God</a> and <a href="https://www.amazon.com/dp/B0GHS5SPY8" target="_blank" rel="noopener">System Breach</a>, the first two books in the Re-Write Cycle, a science fiction and fantasy series. I write on <a href="https://dvshih.substack.com" target="_blank" rel="noopener">Substack</a>, too.</p>
+<p>I also once told Michael Bay that Transformers would absolutely make a great movie. Sorry about that.</p></section>
+<section id="contact" aria-label="Contact"><div id="wires"></div>
+<p>If your leadership team has a business problem that needs a creative leader who can also build the fix, I’d like to hear about it.</p>
+<a id="mail" href="mailto:davidvshih@gmail.com">davidvshih@gmail.com</a>
+<div class="links"><a href="https://www.linkedin.com/in/david-shih-creative/" target="_blank" rel="noopener">LinkedIn</a><a href="tel:+12487057695">248.705.7695</a><a href="#resume">Resume</a><a href="https://dvshih.substack.com" target="_blank" rel="noopener">Substack</a></div></section>
 </main>
-</div>
-<div id="v-about" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<section class="about">
-  <div class="portrait"><img src="img/home/about.jpg" alt="David Shih, smiling at the camera"></div>
-  <div class="copy">
-    <h1 class="headline flow">Executive creative and brand leader, writer, <span>and Oxford comma loyalist.</span></h1>
-    <p class="lede">Executive Creative Director solving business problems with ideas and elbow grease. Based in Chicago.</p>
-    <p>I’ve spent more than 20 years leading creative at agencies and brands, including DDB Chicago, Razorfish, Digitas and Epsilon. Most recently I was Executive Creative Director at Second Nature, where I built the in-house creative team.</p>
-    <p>Along the way I’ve led work for Samsung, Jeep, Sony and State Farm. The Samsung Galaxy S3 launch in Times Square won an Effie.</p>
-    <p>These days I build things. I’m the founder of AdLand Gigs, a daily job digest for creative and marketing people, and Pocket Agency, an AI marketing service for small businesses. Pocket Agency picks the one marketing move worth making each week and makes the finished ad.</p>
-    <p>I also write. I’m the author of <a href="https://www.amazon.com/dp/B0FVW3YSR7">Offline God</a> and <a href="https://www.amazon.com/dp/B0GHS5SPY8">System Breach</a>, the first two books in the Re-Write Cycle, a science fiction and fantasy series. I write on <a href="https://dvshih.substack.com">Substack</a>, too.</p>
-    <p>If your leadership team has a business problem that needs a creative leader who can also build the fix, I’d like to hear about it.</p>
-    <p class="aside">I also once told Michael Bay that Transformers would absolutely make a great movie. <b>Sorry about that.</b></p>
-    <p class="cta"><a class="cbtn mail" href="mailto:davidvshih@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://www.linkedin.com/in/david-shih-creative/"><span class="in" aria-hidden="true">in</span><span>LinkedIn</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="#resume">See the resume</a></p>
-  </div>
-</section>
-</div>
-<div id="v-resume" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<section class="resume">
-  <h1 class="headline flow">Making the ideas <span>that solve business problems.</span></h1>
-  <p class="cta"><a class="cbtn mail" href="mailto:davidvshih@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://www.linkedin.com/in/david-shih-creative/"><span class="in" aria-hidden="true">in</span><span>LinkedIn</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-  <div class="cols">
-    <div class="summary">
-      <p>Over the course of his career, David has led creative work for brands including Samsung, Jeep, Sony, Chrysler, Jim Beam, and Sprint, spanning digital, traditional, and integrated platforms. His work has been recognized by Cannes, the Effies, Communication Arts, the Clios, the London International Advertising Awards, and the Kelly Awards.</p>
-      <p>His approach blends strategy, data, and human insight to create ideas that work seamlessly across channels. That philosophy has helped deliver results at scale, including a digital out-of-home campaign for the Samsung Galaxy S3, part of the largest launch in Samsung’s history. The work earned an Effie and was featured in The New York Times, Wired, Mashable, and Contagious.</p>
-      <p>His career includes creative leadership roles at Second Nature, DDB Chicago, Epsilon, Razorfish, and Bagby &amp; Company, along with experience across networks such as Goodby, Digitas, BBDO Detroit, Hal Riney Chicago, WPP, Leo Burnett, Team Detroit, Havas, and FCB. Today, he brings that agency foundation to in-house and advisory roles, partnering with leadership teams to turn strategy into creative that drives clarity, differentiation, and growth.</p>
-    </div>
-    <div class="facts">
-      <h2>Work history</h2>
-      <ol class="jobs">
-        <li><span class="yr">2026 to present</span><span class="co">Paladin House</span><span class="ro">Founder. Pocket Agency, AdLand Gigs</span></li>
-        <li><span class="yr">2020 to 2026</span><span class="co">Second Nature</span><span class="ro">Executive Creative Director</span></li>
-        <li><span class="yr">2014 to 2019</span><span class="co">Epsilon Chicago</span><span class="ro">VP, Executive Creative Director. Content Group</span></li>
-        <li><span class="yr">2012 to 2014</span><span class="co">Digitas Chicago</span><span class="ro">Associate Creative Director, Sprint. Creative Director, TransUnion</span></li>
-        <li><span class="yr">2011 to 2012</span><span class="co">Razorfish</span><span class="ro">Creative Director. Samsung</span></li>
-        <li><span class="yr">2010 to 2011</span><span class="co">Freelance</span><span class="ro">Creative Director. Blackberry, Kraft, Chevy, Herman Miller Healthcare, DePaul, Jim Beam</span></li>
-        <li><span class="yr">2007 to 2010</span><span class="co">DDB Chicago</span><span class="ro">Creative Director. State Farm, Sea World, H&amp;R Block</span></li>
-        <li><span class="yr">2005 to 2006</span><span class="co">Bagby &amp; Company</span><span class="ro">Creative Director. Sony, International Truck and Engine</span></li>
-        <li><span class="yr">1998 to 2004</span><span class="co">BBDO Detroit</span><span class="ro">Associate Creative Director. Jeep, Chrysler, Coleman</span></li>
-      </ol>
-      <h2>Education</h2>
-      <p class="plain">University of Texas. BS in Communication, Advertising.</p>
-      <h2>Awards</h2>
-      <p class="plain">London International Advertising Awards, Cannes, Bronze Effie, Communication Arts, Clios, Gold and Silver Caddies, AAF Silver Addy, and the Kelly Awards.</p>
-    </div>
-  </div>
-</section>
-</div>
-<div id="v-contact" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<main class="contact">
-  <h1 class="headline">Now concepting. <span>All inquiries welcome.</span></h1>
-  <span class="what" id="what">Name</span>
-  <div class="board" id="board" role="img" aria-label="David Shih, 248.705.7695, davidvshih@gmail.com"></div>
-  <div class="chips">
-    <span class="chip"><a href="tel:+12487057695">248.705.7695</a><button type="button" data-copy="248.705.7695">Copy</button></span>
-    <span class="chip"><a href="mailto:davidvshih@gmail.com">davidvshih@gmail.com</a><button type="button" data-copy="davidvshih@gmail.com">Copy</button></span>
-    <span class="chip"><a href="https://www.linkedin.com/in/david-shih-creative/">LinkedIn</a><small>Open</small></span>
-  </div>
-</main>
-</div>
-<div id="v-samsung" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Brand launch</p>
-  <h1 class="headline flow">Samsung. <span>The Galaxy S III launch that took over Times Square.</span></h1>
-  <div class="hero-media"><img src="img/samsung-1.jpg" alt="Samsung" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>When Samsung launched their flagship phone, the Galaxy S III, they asked us to create a Times Square event that had never been done before—based on the sharing capabilities of the phone. So we asked ourselves, what do people always do in Times Square? They take pictures.</p><p>And then, we took it to extremes.</p><p>Four days in Times Square later and with over 1,200 folks sharing their best moves to the giant Samsung screen—it was part of Samsung’s biggest mobile phone launch ever.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Razorfish</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/47114738"><span>Watch the film</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery "><img src="img/samsung-2.jpg" alt="Samsung, image 1" loading="lazy"><img src="img/samsung-3.jpg" alt="Samsung, image 2" loading="lazy"><img src="img/samsung-4.jpg" alt="Samsung, image 3" loading="lazy"><img src="img/samsung-5.jpg" alt="Samsung, image 4" loading="lazy"><img src="img/samsung-6.jpg" alt="Samsung, image 5" loading="lazy"><img src="img/samsung-7.jpg" alt="Samsung, image 6" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#reel"><small>Previous</small>The reel</a><a class="nx" href="#jeep"><small>Next</small>Jeep</a></nav>
-</article>
-</div>
-<div id="v-jeep" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Film · Print</p>
-  <h1 class="headline flow">Jeep. <span>Mars Rover, and a few years of very good cars.</span></h1>
-  <div class="hero-media film" style="aspect-ratio:540/360;max-width:864px" data-vimeo="318806313" data-label="Mars Rover, the Jeep commercial"></div>
-  <div class="cols"><div class="body"><p>I’m a car buff. I was lucky enough to work on Jeep for a few years at BBDO Detroit. Jeep was and still is one of the best car brands ever. We had the pleasure of shooting a few spots with Michael Bay. He gave us some of the footage from Armageddon and even flipped an 18-wheeler for us. Good times.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Associate Creative Director</dd><dt>Agency</dt><dd>BBDO Detroit</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/318806313"><span>Watch Mars Rover with sound</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://vimeo.com/319094465"><span>Watch Murphy’s Law</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery "><img src="img/jeep-1.jpg" alt="Jeep, image 1" loading="lazy"><img src="img/jeep-2.jpg" alt="Jeep, image 2" loading="lazy"><img src="img/jeep-3.jpg" alt="Jeep, image 3" loading="lazy"><img src="img/jeep-4.jpg" alt="Jeep, image 4" loading="lazy"><img src="img/jeep-5.jpg" alt="Jeep, image 5" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#samsung"><small>Previous</small>Samsung</a><a class="nx" href="#second-nature"><small>Next</small>Second Nature</a></nav>
-</article>
-</div>
-<div id="v-second-nature" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Executive leadership · In-house</p>
-  <h1 class="headline flow">Second Nature. <span>I built the creative team that helped it grow beyond air filters.</span></h1>
-  <div class="hero-media film" style="aspect-ratio:1920/1080;max-width:3072px" data-vimeo="693107508" data-label="Camelot, a brand film from the in-house team"></div>
-  <div class="cols"><div class="body"><p>When I joined in 2020, Second Nature was best known for delivering air filters on subscription. Its property management business was growing, and it needed a brand that could explain what it offered beyond the filter in the box.</p><p>As Executive Creative Director, I built and led the in-house creative team. We gave Second Nature’s property management business an identity distinct from FilterEasy, partnered with Blend to launch a dedicated HubSpot site, and turned the Resident Benefits Package into a story the sales team could tell.</p><p>We carried that story into sales materials, films, and national industry events, and supported the launch of the Resident Experience Platform in 2025.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Executive Creative Director</dd><dt>Tenure</dt><dd>March 2020 to January 2026</dd><dt>Company</dt><dd>Property technology, Raleigh</dd><dt>Led</dt><dd>In-house creative team</dd><dt>Website partner</dt><dd>Blend, on HubSpot</dd></dl><div class="films"><a class="cbtn li" href="https://www.blendb2b.com/work/second-nature"><span>Blend case study</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://www.secondnature.com/blog/introducing-resident-experience-platform"><span>The 2025 platform launch</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://vimeo.com/693107508"><span>Watch Camelot</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://www.secondnature.com/series/manage-this"><span>Watch Manage This!</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <figure class="xblock xb-img"><p class="xlabel">The website</p><img src="img/sn-site.jpg" alt="The website" loading="lazy"><figcaption>The dedicated HubSpot site for the property management business, built with Blend.</figcaption></figure><figure class="xblock xb-img"><p class="xlabel">The identity</p><img src="img/sn-brand.jpg" alt="The identity" loading="lazy"><figcaption>Logo, mark, type and color for the property management brand.</figcaption></figure><figure class="xblock xb-film"><p class="xlabel">NARPM 2024 manifesto film</p><video src="img/sn-manifesto.mp4" poster="img/sn-manifesto-poster.jpg" controls playsinline preload="none" aria-label="NARPM 2024 manifesto film"></video><figcaption>The manifesto film for the 2024 NARPM Nationals.</figcaption></figure><figure class="xblock xb-wistia"><p class="xlabel">Manage This! original series</p><div class="embed"><iframe src="https://fast.wistia.net/embed/iframe/a3h7tlt1o8?videoFoam=true" title="Manage This! original series" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>A video series for property managers. Each guest answers questions about their business while getting through an obstacle course. I led it from the concept through the shoot, including finding the production vendors.</figcaption></figure><section class="stats" aria-label="Results"><p class="xlabel">Results</p><div class="nums"><div><b>2,500+</b><span>Property managers served. Company scale, as Second Nature reported in January 2026.</span></div><div><b>401</b><span>VIP registrations at 2024 NARPM Nationals</span></div><div><b>226</b><span>Sales-accepted leads at 2024 NARPM Nationals</span></div></div><p class="note">The first number is company scale. The NARPM results come from a cross-functional activation led by Event Marketing. My team made the on-site creative. <a href="https://www.secondnature.com/blog/what-is-a-resident-benefits-package">Source</a></p></section>
-  <nav class="pager" aria-label="More work"><a href="#jeep"><small>Previous</small>Jeep</a><a class="nx" href="#state-farm"><small>Next</small>State Farm</a></nav>
-</article>
-</div>
-<div id="v-state-farm" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Sponsorship</p>
-  <h1 class="headline flow">State Farm. <span>NFL sponsorship work for DDB.</span></h1>
-  <div class="hero-media"><img src="img/sf-1.jpg" alt="State Farm" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>State Farm is a major sponsor of the NFL. Why? Because football is awesome.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>DDB</dd><dt>Credits</dt><dd>Alex Zamiar, Art Director. Jonathan Richman, Copywriter. John Siebert, GCD. Liat Ebersohl, Producer.</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/85062379"><span>Watch film one</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://vimeo.com/85062233"><span>Watch film two</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery one"><img src="img/sf-loop.webp" alt="State Farm, image 1" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#second-nature"><small>Previous</small>Second Nature</a><a class="nx" href="#adland-gigs"><small>Next</small>AdLand Gigs</a></nav>
-</article>
-</div>
-<div id="v-adland-gigs" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Product · AI build</p>
-  <h1 class="headline flow">AdLand Gigs. <span>A job search secret weapon for creative and marketing people.</span></h1>
-  
-  <div class="cols"><div class="body"><p>It’s brutally hard to find a good marketing job right now. So I built myself a secret weapon.</p><p>AdLand Gigs is an AI-assisted job discovery platform for creative, brand, marketing, strategy, content, design, and growth roles. It scans public job sources, filters for roles that are actually relevant to marketing people, and packages them into a simple daily digest.</p><p>I haven’t coded a day in my life, unless you count writing BASIC in middle school a long time ago. But I’m an experienced creative leader who knows how to define a problem, shape a product, write with precision, test an idea, and use AI as a working partner.</p><p>I built AdLand Gigs using a lean modern stack: Python, GitHub, Railway, automated scrapers, job feed parsing, AI-assisted filtering, email delivery, and a Squarespace/Wix-style front-end workflow. With AI’s help, I was able to architect the system, troubleshoot the code, refine the logic, and keep improving the product without pretending to be a software engineer.</p><p>For me, AdLand Gigs is more than a side project. It’s a working example of how I think modern creative leadership is changing.</p><p>Today’s creative leaders need taste, strategy, storytelling, and craft. But they also need enough technical fluency to build momentum. They need to know how to spot a problem, use AI intelligently, prototype a system, and turn an idea into something real without waiting for a perfect brief, a massive team, or a six-month roadmap.</p><p>AdLand Gigs started as a personal pain point. It became a product. And it is still evolving.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Founder, builder</dd><dt>Stack</dt><dd>Python, GitHub, Railway</dd></dl><div class="side-media"><img src="img/adland-1.jpg" alt="AdLand Gigs" loading="lazy"></div></aside></div>
-  
-  <nav class="pager" aria-label="More work"><a href="#state-farm"><small>Previous</small>State Farm</a><a class="nx" href="#pocket-agency"><small>Next</small>Pocket Agency</a></nav>
-</article>
-</div>
-<div id="v-pocket-agency" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Product · AI build</p>
-  <h1 class="headline flow">Pocket Agency. <span>The marketing department for small businesses.</span></h1>
-  <div class="hero-media"><img src="img/pocket-2.jpg" alt="Pocket Agency" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Most small businesses can’t afford an agency and don’t have time to be one. So I built them one.</p><p>Pocket Agency is an AI marketing service for small businesses. It studies a business and its competitors, picks the one marketing move worth making that week, and makes the finished ad. The owner approves it and posts it. Nothing goes out until they say so.</p><p>I still haven’t coded a day in my life. What I have is a career spent learning what a good ad is and what a bad one costs.</p><p>I built Pocket Agency with Claude and ChatGPT as working partners, on GitHub and Railway, with a PostgreSQL database behind it. Claude writes and ships the code. ChatGPT drafts the industry briefs. I write the tickets, set the standards, and decide what is good enough to send. There are a few hundred tickets so far.</p><p>Most of my work is teaching it taste. It works from twelve advertising principles I pulled from people like Ogilvy and Bernbach. It takes its art direction from the business’s own website, so a taco shop doesn’t come out looking like a yoga studio. It has hard rules. Never invent a product or a picture of the owner. Never show a room that doesn’t exist. Food has to look like something you want to eat. If an ad fails a truth check, it doesn’t ship.</p><p>For me, Pocket Agency is the agency model rebuilt for a business with no marketing budget. It is also the clearest example I have of what a creative director does when the team is software.</p><p>The job turns out to be the same one. Set the bar, and say no to the work that isn’t there yet.</p><p>Pocket Agency started as a question about who gets good advertising. It became a product. It is live and still getting better.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Founder</dd><dt>Company</dt><dd>Paladin House</dd><dt>Built with</dt><dd>Claude, ChatGPT</dd><dt>Stack</dt><dd>GitHub, Railway, PostgreSQL</dd></dl><div class="films"><a class="cbtn mail" href="https://www.thepocketagency.com/"><span>Visit thepocketagency.com</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="side-media"><img src="img/pocket-1.jpg" alt="Pocket Agency" loading="lazy"></div></aside></div>
-  
-  <nav class="pager" aria-label="More work"><a href="#adland-gigs"><small>Previous</small>AdLand Gigs</a><a class="nx" href="#choose-new-jersey"><small>Next</small>Choose New Jersey</a></nav>
-</article>
-</div>
-<div id="v-choose-new-jersey" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Full funnel campaigns · Digital · Print</p>
-  <h1 class="headline flow">Choose New Jersey. <span>Put New Jersey on the shortlist.</span></h1>
-  <div class="hero-media"><img src="img/cnj-hero.jpg" alt="Choose New Jersey life sciences banner: With over 4,500 life sciences companies" loading="lazy"></div>
-  <div class="cols"><div class="body"><h3>The challenge</h3><p>New Jersey had the talent, research institutions and access to global markets that companies look for. The problem was timing. Business leaders weren’t putting the state on their shortlist early enough.</p><p>Digital Pulp’s This Is New Jersey platform gave the state one confident way to make its case across industries. Life sciences needed a sharper pitch of its own.</p><h3>The work</h3><p>We turned the broad platform into a specific case for life sciences. Consideration ads made the state’s lab space and research talent tangible. Conversion ads used real relocation stories to give decision-makers a reason to act.</p><h3>My role</h3><p>I consulted for Digital Pulp and led the creative work on the Choose New Jersey account, with a team of four. Digital Pulp created the This Is New Jersey platform and ran the wider program, including media buying and CRM.</p></div><aside class="meta"><dl><dt>Credit</dt><dd>Choose New Jersey, via Digital Pulp</dd><dt>Role</dt><dd>Creative Director</dd><dt>Scope</dt><dd>Full funnel campaigns: display, LinkedIn and Meta</dd></dl></aside></div>
-  <figure class="xblock xb-video"><p class="xlabel">Consideration · 970 x 250 display</p><video src="img/cnj-microbe.mp4" poster="img/cnj-microbe-poster.jpg" loop muted playsinline preload="none" aria-label="Consideration · 970 x 250 display"></video><figcaption>Fact-led banners made the state’s life sciences strength concrete. This one goes from 4,500 companies to New Jersey’s official state microbe. Shown here as the approved frames in sequence.</figcaption></figure><figure class="xblock xb-strip"><p class="xlabel">Conversion · 250 x 250 display</p><div class="strip"><img src="img/cnj-enzene-1.jpg" alt="Conversion · 250 x 250 display, frame 1" loading="lazy"><img src="img/cnj-enzene-2.jpg" alt="Conversion · 250 x 250 display, frame 2" loading="lazy"><img src="img/cnj-enzene-3.jpg" alt="Conversion · 250 x 250 display, frame 3" loading="lazy"><img src="img/cnj-enzene-4.jpg" alt="Conversion · 250 x 250 display, frame 4" loading="lazy"></div><figcaption>Conversion ads named companies that had already made the move. This one tells Enzene’s story, with Choose New Jersey supporting the relocation every step of the way.</figcaption></figure><figure class="xblock xb-img"><p class="xlabel">From the same account · Fortune print spread</p><img src="img/cnj-fortune.jpg" alt="From the same account · Fortune print spread" loading="lazy"><figcaption>The This Is New Jersey platform at work in print, introducing New Jersey to global business readers as The World’s State.</figcaption></figure><section class="stats" aria-label="Overall program results"><p class="xlabel">Overall program results</p><div class="nums"><div><b>760M+</b><span>Digital impressions</span></div><div><b>3,000+</b><span>Business contacts generated</span></div><div><b>~10×</b><span>Growth in qualified leads</span></div></div><p class="note">These cover the full This Is New Jersey program across industries. They are not life sciences results.</p></section>
-  <nav class="pager" aria-label="More work"><a href="#pocket-agency"><small>Previous</small>Pocket Agency</a><a class="nx" href="#tepper"><small>Next</small>Carnegie Mellon: Tepper School</a></nav>
-</article>
-</div>
-<div id="v-tepper" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Brand · Anthem film</p>
-  <h1 class="headline flow">Carnegie Mellon: Tepper School. <span>A brand vision for the business school.</span></h1>
-  <div class="hero-media"><video src="img/tepper-loop.mp4" poster="img/tepper-loop-poster.jpg" loop muted playsinline preload="none" aria-label="Carnegie Mellon: Tepper School"></video></div>
-  <div class="cols"><div class="body"><p>The Tepper School of Business at Carnegie Mellon wanted to update their image.</p><p>They asked us to create a modern, exciting vision of what their brand could mean for a next generation of leaders. This is what we delivered.</p></div><aside class="meta"><dl><dt>Client</dt><dd>Tepper School of Business, Carnegie Mellon University</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/601354341"><span>Watch the film</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  
-  <nav class="pager" aria-label="More work"><a href="#choose-new-jersey"><small>Previous</small>Choose New Jersey</a><a class="nx" href="#filter-easy"><small>Next</small>Filter Easy</a></nav>
-</article>
-</div>
-<div id="v-filter-easy" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Brand · Identity</p>
-  <h1 class="headline flow">Filter Easy. <span>Can air and fridge filters be sexy? We asked, why not?</span></h1>
-  <div class="hero-media"><video src="img/fe-loop.mp4" poster="img/fe-loop-poster.jpg" loop muted playsinline preload="none" aria-label="Filter Easy"></video></div>
-  <div class="cols"><div class="body"><p>After 8 years in the DTC market, it was time for a re-brand. I worked with our agency, WMH in Raleigh, to come up with a new logo and fun branding elements. From there, we designed all new packaging and shot custom photography. Then we built a fun website to better capture our youthful brand. After all, if you can’t have fun with air and fridge filters, you’re just doing it wrong.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Executive Creative Director</dd><dt>Agency</dt><dd>WMH, Raleigh</dd><dt>Credits</dt><dd>Chloe Holzapfel, Filter Easy Design Director.</dd></dl></aside></div>
-  <div class="gallery "><img src="img/fe-magic-pink.webp" alt="Filter Easy, image 1" loading="lazy"><img src="img/fe-magic-teal.webp" alt="Filter Easy, image 2" loading="lazy"><img src="img/fe-duo-yellow.jpg" alt="Filter Easy, image 3" loading="lazy"><img src="img/fe-duo-blue.jpg" alt="Filter Easy, image 4" loading="lazy"><img src="img/fe-grid.jpg" alt="Filter Easy, image 5" loading="lazy"><img src="img/fe-splash.jpg" alt="Filter Easy, image 6" loading="lazy"><img src="img/fe-chair.jpg" alt="Filter Easy, image 7" loading="lazy"><img src="img/fe-couch.jpg" alt="Filter Easy, image 8" loading="lazy"><img src="img/fe-fridge.jpg" alt="Filter Easy, image 9" loading="lazy"><img src="img/fe-pitcher.jpg" alt="Filter Easy, image 10" loading="lazy"><img class="wide" src="img/fe-boxes.jpg" alt="Filter Easy, image 11" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#tepper"><small>Previous</small>Carnegie Mellon: Tepper School</a><a class="nx" href="#cracker-barrel"><small>Next</small>Cracker Barrel</a></nav>
-</article>
-</div>
-<div id="v-cracker-barrel" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Relaunch</p>
-  <h1 class="headline flow">Cracker Barrel. <span>Campfire Meals, and the Worst Camper in the World.</span></h1>
-  <div class="hero-media"><img src="img/cb-1.jpg" alt="Cracker Barrel" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>After a two-year hiatus, Cracker Barrel asked us to help re-launch their Campfire Meals.</p><p>So we created a humorous, fully-integrated, geo-targeted campaign featuring the Worst Camper in the World that would find our audience as they neared Cracker Barrel restaurants on their mobile devices.</p><p>We also targeted past Cracker Barrel visitors as well as those near competitive locations. The video content was supported with social videos, mobile & digital banners, and a targeted email campaign.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Executive Creative Director</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/177602419"><span>Watch film one</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn li" href="https://vimeo.com/177250183"><span>Watch film two</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery one"><img src="img/cb-2.jpg" alt="Cracker Barrel, image 1" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#filter-easy"><small>Previous</small>Filter Easy</a><a class="nx" href="#tusk-wine"><small>Next</small>Tusk Wine</a></nav>
-</article>
-</div>
-<div id="v-tusk-wine" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Design · Packaging</p>
-  <h1 class="headline flow">Tusk Wine. <span>A new, high-end wine.</span></h1>
-  <div class="hero-media"><img src="img/tusk-1.jpg" alt="Tusk Wine" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Tusk Wine is a new, high-end wine that’s taking the luxury wine category by storm. The founders are passionate, committed and have poured their souls into the making of the wine. It took dedication and hard-work to sample enough product to bring this brand to life. That’s how committed we were.</p></div><aside class="meta"><dl><dt>Credits</dt><dd>Mark Wiegard, CD and Art Director.</dd></dl></aside></div>
-  
-  <nav class="pager" aria-label="More work"><a href="#cracker-barrel"><small>Previous</small>Cracker Barrel</a><a class="nx" href="#sony"><small>Next</small>Sony Alpha</a></nav>
-</article>
-</div>
-<div id="v-sony" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Print</p>
-  <h1 class="headline flow">Sony Alpha. <span>Launch of Sony’s first digital SLR.</span></h1>
-  <div class="hero-media"><img src="img/sony-1.jpg" alt="Sony Alpha" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>For the launch of Sony’s first digital SLR, the goal was to highlight the dust-proof nature of the Sony’s built-in dust protection system. The launch was an incredible success and first year sales exceeded initial projections.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Bagby</dd><dt>Credits</dt><dd>Robert Frolich, Art Director.</dd></dl></aside></div>
-  <div class="gallery one"><img src="img/sony-2.jpg" alt="Sony Alpha, image 1" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#tusk-wine"><small>Previous</small>Tusk Wine</a><a class="nx" href="#jim-beam"><small>Next</small>Jim Beam Honey</a></nav>
-</article>
-</div>
-<div id="v-jim-beam" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Print</p>
-  <h1 class="headline flow">Jim Beam Honey. <span>Honey bourbon, in three headlines.</span></h1>
-  
-  <div class="cols"><div class="body"><p>Bourbon. Plus honey. Enough said.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Proof</dd><dt>Credits</dt><dd>Amy Stanec, Art Director. Greg Pollack, CD.</dd></dl></aside></div>
-  <div class="gallery three"><img src="img/jb-1.jpg" alt="Jim Beam Honey, image 1" loading="lazy"><img src="img/jb-2.jpg" alt="Jim Beam Honey, image 2" loading="lazy"><img src="img/jb-3.jpg" alt="Jim Beam Honey, image 3" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#sony"><small>Previous</small>Sony Alpha</a><a class="nx" href="#depaul"><small>Next</small>DePaul University</a></nav>
-</article>
-</div>
-<div id="v-depaul" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Brand</p>
-  <h1 class="headline flow">DePaul University. <span>This is not a bus shelter.</span></h1>
-  
-  <div class="cols"><div class="body"><p>DePaul University needed a new branding campaign.</p><p>I was happy to help.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/308334099"><span>Watch the film</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery three"><img src="img/depaul-1.jpg" alt="DePaul University, image 1" loading="lazy"><img src="img/depaul-2.jpg" alt="DePaul University, image 2" loading="lazy"><img src="img/depaul-3.jpg" alt="DePaul University, image 3" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#jim-beam"><small>Previous</small>Jim Beam Honey</a><a class="nx" href="#princeton"><small>Next</small>Princeton University</a></nav>
-</article>
-</div>
-<div id="v-princeton" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Brand</p>
-  <h1 class="headline flow">Princeton University. <span>Venture Forward.</span></h1>
-  <div class="hero-media"><img src="img/pr-1.jpg" alt="Princeton University" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Digital Pulp is a premier NY-based agency that focuses on Higher Ed. They asked me to help Princeton create a new branding and annual giving campaign for 2020.</p><p>Working with Princeton and Digital Pulp was a wonderful, collaborative process.</p></div><aside class="meta"><dl><dt>Agency</dt><dd>Digital Pulp</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/494187523"><span>Watch the film</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery "><img src="img/pr-2.jpg" alt="Princeton University, image 1" loading="lazy"><img src="img/pr-3.jpg" alt="Princeton University, image 2" loading="lazy"><img src="img/pr-4.jpg" alt="Princeton University, image 3" loading="lazy"><img src="img/pr-5.jpg" alt="Princeton University, image 4" loading="lazy"><img src="img/pr-9.jpg" alt="Princeton University, image 5" loading="lazy"><img src="img/pr-10.jpg" alt="Princeton University, image 6" loading="lazy"><img src="img/pr-6.jpg" alt="Princeton University, image 7" loading="lazy"><img src="img/pr-8.jpg" alt="Princeton University, image 8" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#depaul"><small>Previous</small>DePaul University</a><a class="nx" href="#transunion"><small>Next</small>TransUnion</a></nav>
-</article>
-</div>
-<div id="v-transunion" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Brand · Digital</p>
-  <h1 class="headline flow">TransUnion. <span>A total rebrand and a new website.</span></h1>
-  <div class="hero-media"><img src="img/tu-3.jpg" alt="TransUnion" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>TransUnion asked for a total rebrand. Working with the design agency, Avenue, I led the team that re-designed and overhauled their old school website. Working with UX, developers and content strategists, we created a thoroughly modern site with a clean and streamlined interface built for today.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Digitas</dd><dt>Design partner</dt><dd>Avenue</dd></dl></aside></div>
-  <div class="gallery "><img src="img/tu-4.jpg" alt="TransUnion, image 1" loading="lazy"><img src="img/tu-5.jpg" alt="TransUnion, image 2" loading="lazy"><img src="img/tu-6.jpg" alt="TransUnion, image 3" loading="lazy"><img src="img/tu-1.jpg" alt="TransUnion, image 4" loading="lazy"><img src="img/tu-2.jpg" alt="TransUnion, image 5" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#princeton"><small>Previous</small>Princeton University</a><a class="nx" href="#equal"><small>Next</small>Equal</a></nav>
-</article>
-</div>
-<div id="v-equal" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Brand · Social</p>
-  <h1 class="headline flow">Equal. <span>Eighty years old, with a new look.</span></h1>
-  <div class="hero-media"><img src="img/equal-1.jpg" alt="Equal" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>After 80 years, how do you say anything new about Equal? We took Equal back to basics and gave it a hipper more modern look for a new generation across social, digital and mobile. After all, life’s sweeter with Equal.</p></div><aside class="meta"><dl><dt>Scope</dt><dd>Social, digital and mobile</dd></dl></aside></div>
-  <div class="gallery "><img src="img/equal-2.jpg" alt="Equal, image 1" loading="lazy"><img src="img/equal-3.jpg" alt="Equal, image 2" loading="lazy"><img src="img/equal-oatmeal.webp" alt="Equal, image 3" loading="lazy"><img src="img/equal-wwl.webp" alt="Equal, image 4" loading="lazy"><img class="wide" src="img/equal-4.jpg" alt="Equal, image 5" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#transunion"><small>Previous</small>TransUnion</a><a class="nx" href="#samsung-facebook"><small>Next</small>Samsung Facebook</a></nav>
-</article>
-</div>
-<div id="v-samsung-facebook" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Digital · Social</p>
-  <h1 class="headline flow">Samsung Facebook. <span>From 11,000 likes to over 11 million in a year.</span></h1>
-  <div class="hero-media"><img src="img/sfb-1.jpg" alt="Samsung Facebook" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Samsung has one of the fastest growing pages in Facebook’s history, skyrocketing from 11,000 likes to over 11 million in a year. Working with our tech and social teams, I led the creative team that helped build the interactive guide to their Galaxy phones. It was a site within Facebook that included real-time RSS feeds of news and videos about Galaxy phones and a 3D viewer for every model plus their features. Some of the things we did have never been done before on Facebook.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Razorfish</dd></dl></aside></div>
-  <div class="gallery "><img src="img/sfb-2.jpg" alt="Samsung Facebook, image 1" loading="lazy"><img src="img/sfb-3.jpg" alt="Samsung Facebook, image 2" loading="lazy"><img src="img/sfb-4.jpg" alt="Samsung Facebook, image 3" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#equal"><small>Previous</small>Equal</a><a class="nx" href="#chicago-tech-plan"><small>Next</small>City of Chicago Tech Plan</a></nav>
-</article>
-</div>
-<div id="v-chicago-tech-plan" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Digital · Print</p>
-  <h1 class="headline flow">City of Chicago Tech Plan. <span>The city’s first Tech Plan, for web and print.</span></h1>
-  <div class="hero-media"><img src="img/chi-1.jpg" alt="City of Chicago Tech Plan" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Mayor Rahm Emanuel asked Digitas to translate Chicago’s first ever Tech Plan for web and print.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Creative Director</dd><dt>Agency</dt><dd>Digitas</dd><dt>Credits</dt><dd>Camilo Medina, Designer. Matthew Jacobson, Head of Design. Kristen Miller, Head of UX.</dd></dl></aside></div>
-  <div class="gallery three"><img src="img/chi-3.jpg" alt="City of Chicago Tech Plan, image 1" loading="lazy"><img src="img/chi-4.jpg" alt="City of Chicago Tech Plan, image 2" loading="lazy"><img src="img/chi-5.jpg" alt="City of Chicago Tech Plan, image 3" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#samsung-facebook"><small>Previous</small>Samsung Facebook</a><a class="nx" href="#farm-to-fork"><small>Next</small>Farm to Fork</a></nav>
-</article>
-</div>
-<div id="v-farm-to-fork" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Brand · Launch</p>
-  <h1 class="headline flow">Farm to Fork. <span>Launching a pasta sauce that had a name and a recipe.</span></h1>
-  <div class="hero-media"><img src="img/f2f-1.jpg" alt="Farm to Fork" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>Mizkan asked us to launch their new premium pasta sauce. All they had was the name, Farm to Fork, and recipe made with wholesome ingredients from sustainable family farms.</p><p>The rest was up to us, including branding, tone of voice, the website, digital work as well as shooting a tomato harvest in 110 degree weather in mid-July. I think the results were pretty tasty.</p></div><aside class="meta"><dl><dt>Client</dt><dd>Mizkan</dd></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/312604256"><span>Watch the film</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside></div>
-  <div class="gallery "><img src="img/f2f-4.jpg" alt="Farm to Fork, image 1" loading="lazy"><img src="img/f2f-5.jpg" alt="Farm to Fork, image 2" loading="lazy"><img src="img/f2f-2.jpg" alt="Farm to Fork, image 3" loading="lazy"><img src="img/f2f-3.jpg" alt="Farm to Fork, image 4" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#chicago-tech-plan"><small>Previous</small>City of Chicago Tech Plan</a><a class="nx" href="#coleman"><small>Next</small>Coleman</a></nav>
-</article>
-</div>
-<div id="v-coleman" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Campaign · Print</p>
-  <h1 class="headline flow">Coleman. <span>A Kelly Awards finalist.</span></h1>
-  <div class="hero-media"><img src="img/col-1.jpg" alt="Coleman" loading="lazy"></div>
-  <div class="cols"><div class="body"><p>This campaign for Coleman was nominated for the Kelly awards.</p></div><aside class="meta"><dl><dt>Role</dt><dd>Associate Creative Director</dd><dt>Agency</dt><dd>BBDO</dd><dt>Credits</dt><dd>Paul Szary, Art Director.</dd></dl></aside></div>
-  <div class="gallery "><img src="img/col-2.jpg" alt="Coleman, image 1" loading="lazy"><img src="img/col-3.jpg" alt="Coleman, image 2" loading="lazy"></div>
-  <nav class="pager" aria-label="More work"><a href="#farm-to-fork"><small>Previous</small>Farm to Fork</a><a class="nx" href="#reel"><small>Next</small>The reel</a></nav>
-</article>
-</div>
-<div id="v-reel" class="view sub" hidden>
-<header class="bar static"><span class="who"><a class="me" href="#home">David Shih</a><span class="tag">Executive Creative Director solving business problems with ideas and elbow grease.</span></span><nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></header>
-<article class="case">
-  <a class="back" href="#work">← All work</a>
-  <p class="kicker">Film · Broadcast</p>
-  <h1 class="headline flow">The reel. <span>A few highlights from a lot of shoots.</span></h1>
-  
-  <div class="cols"><div class="body"><p>Just a few highlights of the many commercials I’ve shot over my career.</p></div><aside class="meta"><dl></dl><div class="films"><a class="cbtn li" href="https://vimeo.com/18578479"><span>Watch the reel</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="side-media"><img src="img/sf-loop.webp" alt="The reel" loading="lazy"></div></aside></div>
-  
-  <nav class="pager" aria-label="More work"><a href="#coleman"><small>Previous</small>Coleman</a><a class="nx" href="#samsung"><small>Next</small>Samsung</a></nav>
-</article>
-</div>
+<!-- resume, written by make_resume.py -->
+<article id="resume" class="cv" hidden><canvas id="air" aria-hidden="true"></canvas>
+<div id="flight"><div id="stage"><canvas aria-hidden="true"></canvas><div id="strip"><div id="cvhead"><h1>Making the ideas that solve business problems.</h1><a href="#plain">or read the plain version</a></div><div aria-hidden="true"><div class="stop"><i>1998 to 2004</i><b>BBDO Detroit</b><span>Associate Creative Director. Jeep, Chrysler, Coleman</span></div><div class="stop"><i>2005 to 2006</i><b>Bagby &amp; Company</b><span>Creative Director. Sony, International Truck and Engine</span></div><div class="stop"><i>2007 to 2010</i><b>DDB Chicago</b><span>Creative Director. State Farm, Sea World, H&amp;R Block</span></div><div class="stop"><i>2010 to 2011</i><b>Freelance</b><span>Creative Director. Blackberry, Kraft, Chevy, Herman Miller Healthcare, DePaul, Jim Beam</span></div><div class="stop"><i>2011 to 2012</i><b>Razorfish</b><span>Creative Director. Samsung</span></div><div class="stop"><i>2012 to 2014</i><b>Digitas Chicago</b><span>Associate Creative Director, Sprint. Creative Director, TransUnion</span></div><div class="stop"><i>2014 to 2019</i><b>Epsilon Chicago</b><span>VP, Executive Creative Director. Content Group</span></div><div class="stop"><i>2020 to 2026</i><b>Second Nature</b><span>Executive Creative Director</span></div><div class="stop"><i>2026 to present</i><b>Paladin House</b><span>Founder. Pocket Agency, AdLand Gigs</span></div></div></div></div></div>
+<div id="hang" aria-hidden="true"><canvas></canvas></div>
+<div id="plain"><h2>David Shih</h2><p class="lede">Over the course of his career, David has led creative work for brands including Samsung, Jeep, Sony, Chrysler, Jim Beam, and Sprint, spanning digital, traditional, and integrated platforms. His work has been recognized by Cannes, the Effies, Communication Arts, the Clios, the London International Advertising Awards, and the Kelly Awards.</p><p>His approach blends strategy, data, and human insight to create ideas that work seamlessly across channels. That philosophy has helped deliver results at scale, including a digital out-of-home campaign for the Samsung Galaxy S3, part of the largest launch in Samsung’s history. The work earned an Effie and was featured in The New York Times, Wired, Mashable, and Contagious.</p><p>His career includes creative leadership roles at Second Nature, DDB Chicago, Epsilon, Razorfish, and Bagby &amp; Company, along with experience across networks such as Goodby, Digitas, BBDO Detroit, Hal Riney Chicago, WPP, Leo Burnett, Team Detroit, Havas, and FCB. Today, he brings that agency foundation to in-house and advisory roles, partnering with leadership teams to turn strategy into creative that drives clarity, differentiation, and growth.</p>
+<h3>Work history</h3><ol><li><i>2026 to present</i><div><b>Paladin House</b><span>Founder. Pocket Agency, AdLand Gigs</span></div></li><li><i>2020 to 2026</i><div><b>Second Nature</b><span>Executive Creative Director</span></div></li><li><i>2014 to 2019</i><div><b>Epsilon Chicago</b><span>VP, Executive Creative Director. Content Group</span></div></li><li><i>2012 to 2014</i><div><b>Digitas Chicago</b><span>Associate Creative Director, Sprint. Creative Director, TransUnion</span></div></li><li><i>2011 to 2012</i><div><b>Razorfish</b><span>Creative Director. Samsung</span></div></li><li><i>2010 to 2011</i><div><b>Freelance</b><span>Creative Director. Blackberry, Kraft, Chevy, Herman Miller Healthcare, DePaul, Jim Beam</span></div></li><li><i>2007 to 2010</i><div><b>DDB Chicago</b><span>Creative Director. State Farm, Sea World, H&amp;R Block</span></div></li><li><i>2005 to 2006</i><div><b>Bagby &amp; Company</b><span>Creative Director. Sony, International Truck and Engine</span></div></li><li><i>1998 to 2004</i><div><b>BBDO Detroit</b><span>Associate Creative Director. Jeep, Chrysler, Coleman</span></div></li></ol>
+<h3>Education</h3><p>University of Texas. BS in Communication, Advertising.</p><h3>Awards</h3><p>London International Advertising Awards, Cannes, Bronze Effie, Communication Arts, Clios, Gold and Silver Caddies, AAF Silver Addy, and the Kelly Awards.</p>
+<div class="links"><a href="mailto:davidvshih@gmail.com">davidvshih@gmail.com</a><a href="https://www.linkedin.com/in/david-shih-creative/" target="_blank" rel="noopener">LinkedIn</a><a href="#projects">See the work</a></div></div></article>
+<!-- /resume -->
+<div id="sheet" hidden><i></i></div>
+<!-- case studies, written by make_star_cases.py -->
+<article class="case" id="jeep" hidden><div class="head"><h1>Jeep</h1><p>Mars Rover, and a few years of very good cars.</p></div>
+<figure class="m wide" style="--r:1.3636"><video src="media/mars-rover.mp4" poster="media/mars-rover-poster.jpg" width="960" height="704" controls playsinline preload="none" aria-label="Mars Rover, a thirty second Jeep commercial"></video></figure><div class="copy"><p>I’m a car buff. I was lucky enough to work on Jeep for a few years at BBDO Detroit. Jeep was and still is one of the best car brands ever. We had the pleasure of shooting a few spots with Michael Bay. He gave us some of the footage from Armageddon and even flipped an 18-wheeler for us. Good times.</p><div class="links"><a href="https://vimeo.com/319094465" target="_blank" rel="noopener">Watch Murphy’s Law</a></div><dl><div><dt>Role</dt><dd>Associate Creative Director</dd></div><div><dt>Agency</dt><dd>BBDO Detroit</dd></div></dl></div>
+<figure class="m l" style="--r:1.6436"><img src="media/work/jeep-1.jpg" width="950" height="578" alt="Jeep, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.4729"><img src="media/work/jeep-2.jpg" width="950" height="645" alt="Jeep, image 2" loading="lazy"></figure><figure class="m l" style="--r:1.4752"><img src="media/work/jeep-3.jpg" width="950" height="644" alt="Jeep, image 3" loading="lazy"></figure><figure class="m r" style="--r:1.6408"><img src="media/work/jeep-4.jpg" width="950" height="579" alt="Jeep, image 4" loading="lazy"></figure><figure class="m l" style="--r:0.6939"><img src="media/work/jeep-5.jpg" width="950" height="1369" alt="Jeep, image 5" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#state-farm"><span>next</span> State Farm</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="state-farm" hidden><div class="head"><h1>State Farm</h1><p>NFL sponsorship work for DDB.</p></div>
+<figure class="m wide" style="--r:1.7778"><video src="media/lebron.mp4" poster="media/lebron-loop-poster.jpg" width="960" height="540" controls playsinline preload="none" aria-label="State Farm commercial with LeBron James in a Cleveland Browns uniform"></video></figure><div class="copy"><p>State Farm is a major sponsor of the NFL. Why? Because football is awesome.</p><div class="links"><a href="https://vimeo.com/85062379" target="_blank" rel="noopener">Watch film one</a><a href="https://vimeo.com/85062233" target="_blank" rel="noopener">Watch film two</a></div><dl><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Agency</dt><dd>DDB</dd></div><div><dt>Credits</dt><dd>Alex Zamiar, Art Director. Jonathan Richman, Copywriter. John Siebert, GCD. Liat Ebersohl, Producer.</dd></div></dl></div>
+<figure class="m l" style="--r:2.0107"><img src="media/work/sf-1.jpg" width="1500" height="746" alt="State Farm, image 1" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#pocket-agency"><span>next</span> Pocket Agency</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="pocket-agency" hidden><div class="head"><h1>Pocket Agency</h1><p>I built an AI agency for small businesses.</p></div>
+<figure class="m wide" style="--r:1.7778"><video src="media/pocket-film.mp4" poster="media/pocket-film-poster.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Pocket Agency film: a giant ad agency tower folds up until it fits in a small business owner’s pocket"></video></figure><div class="copy"><p>Most small businesses can’t afford an agency and don’t have time to be one. So I built them one.</p><p>Pocket Agency is an AI marketing service for small businesses. It studies a business and its competitors, picks the one marketing move worth making that week, and makes the finished ad. The owner approves it and posts it. Nothing goes out until they say so.</p><p>I still haven’t coded a day in my life. What I have is a career spent learning what a good ad is and what a bad one costs.</p><p>I built Pocket Agency with Claude and ChatGPT as working partners, on GitHub and Railway, with a PostgreSQL database behind it. Claude writes and ships the code. ChatGPT drafts the industry briefs. I write the tickets, set the standards, and decide what is good enough to send. There are a few hundred tickets so far.</p><p>Most of my work is teaching it taste. It works from twelve advertising principles I pulled from people like Ogilvy and Bernbach. It takes its art direction from the business’s own website, so a taco shop doesn’t come out looking like a yoga studio. It has hard rules. Never invent a product or a picture of the owner. Never show a room that doesn’t exist. Food has to look like something you want to eat. If an ad fails a truth check, it doesn’t ship.</p><p>For me, Pocket Agency is the agency model rebuilt for a business with no marketing budget. It is also the clearest example I have of what a creative director does when the team is software.</p><p>The job turns out to be the same one. Set the bar, and say no to the work that isn’t there yet.</p><p>Pocket Agency started as a question about who gets good advertising. It became a product. It is live and still getting better.</p><div class="links"><a href="https://www.thepocketagency.com/" target="_blank" rel="noopener">Visit thepocketagency.com</a></div><dl><div><dt>Role</dt><dd>Founder</dd></div><div><dt>Company</dt><dd>Paladin House</dd></div><div><dt>Built with</dt><dd>Claude, ChatGPT</dd></div><div><dt>Stack</dt><dd>GitHub, Railway, PostgreSQL</dd></div></dl></div>
+<figure class="m l" style="--r:1.7246"><img src="media/work/pocket-2.jpg" width="1440" height="835" alt="Pocket Agency, image 1" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#second-nature"><span>next</span> Second Nature</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="second-nature" hidden><div class="head"><h1>Second Nature</h1><p>I built the creative team that helped it grow beyond air filters.</p></div>
+<figure class="m wide" style="--r:1.7826"><video src="media/work/sn-loop.mp4" poster="media/work/sn-loop-poster.jpg" width="738" height="414" muted loop playsinline preload="none" aria-label="Second Nature"></video></figure><div class="copy"><p>When I joined in 2020, Second Nature was best known for delivering air filters on subscription. Its property management business was growing, and it needed a brand that could explain what it offered beyond the filter in the box.</p><p>As Executive Creative Director, I built and led the in-house creative team. We gave Second Nature’s property management business an identity distinct from FilterEasy, partnered with Blend to launch a dedicated HubSpot site, and turned the Resident Benefits Package into a story the sales team could tell.</p><p>We carried that story into sales materials, films, and national industry events, and supported the launch of the Resident Experience Platform in 2025.</p><div class="links"><a href="https://www.blendb2b.com/work/second-nature" target="_blank" rel="noopener">Blend case study</a><a href="https://www.secondnature.com/blog/introducing-resident-experience-platform" target="_blank" rel="noopener">The 2025 platform launch</a><a href="https://vimeo.com/693107508" target="_blank" rel="noopener">Watch Camelot</a><a href="https://www.secondnature.com/series/manage-this" target="_blank" rel="noopener">Watch Manage This!</a></div><dl><div><dt>Role</dt><dd>Executive Creative Director</dd></div><div><dt>Tenure</dt><dd>March 2020 to January 2026</dd></div><div><dt>Company</dt><dd>Property technology, Raleigh</dd></div><div><dt>Led</dt><dd>In-house creative team</dd></div><div><dt>Website partner</dt><dd>Blend, on HubSpot</dd></div></dl></div>
+<div class="stats"><div><p><b>2,500<i>+</i></b>Property managers served. Company scale, as Second Nature reported in January 2026.</p><p><b>401</b>VIP registrations at 2024 NARPM Nationals</p><p><b>226</b>Sales-accepted leads at 2024 NARPM Nationals</p></div><p>The first number is company scale. The NARPM results come from a cross-functional activation led by Event Marketing. My team made the on-site creative. <a href="https://www.secondnature.com/blog/what-is-a-resident-benefits-package" target="_blank" rel="noopener">Source</a></p></div>
+<figure class="m l" style="--r:1.7749"><img src="media/work/sn-site.jpg" width="1940" height="1093" alt="The dedicated HubSpot site for the property management business, built with Blend." loading="lazy"><figcaption><b>The website</b>The dedicated HubSpot site for the property management business, built with Blend.</figcaption></figure><figure class="m r" style="--r:1.7778"><img src="media/work/sn-brand.jpg" width="2400" height="1350" alt="Logo, mark, type and color for the property management brand." loading="lazy"><figcaption><b>The identity</b>Logo, mark, type and color for the property management brand.</figcaption></figure><figure class="m l" style="--r:1.7778"><video src="media/work/sn-manifesto.mp4" poster="media/work/sn-manifesto-poster.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="The manifesto film for the 2024 NARPM Nationals."></video><figcaption><b>NARPM 2024 manifesto film</b>The manifesto film for the 2024 NARPM Nationals.</figcaption></figure><figure class="m r"><a class="play" href="https://www.secondnature.com/series/manage-this" target="_blank" rel="noopener">Watch Manage This!</a><figcaption><b>Manage This! original series</b>A video series for property managers. Each guest answers questions about their business while getting through an obstacle course. I led it from the concept through the shoot, including finding the production vendors.</figcaption></figure><nav class="end" aria-label="More work"><a class="nx" href="#adland-gigs"><span>next</span> AdLand Gigs</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="adland-gigs" hidden><div class="head"><h1>AdLand Gigs</h1><p>A job search secret weapon for creative and marketing people.</p></div>
+<figure class="m wide" style="--r:1.0000"><img src="media/work/adland-1.jpg" width="779" height="779" alt="AdLand Gigs" loading="lazy"></figure><div class="copy"><p>It’s brutally hard to find a good marketing job right now. So I built myself a secret weapon.</p><p>AdLand Gigs is an AI-assisted job discovery platform for creative, brand, marketing, strategy, content, design, and growth roles. It scans public job sources, filters for roles that are actually relevant to marketing people, and packages them into a simple daily digest.</p><p>I haven’t coded a day in my life, unless you count writing BASIC in middle school a long time ago. But I’m an experienced creative leader who knows how to define a problem, shape a product, write with precision, test an idea, and use AI as a working partner.</p><p>I built AdLand Gigs using a lean modern stack: Python, GitHub, Railway, automated scrapers, job feed parsing, AI-assisted filtering, email delivery, and a Squarespace/Wix-style front-end workflow. With AI’s help, I was able to architect the system, troubleshoot the code, refine the logic, and keep improving the product without pretending to be a software engineer.</p><p>For me, AdLand Gigs is more than a side project. It’s a working example of how I think modern creative leadership is changing.</p><p>Today’s creative leaders need taste, strategy, storytelling, and craft. But they also need enough technical fluency to build momentum. They need to know how to spot a problem, use AI intelligently, prototype a system, and turn an idea into something real without waiting for a perfect brief, a massive team, or a six-month roadmap.</p><p>AdLand Gigs started as a personal pain point. It became a product. And it is still evolving.</p><div class="links"><a href="https://www.adlandgigs.com/" target="_blank" rel="noopener">Visit adlandgigs.com</a></div><dl><div><dt>Role</dt><dd>Founder, builder</dd></div><div><dt>Stack</dt><dd>Python, GitHub, Railway</dd></div></dl></div>
+<nav class="end" aria-label="More work"><a class="nx" href="#sony"><span>next</span> Sony Alpha</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="sony" hidden><div class="head"><h1>Sony Alpha</h1><p>Launch of Sony’s first digital SLR.</p></div>
+<figure class="m wide" style="--r:1.4706"><img src="media/work/sony-1.jpg" width="950" height="646" alt="Sony Alpha" loading="lazy"></figure><div class="copy"><p>For the launch of Sony’s first digital SLR, the goal was to highlight the dust-proof nature of the Sony’s built-in dust protection system. The launch was an incredible success and first year sales exceeded initial projections.</p><dl><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Agency</dt><dd>Bagby</dd></div><div><dt>Credits</dt><dd>Robert Frolich, Art Director.</dd></div></dl></div>
+<figure class="m l" style="--r:1.4706"><img src="media/work/sony-2.jpg" width="950" height="646" alt="Sony Alpha, image 1" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#samsung"><span>next</span> Samsung</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="samsung" hidden><div class="head"><h1>Samsung</h1><p>The Galaxy S III launch that took over Times Square.</p></div>
+<figure class="m wide" style="--r:1.5004"><img src="media/work/samsung-1.jpg" width="2000" height="1333" alt="Samsung" loading="lazy"></figure><div class="copy"><p>When Samsung launched their flagship phone, the Galaxy S III, they asked us to create a Times Square event that had never been done before—based on the sharing capabilities of the phone. So we asked ourselves, what do people always do in Times Square? They take pictures.</p><p>And then, we took it to extremes.</p><p>Four days in Times Square later and with over 1,200 folks sharing their best moves to the giant Samsung screen—it was part of Samsung’s biggest mobile phone launch ever.</p><div class="links"><a href="https://vimeo.com/47114738" target="_blank" rel="noopener">Watch the film</a></div><dl><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Agency</dt><dd>Razorfish</dd></div></dl></div>
+<figure class="m l" style="--r:1.5000"><img src="media/work/samsung-2.jpg" width="1800" height="1200" alt="Samsung, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.5000"><img src="media/work/samsung-3.jpg" width="1800" height="1200" alt="Samsung, image 2" loading="lazy"></figure><figure class="m l" style="--r:0.6667"><img src="media/work/samsung-4.jpg" width="1200" height="1800" alt="Samsung, image 3" loading="lazy"></figure><figure class="m r" style="--r:0.6667"><img src="media/work/samsung-5.jpg" width="1200" height="1800" alt="Samsung, image 4" loading="lazy"></figure><figure class="m l" style="--r:1.5000"><img src="media/work/samsung-6.jpg" width="1800" height="1200" alt="Samsung, image 5" loading="lazy"></figure><figure class="m r" style="--r:1.5000"><img src="media/work/samsung-7.jpg" width="1800" height="1200" alt="Samsung, image 6" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#choose-new-jersey"><span>next</span> Choose New Jersey</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="choose-new-jersey" hidden><div class="head"><h1>Choose New Jersey</h1><p>Put New Jersey on the shortlist.</p></div>
+<figure class="m wide" style="--r:3.8800"><img src="media/work/cnj-hero.jpg" width="1940" height="500" alt="Choose New Jersey life sciences banner: With over 4,500 life sciences companies" loading="lazy"></figure><div class="copy"><h2>The challenge</h2><p>New Jersey had the talent, research institutions and access to global markets that companies look for. The problem was timing. Business leaders weren’t putting the state on their shortlist early enough.</p><p>Digital Pulp’s This Is New Jersey platform gave the state one confident way to make its case across industries. Life sciences needed a sharper pitch of its own.</p><h2>The work</h2><p>We turned the broad platform into a specific case for life sciences. Consideration ads made the state’s lab space and research talent tangible. Conversion ads used real relocation stories to give decision-makers a reason to act.</p><h2>My role</h2><p>I consulted for Digital Pulp and led the creative work on the Choose New Jersey account, with a team of four. Digital Pulp created the This Is New Jersey platform and ran the wider program, including media buying and CRM.</p><dl><div><dt>Credit</dt><dd>Choose New Jersey, via Digital Pulp</dd></div><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Scope</dt><dd>Full funnel campaigns: display, LinkedIn and Meta</dd></div></dl></div>
+<div class="stats"><div><p><b>760M<i>+</i></b>Digital impressions</p><p><b>3,000<i>+</i></b>Business contacts generated</p><p><b>~10×</b>Growth in qualified leads</p></div><p>These cover the full This Is New Jersey program across industries. They are not life sciences results.</p></div>
+<figure class="m l" style="--r:3.8800"><video src="media/work/cnj-microbe.mp4" poster="media/work/cnj-microbe-poster.jpg" width="1940" height="500" muted loop playsinline preload="none" aria-label="Fact-led banners made the state’s life sciences strength concrete. This one goes from 4,500 companies to New Jersey’s official state microbe. Shown here as the approved frames in sequence."></video><figcaption><b>Consideration · 970 x 250 display</b>Fact-led banners made the state’s life sciences strength concrete. This one goes from 4,500 companies to New Jersey’s official state microbe. Shown here as the approved frames in sequence.</figcaption></figure><figure class="m r"><div class="strip"><img src="media/work/cnj-enzene-1.jpg" width="1000" height="1000" alt="Conversion · 250 x 250 display" loading="lazy"><img src="media/work/cnj-enzene-2.jpg" width="1000" height="1000" alt="Conversion · 250 x 250 display" loading="lazy"><img src="media/work/cnj-enzene-3.jpg" width="1000" height="1000" alt="Conversion · 250 x 250 display" loading="lazy"><img src="media/work/cnj-enzene-4.jpg" width="500" height="500" alt="Conversion · 250 x 250 display" loading="lazy"></div><figcaption><b>Conversion · 250 x 250 display</b>Conversion ads named companies that had already made the move. This one tells Enzene’s story, with Choose New Jersey supporting the relocation every step of the way.</figcaption></figure><figure class="m l" style="--r:1.5000"><img src="media/work/cnj-fortune.jpg" width="2400" height="1600" alt="The This Is New Jersey platform at work in print, introducing New Jersey to global business readers as The World’s State." loading="lazy"><figcaption><b>From the same account · Fortune print spread</b>The This Is New Jersey platform at work in print, introducing New Jersey to global business readers as The World’s State.</figcaption></figure><nav class="end" aria-label="More work"><a class="nx" href="#tepper"><span>next</span> Carnegie Mellon: Tepper School</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="tepper" hidden><div class="head"><h1>Carnegie Mellon: Tepper School</h1><p>A brand vision for the business school.</p></div>
+<figure class="m wide" style="--r:1.7778"><video src="media/work/tepper-loop.mp4" poster="media/work/tepper-loop-poster.jpg" width="1536" height="864" muted loop playsinline preload="none" aria-label="Carnegie Mellon: Tepper School"></video></figure><div class="copy"><p>The Tepper School of Business at Carnegie Mellon wanted to update their image.</p><p>They asked us to create a modern, exciting vision of what their brand could mean for a next generation of leaders. This is what we delivered.</p><div class="links"><a href="https://vimeo.com/601354341" target="_blank" rel="noopener">Watch the film</a></div><dl><div><dt>Client</dt><dd>Tepper School of Business, Carnegie Mellon University</dd></div></dl></div>
+<nav class="end" aria-label="More work"><a class="nx" href="#filter-easy"><span>next</span> Filter Easy</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="filter-easy" hidden><div class="head"><h1>Filter Easy</h1><p>Can air and fridge filters be sexy? We asked, why not?</p></div>
+<figure class="m wide" style="--r:1.4688"><video src="media/work/fe-loop.mp4" poster="media/work/fe-loop-poster.jpg" width="940" height="640" muted loop playsinline preload="none" aria-label="Filter Easy"></video></figure><div class="copy"><p>After 8 years in the DTC market, it was time for a re-brand. I worked with our agency, WMH in Raleigh, to come up with a new logo and fun branding elements. From there, we designed all new packaging and shot custom photography. Then we built a fun website to better capture our youthful brand. After all, if you can’t have fun with air and fridge filters, you’re just doing it wrong.</p><dl><div><dt>Role</dt><dd>Executive Creative Director</dd></div><div><dt>Agency</dt><dd>WMH, Raleigh</dd></div><div><dt>Credits</dt><dd>Chloe Holzapfel, Filter Easy Design Director.</dd></div></dl></div>
+<figure class="m l" style="--r:1.3333"><img src="media/work/fe-magic-pink.webp" width="1400" height="1050" alt="Filter Easy, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.3333"><img src="media/work/fe-magic-teal.webp" width="1400" height="1050" alt="Filter Easy, image 2" loading="lazy"></figure><figure class="m l" style="--r:1.4995"><img src="media/work/fe-duo-yellow.jpg" width="1600" height="1067" alt="Filter Easy, image 3" loading="lazy"></figure><figure class="m r" style="--r:1.4995"><img src="media/work/fe-duo-blue.jpg" width="1600" height="1067" alt="Filter Easy, image 4" loading="lazy"></figure><figure class="m l" style="--r:1.4995"><img src="media/work/fe-grid.jpg" width="1600" height="1067" alt="Filter Easy, image 5" loading="lazy"></figure><figure class="m r" style="--r:1.4995"><img src="media/work/fe-splash.jpg" width="1600" height="1067" alt="Filter Easy, image 6" loading="lazy"></figure><figure class="m l" style="--r:1.4995"><img src="media/work/fe-chair.jpg" width="1600" height="1067" alt="Filter Easy, image 7" loading="lazy"></figure><figure class="m r" style="--r:1.4995"><img src="media/work/fe-couch.jpg" width="1600" height="1067" alt="Filter Easy, image 8" loading="lazy"></figure><figure class="m l" style="--r:1.4995"><img src="media/work/fe-fridge.jpg" width="1600" height="1067" alt="Filter Easy, image 9" loading="lazy"></figure><figure class="m r" style="--r:1.4995"><img src="media/work/fe-pitcher.jpg" width="1600" height="1067" alt="Filter Easy, image 10" loading="lazy"></figure><figure class="m wide" style="--r:1.9286"><img src="media/work/fe-boxes.jpg" width="2000" height="1037" alt="Filter Easy, image 11" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#cracker-barrel"><span>next</span> Cracker Barrel</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="cracker-barrel" hidden><div class="head"><h1>Cracker Barrel</h1><p>Campfire Meals, and the Worst Camper in the World.</p></div>
+<figure class="m wide" style="--r:1.8337"><img src="media/work/cb-1.jpg" width="1500" height="818" alt="Cracker Barrel" loading="lazy"></figure><div class="copy"><p>After a two-year hiatus, Cracker Barrel asked us to help re-launch their Campfire Meals.</p><p>So we created a humorous, fully-integrated, geo-targeted campaign featuring the Worst Camper in the World that would find our audience as they neared Cracker Barrel restaurants on their mobile devices.</p><p>We also targeted past Cracker Barrel visitors as well as those near competitive locations. The video content was supported with social videos, mobile &amp; digital banners, and a targeted email campaign.</p><div class="links"><a href="https://vimeo.com/177602419" target="_blank" rel="noopener">Watch film one</a><a href="https://vimeo.com/177250183" target="_blank" rel="noopener">Watch film two</a></div><dl><div><dt>Role</dt><dd>Executive Creative Director</dd></div></dl></div>
+<figure class="m l" style="--r:0.9933"><img src="media/work/cb-2.jpg" width="896" height="902" alt="Cracker Barrel, image 1" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#jim-beam"><span>next</span> Jim Beam Honey</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="jim-beam" hidden><div class="head"><h1>Jim Beam Honey</h1><p>Honey bourbon, in three headlines.</p></div>
+<figure class="m wide" style="--r:0.7777"><img src="media/work/jb-1.jpg" width="1312" height="1687" alt="Jim Beam Honey" loading="lazy"></figure><div class="copy"><p>Bourbon. Plus honey. Enough said.</p><dl><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Agency</dt><dd>Proof</dd></div><div><dt>Credits</dt><dd>Amy Stanec, Art Director. Greg Pollack, CD.</dd></div></dl></div>
+<figure class="m l" style="--r:0.7777"><img src="media/work/jb-2.jpg" width="1312" height="1687" alt="Jim Beam Honey, image 1" loading="lazy"></figure><figure class="m r" style="--r:0.7777"><img src="media/work/jb-3.jpg" width="1312" height="1687" alt="Jim Beam Honey, image 2" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#depaul"><span>next</span> DePaul University</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="depaul" hidden><div class="head"><h1>DePaul University</h1><p>This is not a bus shelter.</p></div>
+<figure class="m wide" style="--r:0.7500"><img src="media/work/depaul-1.jpg" width="1200" height="1600" alt="DePaul University" loading="lazy"></figure><div class="copy"><p>DePaul University needed a new branding campaign.</p><p>I was happy to help.</p><div class="links"><a href="https://vimeo.com/308334099" target="_blank" rel="noopener">Watch the film</a></div><dl><div><dt>Role</dt><dd>Creative Director</dd></div></dl></div>
+<figure class="m l" style="--r:0.6296"><img src="media/work/depaul-2.jpg" width="1200" height="1906" alt="DePaul University, image 1" loading="lazy"></figure><figure class="m r" style="--r:0.6253"><img src="media/work/depaul-3.jpg" width="1200" height="1919" alt="DePaul University, image 2" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#princeton"><span>next</span> Princeton University</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="princeton" hidden><div class="head"><h1>Princeton University</h1><p>Venture Forward.</p></div>
+<figure class="m wide" style="--r:1.7730"><img src="media/work/pr-1.jpg" width="1500" height="846" alt="Princeton University" loading="lazy"></figure><div class="copy"><p>Digital Pulp is a premier NY-based agency that focuses on Higher Ed. They asked me to help Princeton create a new branding and annual giving campaign for 2020.</p><p>Working with Princeton and Digital Pulp was a wonderful, collaborative process.</p><div class="links"><a href="https://vimeo.com/494187523" target="_blank" rel="noopener">Watch the film</a></div><dl><div><dt>Agency</dt><dd>Digital Pulp</dd></div></dl></div>
+<figure class="m l" style="--r:1.7815"><img src="media/work/pr-2.jpg" width="1500" height="842" alt="Princeton University, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.7751"><img src="media/work/pr-3.jpg" width="1500" height="845" alt="Princeton University, image 2" loading="lazy"></figure><figure class="m l" style="--r:1.7730"><img src="media/work/pr-4.jpg" width="1500" height="846" alt="Princeton University, image 3" loading="lazy"></figure><figure class="m r" style="--r:1.7773"><img src="media/work/pr-5.jpg" width="1500" height="844" alt="Princeton University, image 4" loading="lazy"></figure><figure class="m l" style="--r:1.7773"><img src="media/work/pr-9.jpg" width="1500" height="844" alt="Princeton University, image 5" loading="lazy"></figure><figure class="m r" style="--r:1.7794"><img src="media/work/pr-10.jpg" width="1500" height="843" alt="Princeton University, image 6" loading="lazy"></figure><figure class="m l" style="--r:1.3345"><img src="media/work/pr-6.jpg" width="1500" height="1124" alt="Princeton University, image 7" loading="lazy"></figure><figure class="m r" style="--r:0.7400"><img src="media/work/pr-8.jpg" width="1110" height="1500" alt="Princeton University, image 8" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#transunion"><span>next</span> TransUnion</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="transunion" hidden><div class="head"><h1>TransUnion</h1><p>A total rebrand and a new website.</p></div>
+<figure class="m wide" style="--r:2.0000"><img src="media/work/tu-3.jpg" width="1500" height="750" alt="TransUnion" loading="lazy"></figure><div class="copy"><p>TransUnion asked for a total rebrand. Working with the design agency, Avenue, I led the team that re-designed and overhauled their old school website. Working with UX, developers and content strategists, we created a thoroughly modern site with a clean and streamlined interface built for today.</p><dl><div><dt>Role</dt><dd>Creative Director</dd></div><div><dt>Agency</dt><dd>Digitas</dd></div><div><dt>Design partner</dt><dd>Avenue</dd></div></dl></div>
+<figure class="m l" style="--r:1.9973"><img src="media/work/tu-4.jpg" width="1500" height="751" alt="TransUnion, image 1" loading="lazy"></figure><figure class="m r" style="--r:2.0000"><img src="media/work/tu-5.jpg" width="1500" height="750" alt="TransUnion, image 2" loading="lazy"></figure><figure class="m l" style="--r:2.0027"><img src="media/work/tu-6.jpg" width="1500" height="749" alt="TransUnion, image 3" loading="lazy"></figure><figure class="m r" style="--r:0.9664"><img src="media/work/tu-1.jpg" width="1440" height="1490" alt="TransUnion, image 4" loading="lazy"></figure><figure class="m l" style="--r:1.0112"><img src="media/work/tu-2.jpg" width="1442" height="1426" alt="TransUnion, image 5" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#farm-to-fork"><span>next</span> Farm to Fork</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="farm-to-fork" hidden><div class="head"><h1>Farm to Fork</h1><p>Launching a pasta sauce that had a name and a recipe.</p></div>
+<figure class="m wide" style="--r:1.7778"><img src="media/work/f2f-1.jpg" width="1920" height="1080" alt="Farm to Fork" loading="lazy"></figure><div class="copy"><p>Mizkan asked us to launch their new premium pasta sauce. All they had was the name, Farm to Fork, and recipe made with wholesome ingredients from sustainable family farms.</p><p>The rest was up to us, including branding, tone of voice, the website, digital work as well as shooting a tomato harvest in 110 degree weather in mid-July. I think the results were pretty tasty.</p><div class="links"><a href="https://vimeo.com/312604256" target="_blank" rel="noopener">Watch the film</a></div><dl><div><dt>Client</dt><dd>Mizkan</dd></div></dl></div>
+<figure class="m l" style="--r:1.6584"><img src="media/work/f2f-4.jpg" width="2000" height="1206" alt="Farm to Fork, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.6584"><img src="media/work/f2f-5.jpg" width="2000" height="1206" alt="Farm to Fork, image 2" loading="lazy"></figure><figure class="m l" style="--r:0.7235"><img src="media/work/f2f-2.jpg" width="1536" height="2123" alt="Farm to Fork, image 3" loading="lazy"></figure><figure class="m r" style="--r:0.7235"><img src="media/work/f2f-3.jpg" width="1536" height="2123" alt="Farm to Fork, image 4" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#coleman"><span>next</span> Coleman</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="coleman" hidden><div class="head"><h1>Coleman</h1><p>A Kelly Awards finalist.</p></div>
+<figure class="m wide" style="--r:1.5273"><img src="media/work/col-1.jpg" width="950" height="622" alt="Coleman" loading="lazy"></figure><div class="copy"><p>This campaign for Coleman was nominated for the Kelly awards.</p><dl><div><dt>Role</dt><dd>Associate Creative Director</dd></div><div><dt>Agency</dt><dd>BBDO</dd></div><div><dt>Credits</dt><dd>Paul Szary, Art Director.</dd></div></dl></div>
+<figure class="m l" style="--r:1.5152"><img src="media/work/col-2.jpg" width="950" height="627" alt="Coleman, image 1" loading="lazy"></figure><figure class="m r" style="--r:1.5079"><img src="media/work/col-3.jpg" width="950" height="630" alt="Coleman, image 2" loading="lazy"></figure><nav class="end" aria-label="More work"><a class="nx" href="#reel"><span>next</span> The reel</a><a href="#projects">Fold this page away</a></nav></article>
+<article class="case" id="reel" hidden><div class="head"><h1>The reel</h1><p>A few highlights from a lot of shoots.</p></div>
+<figure class="m wide" style="--r:1.9900"><img src="media/work/sf-loop.webp" width="400" height="201" alt="The reel" loading="lazy"></figure><div class="copy"><p>Just a few highlights of the many commercials I’ve shot over my career.</p><div class="links"><a href="https://vimeo.com/18578479" target="_blank" rel="noopener">Watch the reel</a></div></div>
+<nav class="end" aria-label="More work"><a class="nx" href="#jeep"><span>next</span> Jeep</a><a href="#projects">Fold this page away</a></nav></article>
 <script>
-(function(){
-  var stage=document.getElementById('stage'), pic=document.getElementById('david'); if(!stage||!pic) return;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var D=Math.PI/180, F=1400;
-  var cards=[].slice.call(document.querySelectorAll('.orb')).map(function(el,i){
-    var c={el:el,i:i,th:+el.dataset.th*D,r:+el.dataset.r,y:+el.dataset.y,w:+el.dataset.w,
-      t:i*7.3,held:false,hf:1,yaw:0,pitch:0,fx:+el.dataset.fx||0,fy:+el.dataset.fy||0,
-      sa:(3+i%3*1.5)*D, sw:.16+(i%4)*.035, ba:9+(i%3)*4, bw:.21+(i%5)*.03, ph:i*1.9};
-    function hold(){c.held=true; if(reduce){place(0);}} function free(){c.held=false; if(reduce){c.hf=1;place(0);}}
-    el.addEventListener('pointerenter',hold); el.addEventListener('pointerleave',free);
-    el.addEventListener('focusin',hold); el.addEventListener('focusout',free);
-    return c;
-  });
-  var W=0,H=0,k=1,kx=1,cx=0,cy=0,shift=0,ys=1,g=1,phone=false,PCX=0,PCY=0,PRX=1,PRY=1,spin=0,fling=0,dragX=null,DROOP=0,DEXP=1,RYG=0,HW=150,SPEED=.24,LEAN=0,LEXP=2;
-  /* second version of the cloud, shown at ?v=orbit: three tilted rings of tiles orbiting one vertical axis */
-  var ORBIT=/[?&]v=orbit\b/.test(location.search), OCX=0, OCY=0, OR=1, OB=1;
-  function measure(){
-    W=stage.clientWidth; H=stage.clientHeight;
-    var s=stage.getBoundingClientRect(), r=pic.getBoundingClientRect();
-    k=Math.max(.6,Math.min(1.15,H/860));
-    if(W<=900){
-      /* phone and tablet: the tiles sit on a sphere above his head and the whole cloud turns. Near tiles are larger, far ones smaller and dimmer.
-         The right side of the cloud hangs lower, so tiles pass in front of his eyes. Far tiles go behind his hair. */
-      phone=true; g=k; shift=0; ys=1;
-      var bar=stage.querySelector('.bar'), top=(bar?bar.offsetHeight:74)-12;
-      var hair=(r.top-s.top), zone=Math.max(140,hair-top), n=cards.length, bw=Math.min(W*.165,78);
-      PCX=W*.53; PCY=top+zone*.52; PRX=W*.5-46; PRY=zone*.4; DROOP=PRX*.55; DEXP=1; RYG=0; HW=150; SPEED=.24; LEAN=0;
-      cards.forEach(function(c,i){
-        var y=1-2*(i+.5)/n, sq=c.el.classList.contains('sq'), tall=c.el.classList.contains('tall');
-        c.py=y*.92; c.pr=Math.sqrt(1-y*y); c.pa=i*2.39996;      /* golden-angle spread, so the sphere is evenly covered */
-        c.mw=bw*(sq?.82:(tall?.7:1));
-      });
-    }
-    else {
-      /* wide screens: the same turning sphere, stood up tall in the space between his face and the headline.
-         Its top leans back over his head, so tiles rise from in front of his eyes and pass above and behind his hair. */
-      phone=true; g=k; shift=0; ys=1;
-      var pit=document.querySelector('.pitch'), n2=cards.length, topY=92;
-      var lim=pit?(pit.getBoundingClientRect().left-s.left-24):(W-30);
-      var nose=(r.left-s.left)+r.width*.97+10, half=58*k;
-      PRX=Math.max(110,(lim-nose)/2/1.07-half); PCX=(nose+lim)/2;
-      PCY=H*.5+6; PRY=(H*.5-topY-46)/1.15;
-      DROOP=0; DEXP=1; RYG=0; HW=236*k; SPEED=.2; LEXP=2.2;
-      LEAN=Math.max(0,PCX-((r.left-s.left)+r.width*.52));
-      cards.forEach(function(c,i){ var y=1-2*(i+.5)/n2; c.py=y*.92; c.pr=Math.sqrt(1-y*y); c.pa=i*2.39996; c.mw=c.w*k*.6; });
-    }
-    if(ORBIT){
-      /* The axis stands just in front of his face. The ring is tipped toward the camera: the near side rides high, over his head,
-         and the far side drops behind his face, so tiles vanish behind him and come back out in front of his eyes. */
-      var hair3=(r.top-s.top), top3, lim3;
-      if(W>900){
-        var pit3=document.querySelector('.pitch'); top3=92; lim3=pit3?(pit3.getBoundingClientRect().left-s.left-24):(W-30);
-        OCX=(r.left-s.left)+r.width*.97+44*k; OCY=hair3+r.height*.24;
-        OR=Math.max(160,(lim3-OCX-66*k)/1.08); OB=Math.max(60,(OCY-top3-50*k)/1.45);
-      } else {
-        var bar3=stage.querySelector('.bar'); top3=(bar3?bar3.offsetHeight:74)-12;
-        OCX=W*.5; OCY=top3+(hair3-top3)*.56; OR=(W*.5-34)/1.08; OB=Math.max(40,(OCY-top3-30)/1.45);
-      }
-      cards.forEach(function(c,i){ var ring=i%3; c.of=[.6,1,.8][ring]; c.ops=1; c.pa=i*Math.PI/6; c.ody=[-.35,.1,-.1][ring];   /* one rigid turn; neighbours sit on different rings and heights so they never stack */ });
-    }
-  }
-  measure(); window.addEventListener('resize',measure); pic.addEventListener('load',measure);
-  var yawT=0,pitchT=0,yaw=0,pitch=0,clock=0,last=null;
-  stage.addEventListener('pointermove',function(e){
-    if(e.pointerType==='touch'||reduce) return;
-    if(cards.some(function(c){return c.held;})) return;
-    var r=stage.getBoundingClientRect();
-    yawT=((e.clientX-r.left)/r.width-.5)*-16*D;
-    pitchT=((e.clientY-r.top)/r.height-.5)*.3;
-  });
-  stage.addEventListener('pointerleave',function(){yawT=0;pitchT=0;});
-  stage.addEventListener('pointerdown',function(e){ if(phone&&e.pointerType==='touch') dragX=e.clientX; });
-  stage.addEventListener('pointermove',function(e){ if(!phone||dragX===null||e.pointerType!=='touch') return; var dx=e.clientX-dragX; dragX=e.clientX; spin+=dx*.011; fling=Math.max(-4,Math.min(4,dx*.35)); });
-  ['pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){ dragX=null; }); });
-  function place(dt){
-    clock+=dt; yaw+=(yawT-yaw)*Math.min(1,dt*3.2); pitch+=(pitchT-pitch)*Math.min(1,dt*3.2);
-    var auto=reduce?0:Math.sin(clock*.11)*3*D;
-    if(phone&&!reduce&&!cards.some(function(c){return c.held;})){ spin+=dt*(SPEED+fling); fling*=Math.pow(.08,dt); }
-    cards.forEach(function(c){
-      if(!c.held){c.t+=dt;c.yaw=yaw+auto;c.pitch=pitch;}
-      var th=c.th+shift+c.yaw+(reduce?0:c.sa*Math.sin(c.t*c.sw+c.ph));
-      var x=c.r*Math.sin(th), z=c.r*Math.cos(th);
-      var y=(c.y+(reduce?0:c.ba*Math.sin(c.t*c.bw+c.ph*1.7)))*ys-z*c.pitch;
-      var p=F/(F-z);
-      var hov=Math.max(1.35,236*k/(c.w*k*.68*p)); if(!reduce) c.hf+=((c.held?hov:1)-c.hf)*Math.min(1,dt*11); else if(c.held) c.hf=hov;
-      var sx=cx+x*p*(x>=0||shift?kx:g), sy=cy+y*p*g, w=c.w*k*.68*p*c.hf;
-      var zz=0, ux=0;
-      if(phone){
-        if(ORBIT){
-          var Ao=c.pa+spin*c.ops+c.yaw*3, co=Math.cos(Ao), bo=OB*(1+(reduce?0:.1*Math.sin(clock*.13)))+c.pitch*70;
-          ux=Math.sin(Ao); zz=co;
-          var po=1/(1-zz*c.of*.3), capo=Math.max(1.35,HW/(c.mw*po)); if(c.hf>capo) c.hf=capo;
-          var Xo=ux*OR*c.of*po, Yo=(c.ody*OB-co*bo*c.of)*po;
-          sx=OCX+Xo*.995-Yo*.1; sy=OCY+Xo*.1+Yo*.995; w=c.mw*po*c.hf;
-        } else {
-        var A=c.pa+spin+c.yaw*3, uz=c.pr*Math.cos(A), wob=(reduce?0:.24*Math.sin(clock*.158))+c.pitch*.5;
-        ux=c.pr*Math.sin(A);
-        var y2=c.py*Math.cos(wob)-uz*Math.sin(wob); zz=c.py*Math.sin(wob)+uz*Math.cos(wob);
-        var pp=1/(1-zz*.34);
-        var cap=Math.max(1.35,HW/(c.mw*pp)); if(c.hf>cap) c.hf=cap; var rt=Math.max(0,ux);
-        sx=PCX+ux*PRX*pp-LEAN*Math.pow(Math.max(0,-y2),LEXP); sy=PCY+y2*PRY*(1+RYG*rt)*pp+DROOP*Math.pow(rt,DEXP)+(reduce?0:3*Math.sin(c.t*c.bw*.75+c.ph)); w=c.mw*pp*c.hf;
-        }
-      }
-      if(c.fx&&!shift&&!phone){ sx=c.fx+x*p*.04+c.yaw/D*1.5; sy=c.fy+(reduce?0:c.ba*.6*Math.sin(c.t*c.bw+c.ph*1.7))-c.pitch*40; }
-      var tilt=phone?ux*(ORBIT?-36:-26):Math.asin(Math.sin(th))/D*-.4;
-      var far=Math.max(0,-z/c.r);
-      c.el.style.width=w.toFixed(1)+'px';
-      c.el.style.fontSize=(w*.06).toFixed(2)+'px';
-      c.el.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px) translate(-50%,-50%) perspective(700px) rotateY('+tilt.toFixed(1)+'deg)';
-      c.el.style.zIndex=c.held?50:(phone?(zz>0?10+Math.round(zz*20):1+Math.round((zz+1)*3)):(z>0?10+Math.round(z/10):Math.max(1,4+Math.round(z/120))));
-      c.el.style.opacity=(c.held||ORBIT)?'1':(phone?(.74+.26*(zz+1)/2).toFixed(2):(1-far*.12).toFixed(2));
-      if(ORBIT){ var fo=c.held?0:Math.max(0,-zz); c.el.style.filter=fo>.08?('brightness('+(1-.3*fo).toFixed(2)+')'):'none';   /* far tiles stay sharp, only a little darker */ }
-    });
-  }
-  place(0);
-  if(reduce){ window.addEventListener('resize',function(){place(0);}); return; }
-  function frame(now){ if(last===null) last=now; var dt=Math.min(.05,(now-last)/1000); last=now; place(dt); requestAnimationFrame(frame); }
-  requestAnimationFrame(frame);
-})();
-</script>
-<script>
-(function(){
-  var all=[].slice.call(document.querySelectorAll('.view'));
-  function show(){
-    var h=(location.hash||'').replace('#','');
-    var target=document.getElementById('v-'+h);
-    var name=target?h:'home';
-    all.forEach(function(v){ v.hidden=(v.id!=='v-'+name); });
-    [].forEach.call(document.querySelectorAll('.hero-media video, .gallery video, .xblock video'),function(v){ if(v.closest('.view').hidden) v.pause(); else if(!v.controls) { v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } });
-    /* film heroes: build the Vimeo player when its page opens, remove it when the page closes so nothing plays in the background */
-    [].forEach.call(document.querySelectorAll('[data-vimeo]'),function(el){
-      var open=!el.closest('.view').hidden;
-      if(open&&!el.firstChild){
-        var f=document.createElement('iframe');
-        f.src='https://player.vimeo.com/video/'+el.getAttribute('data-vimeo')+'?autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&title=0&byline=0&portrait=0&dnt=1';
-        f.title=el.getAttribute('data-label')||'Film'; f.allow='autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen','');
-        el.appendChild(f);
-      } else if(!open&&el.firstChild){ el.innerHTML=''; }
-    });
-    if(name==='home'){
-      window.dispatchEvent(new Event('resize'));
-      if(h==='work'){ var w=document.getElementById('work'); if(w) w.scrollIntoView(); } else window.scrollTo(0,0);
-    } else window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',show); show();
-})();
-</script>
-<script>
-/* contact board: one row of 20 flaps on wide screens, two rows of 12 on phones */
-(function(){
-  var board=document.getElementById('board'), what=document.getElementById('what'), view=document.getElementById('v-contact'); if(!board) return;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items=[['Name',['DAVID SHIH'],['DAVID','SHIH']],['Phone',['248.705.7695'],['248.705.7695','']],['Email',['DAVIDVSHIH@GMAIL.COM'],['DAVIDVSHIH','@GMAIL.COM']]];
-  var SET='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.@', cells=[], cols=0, rows=0, cur=0, timer=null, cycle=null;
-  function layout(){
-    var phone=window.innerWidth<=700, c=phone?12:20, r=phone?2:1;
-    if(c===cols) return false;
-    cols=c; rows=r; board.style.setProperty('--cols',cols); board.innerHTML=''; cells=[];
-    for(var i=0;i<cols*rows;i++){ var el=document.createElement('span'); el.className='cell'; board.appendChild(el); cells.push(el); }
-    return true;
-  }
-  function pad(s){ var l=Math.floor((cols-s.length)/2), o=''; while(o.length<l) o+=' '; o+=s; while(o.length<cols) o+=' '; return o; }
-  function target(k){ var lines=items[k][rows===1?1:2], o=''; for(var r=0;r<rows;r++) o+=pad(lines[r]||''); return o; }
-  function flick(c){ c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); }
-  function showItem(k){
-    var t=target(k); what.textContent=items[k][0]; clearInterval(timer);
-    if(reduce){ cells.forEach(function(c,i){ c.textContent=t[i]===' '?'':t[i]; }); return; }
-    var step=0;
-    timer=setInterval(function(){
-      step++; var done=true;
-      cells.forEach(function(c,i){
-        var ch=t[i]===' '?'':t[i], settle=6+(i%cols)*1.6+Math.floor(i/cols)*4;
-        if(step>=settle){ if(c.textContent!==ch){ c.textContent=ch; flick(c); } }
-        else { done=false; c.textContent=SET[(Math.random()*SET.length)|0]; flick(c); }
-      });
-      if(done) clearInterval(timer);
-    },45);
-  }
-  function start(){ stop(); layout(); cur=0; showItem(0); cycle=setInterval(function(){ cur=(cur+1)%items.length; showItem(cur); },4200); }
-  function stop(){ clearInterval(cycle); clearInterval(timer); }
-  function sync(){ if(view.hidden) stop(); else start(); }
-  window.addEventListener('hashchange',function(){ setTimeout(sync,0); });
-  window.addEventListener('resize',function(){ if(!view.hidden&&layout()) showItem(cur); });
-  setTimeout(sync,0);
-  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
-    b.addEventListener('click',function(){
-      function say(m){ b.textContent=m; setTimeout(function(){ b.textContent='Copy'; },1400); }
-      try{ navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ say('Copied'); },function(){ say('Select to copy'); }); }catch(e){ say('Select to copy'); }
-    });
-  });
-})();
-</script>
-</body>
-</html>
+{
+// ---- the copy: the type says the first part, the birds finish it ----
+const LEAD='within chaos lives an', WORDS=['idea'], PAN=4.4;
+// ---- feel ----
+const FREE=1.6, HOLD=5, STILL=.7, SLOW=.2, FAST=.44;
+const words=(e,t)=>{e.innerHTML=t.split(' ').map((x,i)=>`<span class="w" style="--i:${i}">${x}</span>`).join(' ')};
+const $=i=>document.getElementById(i),cv=$('birds'),g=cv.getContext('2d'),line=$('line');
+const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random,TAU=Math.PI*2;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+// the second half: once the camera has dropped, the flock follows the red bird down the page
+let soft=0,join=0,warm=true,pan=0,panning=false,down=false,lead=null,near=0,ring=[0,0,.3,.3],quiet=0,vis=1,perch=0,spin=0,lastY=0,rects=[],page=null,wireY=0;const root=document.documentElement,main=$('page');
+let W,H,D,w,N,sky,city,X,Y,Z,VX,VY,VZ,U,S,TX,TY,TZ,DL,DK,time=0,mode='free',mt=0,step=0,form=0,sinceTouch=99,still=0,ptr=null,pv=0,shapes={},wave=9,wo=[0,0,0];
+// everything is measured in screen heights: y 0..1, x 0..w, z about -.4 (near) to .4 (far)
+const CS=.075;let gx,gy,gz,gn,gvx,gvy,gvz;
+function setup(){
+  D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;w=W/H;cv.width=W*D;cv.height=H*D;
+  const n=W<700?5200:13500;
+  if(n!==N){N=n;[X,Y,Z,VX,VY,VZ,U,S,TX,TY,TZ,DL,DK]=Array.from({length:13},()=>new Float32Array(N));
+    for(let i=0;i<N;i++){U[i]=R();S[i]=R();const a=R()*TAU;X[i]=w*(.5+(R()-.5)*.7);Y[i]=.4+(R()-.5)*.35;Z[i]=(R()-.5)*.5;VX[i]=Math.cos(a)*.25;VY[i]=Math.sin(a)*.12}}
+  gx=Math.ceil((w+1)/CS);gy=Math.ceil(1.7/CS);gz=Math.ceil(1.3/CS);[gn,gvx,gvy,gvz]=Array.from({length:4},()=>new Float32Array(gx*gy*gz));
+  shapes={};for(const t of WORDS)shapes[t]=sample(t);paintSky();
+}
+function sample(t){ // scatter points evenly through the letters
+  const c=document.createElement('canvas');c.width=1400;c.height=520;const x=c.getContext('2d',{willReadFrequently:true});x.font='560 300px Literata,Georgia,serif';x.textBaseline='alphabetic';
+  const tw=x.measureText(t).width;x.fillText(t,20,340);const d=x.getImageData(0,0,1400,520).data,p=[];
+  const k=Math.min(w*(W<700?.86:.66)/tw,.42/300),want=Math.floor(N*.84);let ink=0;for(let i=3;i<d.length;i+=16)if(d[i]>120)ink++;
+  const gap=Math.sqrt(ink*4/want)*.985;
+  for(let yy=0,r=0;yy<520;yy+=gap*.93,r++)for(let xx=(r&1)*gap/2;xx<1400;xx+=gap){const jx=xx+(R()-.5)*gap*.8,jy=yy+(R()-.5)*gap*.8;if(d[(Math.floor(jy)*1400+Math.floor(jx))*4+3]>120)p.push([w/2+(jx-20-tw/2)*k,.47+(jy-250)*k])}
+  return{p,dot:[w/2+(tw/2+20)*k,.47+(340-13-250)*k]}
+}
+function paintSky(){
+  const[a1,a2]=$('sky').children,[b1,b2]=$('city').children;for(const c of[a1,a2,b1,b2]){c.width=W*D;c.height=H*D}
+  const x=a1.getContext('2d'),f1=b1.getContext('2d');x.scale(D,D);f1.scale(D,D);
+  const f=x.createLinearGradient(0,0,0,H);f.addColorStop(0,'#d2d2d1');f.addColorStop(.45,'#e6e6e4');f.addColorStop(.8,'#efeeeb');f.addColorStop(1,'#d9d9d7');x.fillStyle=f;x.fillRect(0,0,W,H);
+  for(let i=0;i<26;i++){const cx=R()*W,cy=H*(R()*R()*.75),r=H*(.12+R()*.22);x.save();x.translate(cx,cy);x.scale(2.6,.5);const q=x.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(60,60,62,${.03+R()*.045})`);q.addColorStop(1,'rgba(60,60,62,0)');x.fillStyle=q;x.fillRect(-r,-r,r*2,r*2);x.restore()}
+  const h=H*(W<700?.32:.46),cw=h*1680/720;x.save();x.beginPath();x.rect(0,0,W,H);
+  x.globalAlpha=.2;for(let i=0,p=-cw*.3;p<W;p+=cw*.86,i++){x.save();x.translate(i&1?p+cw:p,H-h*1.02-18);if(i&1)x.scale(-1,1);x.drawImage(city,0,290,1680,430,0,h*290/720,cw,h*430/720);x.restore()}
+  x.restore();
+  f1.globalAlpha=.95;for(let i=0,p=-cw*.06;p<W;p+=cw*.93,i++){f1.save();f1.translate(i&1?p+cw:p,H-h*.94-18);if(i&1)f1.scale(-1,1);f1.drawImage(city,0,290,1680,430,0,h*290/720,cw,h*430/720);f1.restore()}
+  // solid ground, which becomes the ceiling the menu sits on
+  f1.globalAlpha=1;f1.fillStyle='#19191a';f1.beginPath();f1.moveTo(0,H);f1.lineTo(0,H-50);for(let x=0;x<=W+6;x+=5)f1.lineTo(x,H-50-R()*2.4-(R()>.9?R()*4:0));f1.lineTo(W,H);f1.fill();
+  const gr=f1.createLinearGradient(0,H-74,0,H-48);gr.addColorStop(0,'rgba(25,25,26,0)');gr.addColorStop(1,'rgba(25,25,26,.85)');f1.fillStyle=gr;f1.fillRect(0,H-74,W,26);
+  const n=document.createElement('canvas');n.width=n.height=256;const y=n.getContext('2d'),im=y.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const v=R();im.data[i]=im.data[i+1]=im.data[i+2]=v>.5?255:30;im.data[i+3]=v>.5?16:9}y.putImageData(im,0,0);x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,W,H);a2.getContext('2d').drawImage(a1,0,0);b2.getContext('2d').drawImage(b1,0,0);
+}
+// the flock is strung along a slow, bending ribbon, so it stretches, folds and pinches like smoke
+function spine(u,t,o){
+  const a=t*.11,L=mix(.24,.6,.5+.5*Math.sin(t*.17))*clamp(w,.75,1.9),v=u-.5,c=Math.cos(a*1.3)*.9,s=Math.sin(a*1.3);
+  const bend=Math.sin(u*4.2+t*.42)*.13+Math.sin(u*7.1-t*.31)*.05;
+  o[0]=w*.5+Math.sin(t*.13)*w*.12+v*L*(.75+.25*c)-bend*s*.6;
+  o[1]=.42+Math.sin(t*.19+1)*.06+v*L*s*.3+bend;
+  o[2]=Math.sin(t*.15+u*3)*.2+v*c*.22;
+}
+function begin(word){ // pair birds with places in the word, left to right, so paths rarely cross
+  const s=shapes[word],p=s.p.slice().sort((a,b)=>a[0]-b[0]),id=Array.from({length:N-1},(_,i)=>i+1);
+  for(let i=id.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[id[i],id[j]]=[id[j],id[i]]}
+  const m=id.slice(0,Math.min(p.length,Math.floor(N*.88))).sort((a,b)=>X[a]-X[b]);TX.fill(-9);
+  const skip=p.length/m.length;m.forEach((b,i)=>{const q=p[Math.floor(i*skip)];TX[b]=q[0];TY[b]=q[1];TZ[b]=(R()-.5)*.03;DL[b]=R()*.55+Math.abs(q[0]-w/2)/w*.5});
+  TX[0]=s.dot[0];TY[0]=s.dot[1];TZ[0]=0;DL[0]=1}
+const sp=[0,0,0],K=48,SX=new Float32Array(K+1),SY=new Float32Array(K+1),SZ=new Float32Array(K+1);
+function tick(dt){
+  time+=dt;mt+=dt;sinceTouch+=dt;still+=dt;pv*=Math.exp(-dt*3);wave+=dt;
+  // when to gather, when to let go
+  const ended=step>=WORDS.length;
+  if(warm||down||panning){mode='free'}
+  else if(mode==='free'){
+    if(step===0&&mt>.35){line.classList.add('on')}
+    if(ended){if(mt>.7)drop()}
+    else if(mt>(step?1:FREE)&&still>STILL){mode='form';mt=0;begin(WORDS[step])}
+  }else if(mt>HOLD+(step===2?.5:0)||(mt>.8&&pv>1.1)){const early=mt<2.4;mode='free';mt=0;if(!early)step++;if(step>=WORDS.length)line.classList.remove('on');wave=0;wo=[X[0],Y[0],Z[0]];
+    for(let i=0;i<N;i++){const a=R()*TAU,b=.12+R()*.2;VX[i]+=Math.cos(a)*b;VY[i]+=Math.sin(a)*b*.8;VZ[i]+=(R()-.5)*.3}}
+  if(panning){const o=ease(clamp(pan));pan+=dt/PAN;const d=ease(clamp(pan))-o;for(let i=0;i<N;i++)Y[i]-=d*.62;setPan(ease(clamp(pan)));if(pan>=1)land()}
+  if(down)join=Math.min(1,join+dt/1.8);if(down||panning&&pan>.5){soft=Math.min(1,soft+dt/2.6);if(!down)rects=[turnBox()]}
+  if(down)guide(dt);
+  if(wave>5.5+Math.sin(time)*1.5&&mode==='free'){wave=0;wo=[X[0],Y[0],Z[0]]}
+  form=mode==='form'?mt:0;
+  // average motion and crowding, cell by cell
+  gn.fill(0);gvx.fill(0);gvy.fill(0);gvz.fill(0);
+  const cell=i=>{const a=clamp((X[i]+.5)/CS|0,1,gx-2),b=clamp((Y[i]+.35)/CS|0,1,gy-2),c=clamp((Z[i]+.65)/CS|0,1,gz-2);return a+gx*(b+gy*c)};
+  for(let i=0;i<N;i++){const c=cell(i);gn[c]++;gvx[c]+=VX[i];gvy[c]+=VY[i];gvz[c]+=VZ[i]}
+  for(let k=0;k<=K;k++){spine(k/K,time,sp);
+    if(down){const jn=ease(join);sp[0]=mix(sp[0],lead[0]+(sp[0]-w/2)*.75,.8*jn);sp[1]=mix(sp[1],lead[1]+(sp[1]-.42)*.8,jn);
+      if(near>0){const a=k/K*TAU+spin,c=Math.cos(a),q=Math.sin(a),m=.075+.035*Math.sin(a*3+time*.6);sp[0]=mix(sp[0],ring[0]+Math.sign(c)*Math.pow(Math.abs(c),.55)*(ring[2]+m),near);sp[1]=mix(sp[1],ring[1]+Math.sign(q)*Math.pow(Math.abs(q),.55)*(ring[3]+m),near);sp[2]=mix(sp[2],Math.sin(a*2+time*.4)*.1,near)}}
+    // the flock's own path bends around pictures and words
+    if(down||soft>0)for(const o of rects)if(Math.abs(sp[0]-o[0])<o[2]+.03&&Math.abs(sp[1]-o[1])<o[3]+.03){const s0=sp[0],s1=sp[1],g=o[4]??1,L=o[0]-o[2]-.07,Q=o[0]+o[2]+.07,x=sp[0]<o[0]?L:Q,ok=x>.03&&x<w-.03,dn=o[1]+o[3]+.07;if(ok&&(Math.abs(sp[0]-x)<Math.abs(sp[1]-dn)||dn>.93))sp[0]=x;else if(dn<.93)sp[1]=dn;else if(o[1]-o[3]-.07>.2)sp[1]=o[1]-o[3]-.07;else sp[0]=sp[0]<o[0]?-.06:w+.06;if(g<1){sp[0]=mix(s0,sp[0],g);sp[1]=mix(s1,sp[1],g)}}
+    SX[k]=sp[0];SY[k]=sp[1];SZ[k]=sp[2]}
+  const top=down||panning?.2:.09,bot=down||panning?.97:.74,NP=perch?Math.min(N>>1,Math.round(W/8)*3):0;
+  const pf=6800/N,gxy=gx*gy,px=ptr?ptr[0]:0,py=ptr?ptr[1]:0,scare=ptr&&!down?clamp(pv*1.3+(sinceTouch<.4?.35:0),0,1.6)+(mode==='free'?.35:0):0;
+  for(let i=0;i<N;i++){
+    let x=X[i],y=Y[i],z=Z[i],vx=VX[i],vy=VY[i],vz=VZ[i],ax=0,ay=0,az=0;
+    const pc=i<NP?ease(clamp((perch-.2-U[i]*1.6)/1.6)):0,f=pc||(mode==='form'&&TX[i]>-8?ease(clamp((mt-DL[i])/1.15)):0);
+    if(pc)wire(i,NP);
+    if(f<1){
+      const u=(U[i]+time*.012*(S[i]-.3))%1,q=(u<0?u+1:u)*K,k=q|0,m=q-k,cx=mix(SX[k],SX[Math.min(K,k+1)],m)-x,cy=mix(SY[k],SY[Math.min(K,k+1)],m)-y,cz=mix(SZ[k],SZ[Math.min(K,k+1)],m)-z;
+      const c=cell(i),n=gn[c],r=Math.hypot(cx,cy,cz)+.001,pull=.95+r*3.1;
+      ax=cx*pull-cy*.55*(1-near);ay=cy*pull*1.15+cx*.35*(1-near);az=cz*pull;
+      if(down){ax+=cx*2.2*join;ay+=cy*2.2*join;if(near>.3){const h=U[i]*TAU+spin;ax-=Math.sin(h)*.5*near;ay+=Math.cos(h)*.5*near}}
+      ax+=(gvx[c]/n-vx)*2.1;ay+=(gvy[c]/n-vy)*2.1;az+=(gvz[c]/n-vz)*2.1;
+      const pr=.0043*pf*(1-.45*near);ax-=(gn[c+1]-gn[c-1])*pr;ay-=(gn[c+gx]-gn[c-gx])*pr;az-=(gn[c+gxy]-gn[c-gxy])*pr;
+      ax+=Math.sin(y*7+time*.7+z*5)*.16;ay+=Math.sin(x*5.3-time*.6+z*4)*.12;az+=Math.sin(x*4+y*6+time*.5)*.12;
+      ax+=(S[i]-.5)*Math.sin(time*1.7+i)*.3;ay+=(U[i]-.5)*Math.cos(time*1.9+i*.7)*.3;
+      if(y>bot)ay-=(y-bot)*7;if(y<top)ay+=(top-y)*8;
+      // keep the pictures and the reading clear
+      if(down||soft>0){const p=1/(1+z*.75),sx=(x-w/2)*p+w/2,sy=(y-.45)*p+.45;for(const o of rects){const ex=o[2]-Math.abs(sx-o[0]),ey=o[3]-Math.abs(sy-o[1]);if(ex>0&&ey>0){const g=o[4]??1;if(ex<ey)ax+=(sx<o[0]?-1:1)*(2.4+ex*9)*g;else ay+=(sy<o[1]?-1:1)*(2.4+ey*9)*g}}}}
+    if(f>0){const o=time*(1.2+S[i])+U[i]*TAU,e=pc?.0004:.0035+.0025*S[i],tx=TX[i]+Math.cos(o)*e+(pc?0:Math.sin(time*.8+TX[i]*3)*.004),ty=TY[i]+Math.sin(o*1.1)*e+(pc?0:Math.sin(time*.9+TX[i]*4)*.005),stiff=mix(2,30,f);
+      ax=mix(ax,(tx-x)*stiff-vx*mix(1.2,9,f),f);ay=mix(ay,(ty-y)*stiff-vy*mix(1.2,9,f),f);az=mix(az,(TZ[i]-z)*stiff-vz*mix(1.2,9,f),f)}
+    if(scare>0){const p=1/(1+z*.75),dx=(x-w/2)*p+w/2-px,dy=(y-.45)*p+.45-py,d=Math.hypot(dx,dy)+.001,rad=.2;if(d<rad){const q=(1-d/rad)**2*scare*(1-f*.55)*9;ax+=dx/d*q-dy/d*q*.45;ay+=dy/d*q+dx/d*q*.45;DK[i]=Math.min(1,DK[i]+q*dt*2)}}
+    vx+=ax*dt;vy+=ay*dt;vz+=az*dt;
+    if(f<.4){const v=Math.hypot(vx,vy,vz)+1e-5,mx=FAST+(down?.3*join:scare>.5?.12:0),t=v<SLOW?SLOW:v>mx?mx:v,q=mix(1,t/v,1-Math.exp(-dt*6));vx*=q;vy*=q;vz*=q}
+    X[i]=x+vx*dt;Y[i]=y+vy*dt;Z[i]=z+vz*dt;VX[i]=vx;VY[i]=vy;VZ[i]=vz;
+    // a turn passes through the flock from the red bird outward, darkening as wings tilt
+    const wd=Math.hypot(X[i]-wo[0],Y[i]-wo[1],Z[i]-wo[2])-wave*.42,hit=wave<4&&wd<0&&wd>-.13?1:0;DK[i]+=((hit?1:0)-DK[i])*dt*(hit?9:2.2)}
+}
+function wire(i,n){const row=i%3,per=n/3,q=(Math.floor(i/3)+.25+S[i]*.5)/per,x=-.02+q*(w+.04);TX[i]=i?x:w*.5;const rr=i?row:1;TY[i]=wireY+rr*.055+sag(rr,TX[i])-.006;TZ[i]=0;DL[i]=0;if(i&&row===1&&Math.abs(x-w/2)<.05)TX[i]=x<w/2?w/2-.05-S[i]*.12:w/2+.05+S[i]*.12}
+const sag=(row,x)=>{const t=(x/w-.5+[-.08,.05,.12][row])*2;return(1-t*t)*[.035,.045,.03][row]};
+function turnBox(){const[b,b2]=[...$('turn').children].map(e=>e.getBoundingClientRect());return[w/2,(b.top+b2.bottom)/2/H,Math.max(b.width,b2.width)/2/H+.02,(b2.bottom-b.top)/2/H+.03,ease(soft)]}
+// the red bird leads: it follows your cursor, or finds its own way to the next project
+function guide(dt){
+  const y=scrollY,d=clamp((y-lastY)/H,-.6,.6);lastY=y;if(d)for(let i=0;i<N;i++)Y[i]-=d*(.55+.35*S[i]);
+  let best=null,bw=0;rects=[];let q=0,pz=0;
+  if(page){
+    for(const e of page.children){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60)continue;
+      if(e.matches('.m')){const t=(e.querySelector('figcaption')||e).getBoundingClientRect(),y0=Math.max(b.top/H,.1),y1=Math.min(b.bottom/H,1.05),o=[(b.left+b.width/2)/H,(b.top+b.height/2)/H,b.width/2/H+.012,b.height/2/H+.012];rects.push(o);
+        const a=clamp((y1-y0)/Math.min(.62,b.height/H)*1.5-.5);if(a>bw){bw=a;best=[o[0],(y0+y1)/2,o[2],Math.min(o[3],(y1-y0)/2)]}}
+      else{const c=e.matches('.head')?e.firstChild.getBoundingClientRect():b,d=e.matches('.head')?e.lastChild.getBoundingClientRect():b,l=Math.min(c.left,d.left),r=Math.max(c.right,d.right);rects.push([(l+r)/2/H,(c.top+d.bottom)/2/H,(r-l)/2/H+.03,(d.bottom-c.top)/2/H+.03]);
+        if(e.matches('.copy,.stats'))q=Math.max(q,clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/Math.min(H,b.height)*1.6-.55))}}
+    q*=1-bw*.5}else{
+    for(const e of main.querySelectorAll('.proj')){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60){e.classList.remove('near');continue}
+      const o=[(b.left+b.width/2)/H,(b.top+b.height/2)/H,b.width/2/H+.012,b.height/2/H+.012];rects.push(o);const a=clamp(1.55-Math.abs(o[1]-.57)/.42);e.classList.toggle('near',a>.62);if(a>bw){bw=a;best=o}}
+    for(const e of main.querySelectorAll('[data-quiet]')){const b=e.getBoundingClientRect();const v=clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/H*1.7-.35);q=Math.max(q,v);if(v>.2){const c=e.querySelector('ul')||e;const r=c.getBoundingClientRect(),pd=c===e?W*.14:0;rects.push([(r.left+r.width/2)/H,(Math.max(b.top/H+.08,.1)+Math.min(b.bottom/H,1.2))/2,(r.width/2-(W<700?0:pd))/H+.02,Math.max(.05,(Math.min(b.bottom/H,1.2)-Math.max(b.top/H+.08,.1))/2)])}}
+    const tb=turnBox();if(tb[1]+tb[3]>0)rects.push(tb);
+    const c=$('wires').getBoundingClientRect().top/H,cb=$('contact').getBoundingClientRect();wireY=c;pz=cb.top<H*.55?1:0}
+  const k=1-Math.exp(-dt*2.2);near+=(ease(clamp(bw))*(1-q)-near)*k;quiet+=(q-quiet)*k;perch=pz?perch+dt:0;vis+=((pz?.03:mix(page?.42:1,W<700?.012:page?.07:.045,q))-vis)*(1-Math.exp(-dt*1.6));spin+=dt*.42;
+  if(best){const s=1-Math.exp(-dt*7);for(let i=0;i<4;i++)ring[i]+=(best[i]-ring[i])*s}
+  // where the red bird wants to be
+  let gx,gy;if(q>.5&&!pz){gx=w-(W<700?.03:W*.06/H);gy=.55+.2*Math.sin(time*.3)}else if(ptr&&sinceTouch<4&&!pz){[gx,gy]=ptr}else if(best&&bw>.2){const a=spin*1.5;gx=best[0]+Math.cos(a)*(best[2]+.07);gy=best[1]+Math.sin(a)*(best[3]+.07)}else{gx=w*(.5+.26*Math.sin(time*.23));gy=.62+.1*Math.sin(time*.31)}
+  const e=1-Math.exp(-dt*3.2);lead[0]+=(gx-lead[0])*e;lead[1]+=(clamp(gy,.2,.94)-lead[1])*e;
+  if(!pz){const a=time*2.1;TX[0]=lead[0]+Math.cos(a)*.012;TY[0]=lead[1]+Math.sin(a*1.3)*.012;const m=1-Math.exp(-dt*7),nx=(TX[0]-X[0])*m,ny=(TY[0]-Y[0])*m;X[0]+=nx;Y[0]+=ny;Z[0]*=.95;VX[0]=mix(VX[0],nx/dt,.2);VY[0]=mix(VY[0],ny/dt,.2)}
+}
+function setPan(v){for(const e of['sky','city'])$(e).style.transform=`translateY(${-v*50}%)`;$('top').classList.toggle('dark',v>.9);if(v>.6)main.classList.add('on')}
+function drop(){if(panning||down)return;panning=true;mode='free';line.classList.remove('on');if(RED){soft=join=1;pan=1;setPan(1);land()}}
+function land(){line.classList.remove('on');panning=false;down=true;pan=1;setPan(1);lead=lead||[X[0],Y[0]];lastY=scrollY;main.classList.add('on');root.classList.remove('locked')}
+const B=8,paths=[];
+function draw(){
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.lineJoin='round';g.lineCap='round';
+  for(let b=0;b<B;b++)paths[b]=new Path2D;
+  const unit=clamp(H/760,.72,1.5);let red=null;const NP=perch?Math.min(N>>1,Math.round(W/8)*3):0,NV=Math.max(N*vis,NP);
+  if(perch||wireY<1.2&&down&&wireY>-.2&&!page){g.strokeStyle='#19191b';g.globalAlpha=.75;g.lineWidth=1.2;for(let r=0;r<3;r++){g.beginPath();for(let x=-.02;x<=w+.04;x+=.03)g.lineTo(x*H,(wireY+r*.055+sag(r,x))*H);g.stroke()}g.globalAlpha=1}
+  for(let i=0;i<NV;i++){const p=1/(1+Z[i]*.75),x=((X[i]-w/2)*p+w/2)*H,y=((Y[i]-.45)*p+.45)*H,vx=VX[i],vy=VY[i],v=Math.hypot(vx,vy)+.02,settle=mode==='form'&&TX[i]>-8?clamp((mt-DL[i]-1)/1.5):0;
+    const s=unit*p*p*(1.5+DK[i]*1.2+S[i]*.5)*(1-settle*.08),dx=mix(vx/v,1,settle*.5),dy=mix(vy/v,-.2,settle*.5),fl=Math.sin(time*(9+S[i]*5)+U[i]*60)*.75+.25;
+    // wingtip, body, wingtip
+    const ex=-dy*s*1.25,ey=dx*s*.75-fl*s*.55,ix=dy*s*1.25,iy=-dx*s*.75-fl*s*.55;
+    if(i===0){red=[x,y,ex,ey,ix,iy,dx,dy];continue}
+    // birds pass behind pictures and words, never across them
+    if((down||soft>0)&&i>=NP){let hid=false;for(const o of rects)if(((o[4]??1)>=1||U[i]*.98+.01<o[4])&&Math.abs(x/H-o[0])<o[2]-.004-S[i]*.012&&Math.abs(y/H-o[1])<o[3]-.004-S[i]*.012){hid=true;break}if(hid)continue}
+    if(i<NP&&perch>U[i]*1.6+1.7){const q=paths[7],h=unit*(4+S[i]*2.4);q.moveTo(x-unit*.4,y);q.lineTo(x+unit*.4,y-h);q.lineTo(x-unit*1.1,y-h*.5);q.lineTo(x-unit*.9,y+h*.35);continue}
+    const q=paths[clamp((p-.72)*7+DK[i]*3+settle*3.2|0,0,B-1)];q.moveTo(x+ex-dx*s*.5,y+ey-dy*s*.5);q.lineTo(x+dx*s*.45,y+dy*s*.45);q.lineTo(x+ix-dx*s*.5,y+iy-dy*s*.5)}
+  g.strokeStyle='#19191b';for(let b=0;b<B;b++){g.globalAlpha=.34+b*.09;g.lineWidth=unit*(.75+b*.13);g.stroke(paths[b])}
+  g.globalAlpha=1;{const[x,y,ex,ey,ix,iy,dx,dy]=red,k=down?perch>3?1.6:3.4:mode==='form'&&mt>3?2.1:2.4;g.strokeStyle=g.fillStyle='#c4170c';g.lineWidth=unit*2.3;g.beginPath();g.moveTo(x+ex*k,y+ey*k);g.lineTo(x+dx*2,y+dy*2);g.lineTo(x+ix*k,y+iy*k);g.stroke();g.beginPath();g.arc(x,y,unit*(perch>3?4:mode==='form'?mix(2.1,4.2,ease(clamp((mt-2.4)/1.2))):2.1),0,TAU);g.fill()}
+}
+function moved(e){const x=e.clientX/H,y=e.clientY/H;if(ptr){const d=Math.hypot(x-ptr[0],y-ptr[1]);if(d>.004){still=0;sinceTouch=0;pv=Math.min(2,pv+d*5)}}else{still=0;sinceTouch=0}ptr=[x,y]}
+addEventListener('pointermove',e=>{if(!down||e.pointerType==='mouse')moved(e)});addEventListener('pointerdown',e=>{if(down&&e.pointerType!=='mouse')return;ptr=null;moved(e);pv=.8});
+for(const e of['pointerup','pointercancel'])addEventListener(e,e=>{if(e.pointerType!=='mouse')ptr=null});document.addEventListener('mouseleave',()=>ptr=null);
+// anyone in a hurry can scroll, swipe or use the menu to go straight down
+let push=0,ty=null;addEventListener('wheel',e=>{if(!down&&e.deltaY>0&&(push+=e.deltaY)>160)drop()},{passive:true});
+addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(!down&&ty!==null&&ty-e.touches[0].clientY>H*.28)drop()},{passive:true});
+addEventListener('keydown',e=>{if(!down&&(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '))drop()});
+// a project unfolds from its picture into a white page, and folds back into it
+const sheet=$('sheet');let from=null,keep=null,turn=0,menu=false;
+const inset=b=>`inset(${Math.max(0,b.top)}px ${Math.max(0,innerWidth-b.right)}px ${Math.max(0,innerHeight-b.bottom)}px ${Math.max(0,b.left)}px)`;
+function fold(b,open){const a=inset(b),m=`inset(${Math.max(0,b.top)}px 0px ${Math.max(0,innerHeight-b.bottom)}px 0px)`,k=open?[a,m,'inset(0px)']:['inset(0px)',m,a],e='cubic-bezier(.6,0,.2,1)';
+  sheet.firstChild.animate(open?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:0},{opacity:1,offset:.3},{opacity:1}],{duration:open?1700:1200,fill:'forwards'});
+  return sheet.animate(k.map((c,i)=>({clipPath:c,easing:e,offset:i/2})),{duration:open?1700:1200,fill:'both'}).finished}
+function jump(y){scrollTo({top:y,behavior:'instant'});lastY=scrollY}
+async function route(){const id=location.hash.slice(1),t=id&&$(id),c=t?.matches('.case')?t:null,me=++turn,viaMenu=menu;menu=false;
+  if(id&&id!=='home'&&t&&!down){soft=join=1;panning=true;land()}
+  if(id==='resume'){if(page){page.hidden=true;page=null;root.classList.remove('incase');near=0}sheet.hidden=true;if(!cvOn)openCv();else{jump(0);cam=fold2=energy=0;fly(.016)}return}
+  const left=cvOn;if(cvOn){closeCv();document.title='David Shih, creative leader and author';if(!c&&id!=='home'){if(t)t.scrollIntoView({behavior:'instant'});else jump(cvKeep);lastY=scrollY;return}}
+  if(c){
+    if(!page){if(!from)keep=keep??null;sheet.hidden=false;if(from&&!RED){await fold(from,true);if(me!==turn)return}else for(const e of[sheet,sheet.firstChild])e.getAnimations().forEach(a=>a.cancel())}
+    else page.hidden=true;
+    page=c;root.classList.add('incase');c.hidden=false;c.classList.add('in');jump(0);from=null;document.title=c.querySelector('h1').textContent+', David Shih';return}
+  document.title='David Shih, creative leader and author';
+  if(page){const was=page.id;page.hidden=true;page=null;root.classList.remove('incase');near=0;
+    if(!viaMenu&&(id==='projects'||!t&&id!=='home')){if(keep!==null)jump(keep);const a=[...main.querySelectorAll(`a[href="#${was}"]`)].map(e=>(e.querySelector('img,video')||e).getBoundingClientRect()).find(b=>b.bottom>60&&b.top<innerHeight-20);
+      if(!a){const e=main.querySelector(`a[href="#${was}"]`);if(e){const b=e.getBoundingClientRect();jump(scrollY+b.top+b.height/2-innerHeight*.55)}}
+      const b=a||(main.querySelector(`a[href="#${was}"] img,a[href="#${was}"] video`)||main.querySelector(`a[href="#${was}"]`)).getBoundingClientRect();
+      if(!RED){await fold(b,false);if(me!==turn)return}sheet.hidden=true;return}
+    sheet.hidden=true;if(t&&id!=='home'){t.scrollIntoView({behavior:'instant'});lastY=scrollY;return}}
+  if(id==='home'||!id){if(down)again();else scrollTo(0,0)}else t?.scrollIntoView();lastY=scrollY}
+// your name takes you back up to the beginning
+function again(){scrollTo({top:0,behavior:'instant'});soft=join=0;down=panning=false;pan=near=quiet=perch=0;vis=1;lead=null;rects=[];mode='free';mt=step=push=0;setPan(0);main.classList.remove('on');line.classList.remove('on');root.classList.add('locked')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();menu=!!a.closest('header');const h=a.getAttribute('href');if(h==='#plain'){jump($('flight').offsetHeight+$('hang').offsetHeight*.45);return}if(!page&&$(h.slice(1))?.matches('.case')){from=(a.querySelector('img,video')||a).getBoundingClientRect();keep=scrollY}if(location.hash===h)route();else location.hash=h});addEventListener('hashchange',route);
+if(!RED&&'IntersectionObserver'in self){const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});document.querySelectorAll('video[muted]').forEach(v=>o.observe(v))}
+/*cv*/
+// the resume: one red bird crosses the city, 1998 to today, and lands
+const cv2=$('resume'),stage=$('stage'),strip=$('strip'),fc=stage.firstChild,fg=fc.getContext('2d'),stops=[...cv2.querySelectorAll('.stop')],hang=$('hang'),RISE=[.2,.36,.15,.3,.2,.38,.17,.31,.15];
+let cvOn=false,cam=0,travel=0,pts=[],Lx=0,Ly=0,fh=0,fw=0,tile,ft=0,flap=0,energy=0,fold2=0,cvKeep=0,cvh=0;
+function cvLayout(){const small=W<700;cvh=stage.clientHeight;const h=cvh,D2=Math.min(devicePixelRatio||1,2),gap=small?W*.86:Math.max(430,W*.4);
+  fc.width=W*D2;fc.height=h*D2;fh=h*(small?.38:.52);fw=fh*1680/720;
+  tile=document.createElement('canvas');tile.width=fw*D2;tile.height=fh*D2;tile.getContext('2d').drawImage(city,0,325,1680,395,0,tile.height*325/720,tile.width,tile.height*395/720);
+  let x=W*(small?1.02:.98);pts=[[-W*.3,h*.5],[W*.12,h*.6],[W*.55,h*.62]];
+  stops.forEach((e,i)=>{const t=h*(small?RISE[i]*.7+.08:RISE[i]);e.style.left=x+'px';e.style.top=t+'px';e._x=x;pts.push([x+e.offsetWidth*.42,Math.min(t+e.offsetHeight+h*.055,h*.64)]);x+=gap});
+  Lx=x-gap+(small?W*.5:W*.36);Ly=h-18-fh*(720-337)/720*.98;pts.pop();const e=stops[stops.length-1];pts.push([e._x+(small?W*.05:W*.1),Math.min(e.offsetTop+e.offsetHeight+h*.05,Ly-h*.05)],[Lx,Ly]);
+  travel=Lx-W*(small?.66:.64);$('flight').style.height=h+travel/(small?1.15:1.35)+'px';
+  const a=$('air'),AW=a.width=Math.round(W*1.3),AH=a.height=innerHeight,q=a.getContext('2d'),f=q.createLinearGradient(0,0,0,AH);f.addColorStop(0,'#d2d2d1');f.addColorStop(.45,'#e6e6e4');f.addColorStop(1,'#efeeeb');q.fillStyle=f;q.fillRect(0,0,AW,AH);
+  for(let i=0;i<30;i++){const r=AH*(.12+R()*.24);q.save();q.translate(R()*AW,AH*R()*R()*.8);q.scale(2.8,.5);const k=q.createRadialGradient(0,0,0,0,0,r);k.addColorStop(0,`rgba(60,60,62,${.03+R()*.045})`);k.addColorStop(1,'rgba(60,60,62,0)');q.fillStyle=k;q.fillRect(-r,-r,r*2,r*2);q.restore()}
+  const n=document.createElement('canvas');n.width=n.height=256;const y=n.getContext('2d'),im=y.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=R()>.5?255:30;im.data[i+3]=12}y.putImageData(im,0,0);q.fillStyle=q.createPattern(n,'repeat');q.fillRect(0,0,AW,AH);
+  // the same skyline, hanging, for the plain version below
+  const c=hang.firstChild,hh=Math.round(fh*.62);c.width=W*D2;c.height=hh*D2;c.style.height=hh+'px';const z=c.getContext('2d');z.scale(D2,-D2);z.translate(0,-h);skyline(z,travel,h)}
+function skyline(x,c,h){const y=h-fh*.98-18,st=fw*.93;const x0=Lx-424/1680*fw-c;for(let i=Math.floor((-fw-x0)/st);x0+i*st<W+fw;i++){x.save();x.translate(i&1?x0+i*st+fw:x0+i*st,y);if(i&1)x.scale(-1,1);x.drawImage(tile,0,0,fw,fh);x.restore()}
+  const g=x.createLinearGradient(0,h-74,0,h-48);g.addColorStop(0,'rgba(25,25,26,0)');g.addColorStop(1,'rgba(25,25,26,.9)');x.fillStyle=g;x.fillRect(0,h-74,W,26);x.fillStyle='#19191a';x.fillRect(0,h-50,W,51)}
+function way(x){let i=0;while(i<pts.length-2&&x>pts[i+1][0])i++;const[a,b]=[pts[i],pts[i+1]];return mix(a[1],b[1],ease(clamp((x-a[0])/(b[0]-a[0]))))}
+function fly(dt){
+  const max=$('flight').offsetHeight-cvh,goal=clamp(scrollY/max)*travel,was=cam;ft+=dt;cam+=(goal-cam)*(RED?1:1-Math.exp(-dt*4.5));if(Math.abs(goal-cam)<.2)cam=goal;
+  const p=travel?cam/travel:0,sp=Math.abs(cam-was)/(dt||.016)/W;energy+=(clamp(sp*2.2)-energy)*(1-Math.exp(-dt*3));
+  const land=p>.997;fold2+=((land?1:0)-fold2)*(1-Math.exp(-dt*(land?5:9)));
+  const sway=(1-fold2)*(RED?0:1)*clamp((1-p)*25),wx=mix(cam+W*mix(.14,.4,clamp(p*5)),Lx,ease(clamp((p-.8)/.2)))+Math.sin(ft*.7)*W*.012*sway,wy=way(wx)+(Math.sin(ft*1.5)*5+Math.sin(ft*.6)*7)*sway;
+  strip.style.transform=`translate3d(${-cam}px,0,0)`;$('air').style.transform=`translate3d(${-W*.28*p}px,0,0)`;
+  for(const e of stops)e.style.opacity=ease(clamp((cam+W*(W<700?1:.96)-e._x)/(W*(W<700?.42:.24))));
+  $('top').classList.toggle('dark',$('flight').getBoundingClientRect().bottom<78);
+  if(scrollY>max+cvh+40)return;
+  const D2=fc.width/W,h=cvh,x=fg;x.setTransform(D2,0,0,D2,0,0);x.clearRect(0,0,W,h);
+  x.save();x.globalAlpha=.17;const k=1.12,bw=fw*k,off=-cam*.3-bw*.35;for(let i=Math.max(0,Math.floor((-off-bw)/(bw*.86)));off+i*bw*.86<W;i++){x.save();x.translate(i&1?off+i*bw*.86+bw:off+i*bw*.86,h-fh*k*1.02-22);if(i&1)x.scale(-1,1);x.drawImage(tile,0,0,bw,fh*k);x.restore()}x.restore();
+  // a pencil line, wherever the bird has been
+  x.strokeStyle='#19191b';x.lineWidth=1;x.globalAlpha=.42;x.beginPath();const end=wx-cam-20*(1-fold2);const dy=wy-way(wx);for(let q=-10;q<end+8;q+=8){const u=Math.min(q,end);x.lineTo(u,way(u+cam)+dy*ease(clamp(1-(end-u)/150)))}x.stroke();x.globalAlpha=1;
+  skyline(x,cam,h);
+  const gl=.5+.5*Math.sin(ft*.55),am=Math.max(energy,gl>.62?.75:.12);flap+=dt*(6.5+energy*7);bird(x,wx-cam,wy-fold2*9,Math.atan2(way(wx+30)-way(wx-30),60)*.55*(1-fold2),RED?.3:Math.sin(flap)*mix(.22,1,am)+.18,fold2,clamp(h/760,.85,1.35)*(W<700?.95:1.15))}
+function bird(x,px,py,rot,f,sit,s){x.save();x.translate(px,py);x.rotate(mix(rot,-.62,sit));x.scale(s,s);
+  const wing=(f,c,k)=>{const o=1-sit,ty=mix(-2,-f*31*k,o)+sit*5,tx=mix(-23,-7-(1-Math.abs(f))*9,o);x.fillStyle=c;x.beginPath();x.moveTo(8,-2);x.bezierCurveTo(6,-2+(ty)*.45,tx+9,ty*.86,tx,ty);x.bezierCurveTo(tx+1,ty*.6,-8,ty*.25,-9,1);x.closePath();x.fill()};
+  wing(f*.92+.08,'#8f1008',.86);
+  if(sit>.4){x.strokeStyle='#8f1008';x.lineWidth=1.1;x.globalAlpha=(sit-.4)/.6;x.beginPath();x.moveTo(-1,5);x.lineTo(-6,11);x.moveTo(2,5);x.lineTo(-2,12);x.stroke();x.globalAlpha=1}
+  x.fillStyle='#c4170c';x.beginPath();x.moveTo(20,-1.6);x.quadraticCurveTo(15,-6.2,10,-5.2);x.bezierCurveTo(2,-5.4,-8,-3.4,-15,-1);x.lineTo(-26,-1.6);x.lineTo(-25,2.8);x.lineTo(-13,2.6);x.bezierCurveTo(-4,6.4,6,6,12,2);x.quadraticCurveTo(15,0,20,-1.6);x.fill();wing(f,'#c4170c',1);
+  if(sit>.5){x.globalAlpha=(sit-.5)*2;x.strokeStyle='#8f1008';x.lineWidth=.9;x.beginPath();x.moveTo(6,-1);x.quadraticCurveTo(-6,5,-20,2.6);x.stroke()}x.restore()}
+function openCv(){cvKeep=scrollY;cvOn=true;root.classList.add('incv');cv2.hidden=false;jump(0);cvLayout();jump(0);cam=fold2=energy=0;fly(.016);document.title='Resume, David Shih'}
+function closeCv(){cvOn=false;root.classList.remove('incv');cv2.hidden=true;setPan(1)}
+/*/cv*/
+let prev=0,rz;function loop(n){const dt=Math.min(.04,(n-prev)/1000||.016);prev=n;if(!self.HOLD&&cvOn)fly(dt);else if(!self.HOLD){tick(RED?dt*.35:dt);draw()}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W===innerWidth&&Math.abs(H-innerHeight)<90)return;const o=w;setup();if(cvOn)cvLayout();for(let i=0;i<N;i++)X[i]*=w/o;if(mode==='form')begin(WORDS[step])},200)});
+(async()=>{city=await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src='media/city.webp'});try{await document.fonts.load('560 300px Literata')}catch{}
+setup();for(let i=0;i<240;i++)tick(1/60);warm=false;time+=R()*200*0;mt=0;step=0;mode='free';root.classList.add('locked');words(line,LEAD);{const t=$('turn').firstChild;words(t,t.textContent)}setPan(0);if(location.hash&&location.hash!=='#home')route();
+self.T={run(s){const n=Math.round(s*60);for(let i=0;i<n;i++)tick(1/60);draw()},get s(){return{mode,step,mt:+mt.toFixed(1),down,near:+near.toFixed(2),vis:+vis.toFixed(2),y:scrollY}},drop,get pan(){return pan},move(x,y,k=20){for(let i=0;i<k;i++){moved({clientX:(x+Math.sin(i*.4)*.08)*W,clientY:(y+Math.cos(i*.4)*.08)*H});tick(1/60)}draw()},cost(){const a=performance.now();for(let i=0;i<30;i++)tick(1/60);const b=performance.now();for(let i=0;i<30;i++)draw();return[(b-a)/30,(performance.now()-b)/30]}};requestAnimationFrame(loop)})();
+}
+</script></body></html>
