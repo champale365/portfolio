@@ -387,11 +387,11 @@ function again(){scrollTo({top:0,behavior:'instant'});soft=join=0;down=panning=f
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();menu=!!a.closest('header');const h=a.getAttribute('href');if(h==='#plain'){jump($('flight').offsetHeight+$('hang').offsetHeight*.45);return}if(!page&&$(h.slice(1))?.matches('.case')){from=(a.querySelector('img,video')||a).getBoundingClientRect();keep=scrollY}if(location.hash===h)route();else location.hash=h});addEventListener('hashchange',route);
 if(!RED&&'IntersectionObserver'in self){const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});document.querySelectorAll('video[muted]').forEach(v=>o.observe(v))}
 /*snd*/
-// ---- sound: wind, a distant city, soft wings, a low reed and a gong, all made here. off until asked for ----
-// the tune, in steps of a minor scale (0 is the D below middle C). after the city flips it is played upside down
-const TUNE=[[0,1.7],[4,1.4],[5,.9],[4,2.3],[2,3.4]],FLIP=[...TUNE.map(([d,l])=>[7-d,l]),[4,3.2]];
-const MORE=[[[4,1.5],[5,1],[4,1.8],[2,1.4],[0,3.6]],[[2,1.6],[4,1.5],[5,1.1],[4,3.4]],[[7,2],[6,1.1],[4,1.7],[5,1],[4,3.6]],[[4,1.6],[2,1.3],[1,1.5],[0,3.8]],[[0,1.8],[2,1.4],[4,1.6],[3,3.6]],[[4,2.6],[-1,1.4],[0,3.8]]];
-const CAREER=[0,2,4,3,4,5,4,6,7],tone=d=>146.83*Math.pow(2,Math.floor(d/7)+[0,2,3,5,7,8,10][((d%7)+7)%7]/12);
+// ---- sound: wind, a distant city, soft wings, a flute and a gong, all made here. off until asked for ----
+// the tune, in steps of F major counted from the D below middle C, so 2 is home. after the city flips it is played upside down
+const TUNE=[[-1,1.1],[2,.85],[3,.8],[4,1.2],[6,2.9]],FLIP=TUNE.map(([d,l])=>[8-d,l]);
+const MORE=[[[2,1],[4,.8],[6,1.2],[7,.8],[6,2.6]],[[4,1],[6,.8],[8,1.1],[9,2.8]],[[6,1.1],[4,.8],[3,.75],[2,1],[6,2.6]],[[2,1.2],[3,.75],[4,1.1],[6,.9],[9,2.8]],[[-1,1],[2,1],[4,1],[3,.7],[2,2.8]],[[7,1],[6,.7],[4,1],[6,1],[8,2.6]]];
+const CAREER=[-5,-3,-1,0,-1,0,2,4,6],tone=d=>146.83*Math.pow(2,Math.floor(d/7)+[0,2,3,5,7,8,10][((d%7)+7)%7]/12);
 const sb=$('sound');let ac=null,au=null,on=false,sT=0,bump=0,lastForm=false,pmx=0,pmy=0,sweep=0,qlo=.3,qhi=.7,qs=.5,LV={wind:.4,gust:0,hum:0,wing:0,cut:900,pan:0,all:1};
 function makeSound(c,out){
   const sr=c.sampleRate,loopOf=(sec,fill)=>{const n=Math.floor(sec*sr),b=c.createBuffer(2,n,sr);fill(b.getChannelData(0),b.getChannelData(1),n);return b};
@@ -409,20 +409,23 @@ function makeSound(c,out){
   chain(play(pink,.55),F('lowpass',420),F('highpass',60),wind,master);chain(play(pink,.83),F('bandpass',640,.7),gust,master);chain(play(pink,.34),F('lowpass',150,.8),F('highpass',38),hum,master);
   const W1=wings(8,120,360,1500),W2=wings(5.3,26,520,2100);chain(play(W1,1),wing);chain(play(W1,.79),wing);const near=G(.55);chain(play(W2,.93),near,wing);chain(wing,F('highpass',220),cut,pan,master);
   // a long, dark room for the reed and the gong to ring in
-  const room=c.createConvolver(),wet=G(.62),dry=G(.6),tune=G(1);room.buffer=loopOf(4.6,(l,r,n)=>{for(const d of[l,r]){let a=0;for(let i=0;i<n;i++){const k=i/n;a+=((R()*2-1)-a)*mix(.5,.07,Math.sqrt(k));d[i]=a*Math.pow(1-k,2.6)*Math.min(1,i/900)}}});
+  const room=c.createConvolver(),wet=G(.62),dry=G(.6),tune=G(1);room.buffer=loopOf(4.6,(l,r,n)=>{for(const d of[l,r]){let a=0;for(let i=0;i<n;i++){const k=i/n;a+=((R()*2-1)-a)*mix(.6,.13,Math.sqrt(k));d[i]=a*Math.pow(1-k,2.6)*Math.min(1,i/900)}}});
   chain(tune,dry,master);chain(tune,room,wet,master);
-  const N1=[0,1,.035,.42,.03,.2,.02,.085,.01,.035],wave1=c.createPeriodicWave(new Float32Array(N1.length),new Float32Array(N1));
+  const N1=[0,1,.36,.15,.06,.025,.01],wave1=c.createPeriodicWave(new Float32Array(N1.length),new Float32Array(N1));
   return{c,master,wind,
-    // one breath: a legato phrase, each note swelling late and letting go early
-    reed(ph,v=1,x=0,t=c.currentTime+.05){const o=c.createOscillator(),lp=F('lowpass',500,.5),e=G(0),p=c.createStereoPanner?c.createStereoPanner():G(1),vb=c.createOscillator(),vd=G(0),air=c.createBufferSource(),af=F('bandpass',900,.8),ag=G(.05);
-      o.setPeriodicWave(wave1);if(p.pan)p.pan.value=x;vb.frequency.value=4.5;chain(vb,vd,o.detune);air.buffer=pink;air.loop=true;chain(o,lp,e,p,tune);chain(air,af,ag,e);let at=t;
-      ph.forEach(([d,l],i)=>{l*=mix(.94,1.1,R());const f=tone(d),last=i===ph.length-1,top=v*(last?.8:mix(.82,1,R()));if(i)o.frequency.setTargetAtTime(f,at,.035);else o.frequency.setValueAtTime(f*.985,at),o.frequency.setTargetAtTime(f,at,.09);
-        e.gain.setTargetAtTime(top*.72,at,i?.09:.22);e.gain.setTargetAtTime(top,at+l*.3,l*.2);e.gain.setTargetAtTime(last?0:top*.4,at+l*(last?.6:.88),last?l*.16:.07);
-        lp.frequency.setTargetAtTime(mix(620,1250,top)+f,at+l*.1,.3);lp.frequency.setTargetAtTime(520+f*.6,at+l*.7,.3);vd.gain.setTargetAtTime(0,at,.05);if(l>1.3)vd.gain.setTargetAtTime(9,at+l*.4,.35);af.frequency.setTargetAtTime(f*3,at,.1);at+=l});
-      const z=at+2;for(const n of[o,vb,air]){n.start(t);n.stop(z)}return at-t},
+    // one breath on an alto flute: a puff of air on each note, a slow swell, and a waver that only arrives once the note is held
+    reed(ph,v=1,x=0,t=c.currentTime+.05){const o=c.createOscillator(),lp=F('lowpass',2300,.4),e=G(0),trem=G(1),p=c.createStereoPanner?c.createStereoPanner():G(1),vb=c.createOscillator(),vp=G(0),va=G(0),air=c.createBufferSource(),af=F('bandpass',900,1.6),ag=G(0),hiss=F('bandpass',2600,.6),hg=G(0);
+      o.setPeriodicWave(wave1);if(p.pan)p.pan.value=x;vb.frequency.value=4.7;chain(vb,vp,o.detune);chain(vb,va,trem.gain);air.buffer=pink;air.loop=true;chain(o,lp,e,trem,p,tune);chain(air,af,ag,trem);chain(air,hiss,hg,trem);let at=t;
+      ph.forEach(([d,l],i)=>{l*=mix(.87,1.02,R());const f=tone(d+7),last=i===ph.length-1,top=v*(last?.82:mix(.8,1,R()))*Math.pow(440/f,.35),puff=!i||R()<.45;
+        if(i)o.frequency.setTargetAtTime(f,at,.022);else o.frequency.setValueAtTime(f*.972,at),o.frequency.setTargetAtTime(f,at,.06);
+        e.gain.setTargetAtTime(top*.6,at+.02,i?.06:.13);e.gain.setTargetAtTime(top,at+l*.25,l*.2);e.gain.setTargetAtTime(last?0:top*.45,at+l*(last?.6:.88),last?l*.17:.06);
+        af.frequency.setTargetAtTime(f,at,.02);ag.gain.setTargetAtTime(top*(puff?2:1.1),at,.02);ag.gain.setTargetAtTime(top*.8,at+.1,.12);ag.gain.setTargetAtTime(last?0:top*.6,at+l*(last?.68:.9),last?l*.2:.06);
+        hg.gain.setTargetAtTime(top*(puff?1:.4),at,.012);hg.gain.setTargetAtTime(top*.24,at+.06,.07);if(last)hg.gain.setTargetAtTime(0,at+l*.7,l*.2);
+        vp.gain.setTargetAtTime(0,at,.05);va.gain.setTargetAtTime(0,at,.05);if(l>1.25){vp.gain.setTargetAtTime(8,at+l*.35,.4);va.gain.setTargetAtTime(.13,at+l*.35,.4)}at+=l});
+      const z=at+2.5;for(const n of[o,vb,air]){n.start(t);n.stop(z)}return at-t},
     // tuned like a church bell, with the minor third inside it. low it is a gong, high it is a chime
     bell(d,v=1,x=0,t=c.currentTime+.01){const f=tone(d),low=f<130,p=c.createStereoPanner?c.createStereoPanner():G(1);if(p.pan)p.pan.value=x;p.connect(tune);
-      for(const[k,a,s]of[[.5,.3,1.2],[1,.8,1],[1.2,.36,.8],[1.5,.2,.6],[2,.42,.5],[2.67,.12,.32],[3.01,.1,.24],[4.1,.05,.14]]){if(!low&&k<1)continue;for(const q of[-1,1]){const o=c.createOscillator(),e=G(0),len=(low?4.2:2.1)*s;o.frequency.value=f*k+q*(low?.22:.35);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*a*.5,t+(low?.05+.05/k:.012));e.gain.setTargetAtTime(0,t+(low?.12:.02),len*.42);chain(o,e,p);o.start(t);o.stop(t+len*3)}}},gust,hum,wing,cut,pan,
+      for(const[k,a,s]of[[.5,.3,1.2],[1,.8,1],[tone(d+2)/f,.36,.8],[1.5,.2,.6],[2,.42,.5],[2.67,.12,.32],[3.01,.1,.24],[4.1,.05,.14]]){if(!low&&k<1)continue;for(const q of[-1,1]){const o=c.createOscillator(),e=G(0),len=(low?4.2:2.1)*s;o.frequency.value=f*k+q*(low?.22:.35);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*a*.5,t+(low?.05+.05/k:.012));e.gain.setTargetAtTime(0,t+(low?.12:.02),len*.42);chain(o,e,p);o.start(t);o.stop(t+len*3)}}},gust,hum,wing,cut,pan,
     flap(v,x=0,t=c.currentTime){const s=c.createBufferSource(),b=F('bandpass',760,.8),e=G(0),p=c.createStereoPanner?c.createStereoPanner():G(1);s.buffer=pink;if(p.pan)p.pan.value=x;b.frequency.setValueAtTime(880,t);b.frequency.exponentialRampToValueAtTime(330,t+.11);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*3,t+.022);e.gain.setTargetAtTime(0,t+.03,.032);chain(s,b,e,p,master);s.start(t,R()*5,.3)},
     set(L,t=c.currentTime){const m=(p,v,k)=>p.setTargetAtTime(v,t,k);m(wind.gain,L.wind*.5,.6);m(gust.gain,L.gust*.4,.7);m(hum.gain,L.hum*.5,.8);m(wing.gain,L.wing*.42,.3);m(cut.frequency,L.cut,.2);if(pan.pan)m(pan.pan,L.pan,.35);m(master.gain,L.all*.3,L.all?.7:.12)}}}
 // what the flock is doing, as levels
@@ -440,17 +443,17 @@ function listen(dt){sT+=dt;const L=LV,film=[...document.querySelectorAll('.case 
   const hush=formed?ease(clamp((mt-1.6)/1.2)):0;L.wind*=1-hush*.45;L.gust*=1-hush*.7;L.hum=down?0:(1-ease(clamp(pan)))*(1-hush*.4);if(page){L.gust*=.4;L.wind*=.7}return L}
 // when to play: the tune as the birds gather, the gong as the word locks, the tune upside down after the flip, then a phrase now and then as the flock sweeps by
 let gap=0,begun=false,locked=false,wasDown=null,wasPage=null,lastM=-1;
-function conduct(a,dt,t){if(LV.all===0||cvOn){gap=0;return}gap+=dt;const go=(ph,v)=>{gap=-a.reed(ph,v,LV.pan*.5,t)};
+function conduct(a,dt,t=a.c.currentTime+.03){if(LV.all===0||cvOn){gap=0;return}gap+=dt;const go=(ph,v)=>{const len=a.reed(ph,v,LV.pan*.5,t),end=ph[ph.length-1];gap=-len;a.bell(end[0]+7,v*.3,-LV.pan*.6,t+len-end[1]*.55);a.bell(end[0]+9,v*.2,LV.pan*.6,t+len-end[1]*.3)};
   if(wasDown===null){wasDown=down;wasPage=page}
-  if(mode==='form'&&!locked&&mt>1.2){locked=true;a.bell(-7,.62,0,t)}if(mode!=='form')locked=false;
+  if(mode==='form'&&!locked&&mt>1.2){locked=true;a.bell(-5,.42,0,t);a.bell(9,.13,.2,t+.12);a.bell(11,.09,-.2,t+.3)}if(mode!=='form')locked=false;
   if(!down&&!panning){if(!begun&&step===0){begun=true;go(TUNE,.3)}wasDown=false;return}
   if(!down)return;begun=false;
-  if(!wasDown){wasDown=true;a.bell(-7,.34,0,t);go(FLIP,.3);return}
+  if(!wasDown){wasDown=true;a.bell(-5,.24,0,t);go(FLIP,.3);return}
   if(page!==wasPage){wasPage=page;if(page)a.bell(11,.13,0,t)}
-  if(gap>(page?18:7)&&(qs>.7||gap>(page?32:14))){let i;do i=Math.floor(R()*MORE.length);while(i===lastM);lastM=i;go(MORE[i],page?.17:.26)}}
+  if(gap>(page?16:5.5)&&(qs>.7||gap>(page?28:11))){let i;do i=Math.floor(R()*MORE.length);while(i===lastM);lastM=i;go(MORE[i],page?.17:.26)}}
 function chime(d,v,x=0){if(on&&au&&ac.state==='running')au.bell(d,v,x)}
 function flapSound(v,x=0){if(on&&au&&ac.state==='running')au.flap(v,x)}
-let sAcc=0;function hear(dt){if(!on||!au)return;sAcc+=dt;if(sAcc<.07)return;au.set(listen(sAcc));conduct(au,sAcc);sAcc=0}
+let sAcc=0;function hear(dt){if(!on||!au)return;sAcc+=dt;if(sAcc<.07)return;const d=sAcc;sAcc=0;try{au.set(listen(d));conduct(au,d)}catch(e){console.error(e)}}
 sb.addEventListener('click',()=>{on=!on;sb.textContent=on?'mute':'sound';sb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
   if(on){if(!ac){ac=new(self.AudioContext||self.webkitAudioContext)();au=makeSound(ac,ac.destination)}ac.resume()}
   else if(au){au.master.gain.cancelScheduledValues(ac.currentTime);au.master.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{if(!on)ac.suspend()},1400)}});
@@ -513,7 +516,7 @@ function rest(dt){const e=em.getBoundingClientRect(),vh=innerHeight;
   const a=at(u),n=at(Math.min(1,u+.012)),slope=k<1?Math.atan2(n[1]-a[1],n[0]-a[0]||1):0,brake=clamp((k-.72)/.28);
   {const ph=(p,k)=>p*mix(9,21,clamp((k-.72)/.28));if(k<1&&Math.floor(ph(pt,k)/TAU)>Math.floor(ph(pt-dt,k0)/TAU))flapSound(mix(.12,.34,k),(a[0]/W-.5)*1.2)}
   if(sit>=1&&!RED){idle+=dt;if(idle>next){idle=0;const c=R();if(c<.62){want=[mix(-.22,.3,R()),mix(.72,1,R())];next=.9+R()*2.6}else if(c<.86){flick=1;next=1+R()*2}else{ruf=1;[0,.07,.14].forEach(d=>setTimeout(flapSound,d*1000,.07));next=2+R()*2.5}}}
-  if(pt>=T&&pt-dt<T){chime(7,.24);chime(11,.1)}const q=1-Math.exp(-dt*16);head[0]+=(want[0]-head[0])*q;head[1]+=(want[1]-head[1])*q;flick=Math.max(0,flick-dt*3.2);ruf=Math.max(0,ruf-dt*1.7);
+  if(pt>=T&&pt-dt<T){chime(9,.22);chime(11,.12)}const q=1-Math.exp(-dt*16);head[0]+=(want[0]-head[0])*q;head[1]+=(want[1]-head[1])*q;flick=Math.max(0,flick-dt*3.2);ruf=Math.max(0,ruf-dt*1.7);
   const settle=pt>T?Math.exp(-(pt-T)*5)*Math.sin((pt-T)*15)*2.2:0;
   sitter(x,a[0],a[1]+settle,mix(slope*.6,-.35,brake)*(1-sit),Math.sin(pt*mix(9,21,brake))*mix(mix(.35,.8,clamp(Math.sin(pt*2.4)+.4)),1,brake)+.15,sit,PS,RED?0:Math.sin(pt*2.3)*.022*sit,Math.sin(flick*Math.PI)*.34+Math.sin(ruf*28)*ruf*.12,ruf*Math.abs(Math.sin(ruf*20))*.16)}
 function sitter(x,px,py,rot,f,sit,s,br,tail,ru){x.save();x.translate(px,py);x.rotate(mix(rot,-.62,sit));x.scale(s,s);const o=1-Math.max(0,sit-ru),A='#c4170c',B='#8f1008';
