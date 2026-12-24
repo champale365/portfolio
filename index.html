@@ -25,7 +25,7 @@ header>a{font:400 20px Literata,Georgia,serif}header nav{display:flex;gap:26px}
 #line{top:15vh;font-weight:250;font-size:clamp(25px,3.1vw,46px)}
 .w{opacity:0;transition:opacity 1.2s}.on .w{opacity:1;transition-delay:calc(var(--i)*.42s)}
 main,.case{position:relative;z-index:1}main{opacity:0;transition:opacity 2s}main.on{opacity:1}
-#turn{width:100vw;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh 24px 0}
+#turn p .w:last-child{color:#b3140b}#turn{width:100vw;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh 24px 0}
 #turn p{margin:0;font:250 clamp(32px,5vw,74px)/1.12 Literata,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
 #turn>span{opacity:0;transition:opacity 1.6s;margin-top:30px;font:300 19px/1.4 Literata,Georgia,serif;color:#3f3f3f}
 main.on #turn>span{opacity:1;transition-delay:3.4s}
@@ -264,7 +264,7 @@ function tick(dt){
   }else if(mt>HOLD+(step===2?.5:0)||(mt>.8&&pv>1.1)){const early=mt<2.4;mode='free';mt=0;if(!early)step++;if(step>=WORDS.length)line.classList.remove('on');wave=0;wo=[X[0],Y[0],Z[0]];
     for(let i=0;i<N;i++){const a=R()*TAU,b=.12+R()*.2;VX[i]+=Math.cos(a)*b;VY[i]+=Math.sin(a)*b*.8;VZ[i]+=(R()-.5)*.3}}
   if(panning){const o=ease(clamp(pan));pan+=dt/PAN;const d=ease(clamp(pan))-o;for(let i=0;i<N;i++)Y[i]-=d*.62;setPan(ease(clamp(pan)));if(pan>=1)land()}
-  if(down)join=Math.min(1,join+dt/1.8);if(down||panning&&pan>.5){soft=Math.min(1,soft+dt/2.6);if(!down)rects=[turnBox()]}
+  if(down)join=Math.min(1,join+dt/1.8);if(down||panning&&pan>.5){soft=Math.min(1,soft+dt/2.6);if(!down)rects=[]}
   if(down)guide(dt);
   if(wave>5.5+Math.sin(time)*1.5&&mode==='free'){wave=0;wo=[X[0],Y[0],Z[0]]}
   form=mode==='form'?mt:0;
@@ -307,7 +307,6 @@ function tick(dt){
 }
 function wire(i,n){const row=i%3,per=n/3,q=(Math.floor(i/3)+.25+S[i]*.5)/per,x=-.02+q*(w+.04);TX[i]=i?x:w*.5;const rr=i?row:1;TY[i]=wireY+rr*.055+sag(rr,TX[i])-.006;TZ[i]=0;DL[i]=0;if(i&&row===1&&Math.abs(x-w/2)<.05)TX[i]=x<w/2?w/2-.05-S[i]*.12:w/2+.05+S[i]*.12}
 const sag=(row,x)=>{const t=(x/w-.5+[-.08,.05,.12][row])*2;return(1-t*t)*[.035,.045,.03][row]};
-function turnBox(){const[b,b2]=[...$('turn').children].map(e=>e.getBoundingClientRect());return[w/2,(b.top+b2.bottom)/2/H,Math.max(b.width,b2.width)/2/H+.02,(b2.bottom-b.top)/2/H+.03,ease(soft)]}
 // the red bird leads: it follows your cursor, or finds its own way to the next project
 function guide(dt){
   const y=scrollY,d=clamp((y-lastY)/H,-.6,.6);lastY=y;if(d)for(let i=0;i<N;i++)Y[i]-=d*(.55+.35*S[i]);
@@ -322,7 +321,7 @@ function guide(dt){
     for(const e of main.querySelectorAll('.proj')){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60){e.classList.remove('near');continue}
       const o=[(b.left+b.width/2)/H,(b.top+b.height/2)/H,b.width/2/H+.012,b.height/2/H+.012];rects.push(o);const a=clamp(1.55-Math.abs(o[1]-.57)/.42);e.classList.toggle('near',a>.62);if(a>bw){bw=a;best=o}}
     for(const e of main.querySelectorAll('[data-quiet]')){const b=e.getBoundingClientRect();const v=clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/H*1.7-.35);q=Math.max(q,v);if(v>.2){const c=e.querySelector('ul')||e;const r=c.getBoundingClientRect(),pd=c===e?W*.14:0;rects.push([(r.left+r.width/2)/H,(Math.max(b.top/H+.08,.1)+Math.min(b.bottom/H,1.2))/2,(r.width/2-(W<700?0:pd))/H+.02,Math.max(.05,(Math.min(b.bottom/H,1.2)-Math.max(b.top/H+.08,.1))/2)])}}
-    const tb=turnBox();if(tb[1]+tb[3]>0)rects.push(tb);
+    
     const c=$('wires').getBoundingClientRect().top/H,cb=$('contact').getBoundingClientRect();wireY=c;pz=cb.top<H*.55?1:0}
   const k=1-Math.exp(-dt*2.2);near+=(ease(clamp(bw))*(1-q)-near)*k;quiet+=(q-quiet)*k;perch=pz?perch+dt:0;vis+=((pz?.03:mix(page?.42:1,W<700?.012:page?.07:.045,q))-vis)*(1-Math.exp(-dt*1.6));spin+=dt*.42;
   if(best){const s=1-Math.exp(-dt*7);for(let i=0;i<4;i++)ring[i]+=(best[i]-ring[i])*s}
