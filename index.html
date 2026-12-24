@@ -19,6 +19,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{
 #sky{z-index:0}#city{z-index:3}#birds{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 header{position:fixed;z-index:5;top:0;left:0;width:100vw;display:flex;justify-content:space-between;align-items:center;padding:4px 5vw;transition:color 1.2s}
 header.dark{color:#f3f3f0}header.dark a:hover{color:#fff}
+#sound{font:inherit;font-size:15px;color:inherit;background:none;border:0;padding:0;margin:0;min-height:44px;min-width:46px;text-align:left;cursor:pointer}#sound:hover{text-decoration:underline}@media(max-width:700px){#sound{position:fixed;right:14px;bottom:14px;min-width:68px;text-align:center;border-radius:22px;background:#ecece9e8;color:#19191a}}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}header a:hover{text-decoration:underline}
 header>a{font:400 20px Literata,Georgia,serif}header nav{display:flex;gap:26px}
 .type{position:fixed;z-index:1;margin:0;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;padding:0 24px;font-family:Literata,Georgia,serif;line-height:1.3}.type.on{opacity:1}
@@ -81,7 +82,7 @@ dl{margin:34px 0 0;padding-top:22px;border-top:1px solid #17171730;display:grid;
 <div class="world" id="sky" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
 <canvas id="birds" aria-hidden="true"></canvas>
 <div class="world" id="city" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
-<header id="top"><a href="#home">David Shih</a><nav aria-label="Main"><a href="#projects">work</a><a href="#about">about</a><a href="#resume">resume</a><a href="#contact">contact</a></nav></header>
+<header id="top"><a href="#home">David Shih</a><nav aria-label="Main"><a href="#projects">work</a><a href="#about">about</a><a href="#resume">resume</a><a href="#contact">contact</a><button id="sound" type="button" aria-label="Turn sound on">sound</button></nav></header>
 <h1 class="sr">David Shih, creative leader and author. Within chaos lives an idea. You just need to see differently.</h1>
 <p id="line" class="type" aria-hidden="true"></p><main id="page">
 <section id="turn"><p>you just need to see differently.</p><span>scroll down. the red bird knows the way.</span></section>
@@ -385,10 +386,80 @@ async function route(){const id=location.hash.slice(1),t=id&&$(id),c=t?.matches(
 function again(){scrollTo({top:0,behavior:'instant'});soft=join=0;down=panning=false;pan=near=quiet=perch=0;vis=1;lead=null;rects=[];mode='free';mt=step=push=0;setPan(0);main.classList.remove('on');line.classList.remove('on');root.classList.add('locked')}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();menu=!!a.closest('header');const h=a.getAttribute('href');if(h==='#plain'){jump($('flight').offsetHeight+$('hang').offsetHeight*.45);return}if(!page&&$(h.slice(1))?.matches('.case')){from=(a.querySelector('img,video')||a).getBoundingClientRect();keep=scrollY}if(location.hash===h)route();else location.hash=h});addEventListener('hashchange',route);
 if(!RED&&'IntersectionObserver'in self){const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});document.querySelectorAll('video[muted]').forEach(v=>o.observe(v))}
+/*snd*/
+// ---- sound: wind, a distant city, soft wings, a low reed and a gong, all made here. off until asked for ----
+// the tune, in steps of a minor scale (0 is the D below middle C). after the city flips it is played upside down
+const TUNE=[[0,1.7],[4,1.4],[5,.9],[4,2.3],[2,3.4]],FLIP=[...TUNE.map(([d,l])=>[7-d,l]),[4,3.2]];
+const MORE=[[[4,1.5],[5,1],[4,1.8],[2,1.4],[0,3.6]],[[2,1.6],[4,1.5],[5,1.1],[4,3.4]],[[7,2],[6,1.1],[4,1.7],[5,1],[4,3.6]],[[4,1.6],[2,1.3],[1,1.5],[0,3.8]],[[0,1.8],[2,1.4],[4,1.6],[3,3.6]],[[4,2.6],[-1,1.4],[0,3.8]]];
+const CAREER=[0,2,4,3,4,5,4,6,7],tone=d=>146.83*Math.pow(2,Math.floor(d/7)+[0,2,3,5,7,8,10][((d%7)+7)%7]/12);
+const sb=$('sound');let ac=null,au=null,on=false,sT=0,bump=0,lastForm=false,pmx=0,pmy=0,sweep=0,qlo=.3,qhi=.7,qs=.5,LV={wind:.4,gust:0,hum:0,wing:0,cut:900,pan:0,all:1};
+function makeSound(c,out){
+  const sr=c.sampleRate,loopOf=(sec,fill)=>{const n=Math.floor(sec*sr),b=c.createBuffer(2,n,sr);fill(b.getChannelData(0),b.getChannelData(1),n);return b};
+  const pink=loopOf(7,(l,r,n)=>{for(const d of[l,r]){const f=Math.floor(sr*.6),t=new Float32Array(n+f);let a=0,b=0,e=0;for(let i=0;i<n+f;i++){const q=R()*2-1;a=.99765*a+q*.099046;b=.963*b+q*.2965164;e=.57*e+q*1.0526913;t[i]=(a+b+e+q*.1848)*.09}for(let i=0;i<n;i++){const k=i/f;d[i]=k<1?t[i]*Math.sqrt(k)+t[n+i]*Math.sqrt(1-k):t[i]}}});
+  // wings: hundreds of birds going by, each a short run of soft beats, so it flutters and never turns to static
+  const wings=(sec,passes,lo,hi)=>loopOf(sec,(l,r,n)=>{for(let p=0;p<passes;p++){const at=R()*n,beats=4+Math.floor(R()*7),hz=9+R()*5,len=Math.floor(sr*(.05+R()*.035)),f=2*Math.sin(Math.PI*(lo+R()*R()*(hi-lo))/sr),amp=.12+Math.pow(R(),3)*.88,x=R(),drift=(R()-.5)*.5;let low=0,band=0;
+      for(let b=0;b<beats;b++){const u=(b+.5)/beats,e=Math.sin(u*Math.PI)*amp*(b&1?.7:1),s0=Math.floor(at+b*sr/hz),px=clamp(x+drift*u),gl=Math.cos(px*Math.PI/2)*e,gr=Math.sin(px*Math.PI/2)*e;
+        for(let i=0;i<len;i++){const k=i/len,v=Math.sin(Math.PI*Math.pow(k,.6));low+=f*band;const high=(R()*2-1)-low-.9*band;band+=f*high;const o=band*v*v,j=(s0+i)%n;l[j]+=o*gl;r[j]+=o*gr}}}
+    let s=0;for(let i=0;i<n;i+=7)s+=l[i]*l[i]+r[i]*r[i];const k=.1/Math.sqrt(s/(n/7*2));for(let i=0;i<n;i++){l[i]*=k;r[i]*=k}});
+  const G=v=>{const g=c.createGain();g.gain.value=v;return g},F=(t,f,q=.6)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b};
+  const play=(buf,rate)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate;s.start(0,R()*buf.duration);return s};
+  const chain=(...a)=>a.reduce((p,q)=>(p.connect(q),q));
+  const master=G(0),lim=c.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=5;chain(master,lim,out);
+  const wind=G(0),gust=G(0),hum=G(0),wing=G(0),cut=F('lowpass',900,.4),pan=c.createStereoPanner?c.createStereoPanner():G(1);
+  chain(play(pink,.55),F('lowpass',420),F('highpass',60),wind,master);chain(play(pink,.83),F('bandpass',640,.7),gust,master);chain(play(pink,.34),F('lowpass',150,.8),F('highpass',38),hum,master);
+  const W1=wings(8,120,360,1500),W2=wings(5.3,26,520,2100);chain(play(W1,1),wing);chain(play(W1,.79),wing);const near=G(.55);chain(play(W2,.93),near,wing);chain(wing,F('highpass',220),cut,pan,master);
+  // a long, dark room for the reed and the gong to ring in
+  const room=c.createConvolver(),wet=G(.62),dry=G(.6),tune=G(1);room.buffer=loopOf(4.6,(l,r,n)=>{for(const d of[l,r]){let a=0;for(let i=0;i<n;i++){const k=i/n;a+=((R()*2-1)-a)*mix(.5,.07,Math.sqrt(k));d[i]=a*Math.pow(1-k,2.6)*Math.min(1,i/900)}}});
+  chain(tune,dry,master);chain(tune,room,wet,master);
+  const N1=[0,1,.035,.42,.03,.2,.02,.085,.01,.035],wave1=c.createPeriodicWave(new Float32Array(N1.length),new Float32Array(N1));
+  return{c,master,wind,
+    // one breath: a legato phrase, each note swelling late and letting go early
+    reed(ph,v=1,x=0,t=c.currentTime+.05){const o=c.createOscillator(),lp=F('lowpass',500,.5),e=G(0),p=c.createStereoPanner?c.createStereoPanner():G(1),vb=c.createOscillator(),vd=G(0),air=c.createBufferSource(),af=F('bandpass',900,.8),ag=G(.05);
+      o.setPeriodicWave(wave1);if(p.pan)p.pan.value=x;vb.frequency.value=4.5;chain(vb,vd,o.detune);air.buffer=pink;air.loop=true;chain(o,lp,e,p,tune);chain(air,af,ag,e);let at=t;
+      ph.forEach(([d,l],i)=>{l*=mix(.94,1.1,R());const f=tone(d),last=i===ph.length-1,top=v*(last?.8:mix(.82,1,R()));if(i)o.frequency.setTargetAtTime(f,at,.035);else o.frequency.setValueAtTime(f*.985,at),o.frequency.setTargetAtTime(f,at,.09);
+        e.gain.setTargetAtTime(top*.72,at,i?.09:.22);e.gain.setTargetAtTime(top,at+l*.3,l*.2);e.gain.setTargetAtTime(last?0:top*.4,at+l*(last?.6:.88),last?l*.16:.07);
+        lp.frequency.setTargetAtTime(mix(620,1250,top)+f,at+l*.1,.3);lp.frequency.setTargetAtTime(520+f*.6,at+l*.7,.3);vd.gain.setTargetAtTime(0,at,.05);if(l>1.3)vd.gain.setTargetAtTime(9,at+l*.4,.35);af.frequency.setTargetAtTime(f*3,at,.1);at+=l});
+      const z=at+2;for(const n of[o,vb,air]){n.start(t);n.stop(z)}return at-t},
+    // tuned like a church bell, with the minor third inside it. low it is a gong, high it is a chime
+    bell(d,v=1,x=0,t=c.currentTime+.01){const f=tone(d),low=f<130,p=c.createStereoPanner?c.createStereoPanner():G(1);if(p.pan)p.pan.value=x;p.connect(tune);
+      for(const[k,a,s]of[[.5,.3,1.2],[1,.8,1],[1.2,.36,.8],[1.5,.2,.6],[2,.42,.5],[2.67,.12,.32],[3.01,.1,.24],[4.1,.05,.14]]){if(!low&&k<1)continue;for(const q of[-1,1]){const o=c.createOscillator(),e=G(0),len=(low?4.2:2.1)*s;o.frequency.value=f*k+q*(low?.22:.35);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*a*.5,t+(low?.05+.05/k:.012));e.gain.setTargetAtTime(0,t+(low?.12:.02),len*.42);chain(o,e,p);o.start(t);o.stop(t+len*3)}}},gust,hum,wing,cut,pan,
+    flap(v,x=0,t=c.currentTime){const s=c.createBufferSource(),b=F('bandpass',760,.8),e=G(0),p=c.createStereoPanner?c.createStereoPanner():G(1);s.buffer=pink;if(p.pan)p.pan.value=x;b.frequency.setValueAtTime(880,t);b.frequency.exponentialRampToValueAtTime(330,t+.11);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*3,t+.022);e.gain.setTargetAtTime(0,t+.03,.032);chain(s,b,e,p,master);s.start(t,R()*5,.3)},
+    set(L,t=c.currentTime){const m=(p,v,k)=>p.setTargetAtTime(v,t,k);m(wind.gain,L.wind*.5,.6);m(gust.gain,L.gust*.4,.7);m(hum.gain,L.hum*.5,.8);m(wing.gain,L.wing*.42,.3);m(cut.frequency,L.cut,.2);if(pan.pan)m(pan.pan,L.pan,.35);m(master.gain,L.all*.3,L.all?.7:.12)}}}
+// what the flock is doing, as levels
+function listen(dt){sT+=dt;const L=LV,film=[...document.querySelectorAll('.case video')].some(v=>!v.paused&&!v.muted&&!v.ended),air=.5+.5*Math.sin(sT*.23)*Math.sin(sT*.097+1);
+  L.all=film?0:1;L.gust=.25+air*.55;L.wind=.6+air*.25;
+  if(cvOn){const p=travel?cam/travel:0,below=scrollY>$('flight').offsetHeight-cvh*.5;L.wing=0;L.hum=below?0:.4;L.gust+=energy*.35;L.wind=below?.45:.8;if(below)L.gust*=.4;L.pan=0;return L}
+  let mx=0,sx=0,sy=0,my=0,v=0,n=0;for(let i=1;i<N;i+=67){mx+=X[i];my+=Y[i];sx+=X[i]*X[i];sy+=Y[i]*Y[i];v+=Math.hypot(VX[i],VY[i],VZ[i]);n++}mx/=n;my/=n;v/=n;const sd=Math.sqrt(Math.max(0,sx/n-mx*mx+sy/n-my*my));
+  const formed=mode==='form';if(formed!==lastForm){bump=formed?1:.8;lastForm=formed}bump=Math.max(0,bump-dt/(formed?1.9:1.4));
+  const go=Math.min(1.5,Math.hypot(mx-pmx,my-pmy)/(dt||.07));pmx=mx;pmy=my;sweep+=(go-sweep)*(1-Math.exp(-dt*3));
+  // stretch whatever the flock is doing to fill the range, so there are always swells and lulls
+  const raw=-Math.log(sd+.03)*.6+Math.log(.06+sweep)*.45;if(sT<.3)qlo=raw-.3,qhi=raw+.3;qlo=Math.min(raw,qlo+dt*.03);qhi=Math.max(raw,qhi-dt*.03);qs+=(clamp((raw-qlo)/Math.max(.16,qhi-qlo))-qs)*(1-Math.exp(-dt*2.2));
+  let q=clamp((v-.03)/.15)*mix(.14,1,Math.pow(qs,1.4))*mix(.5,1,formed?1:.5+.5*Math.sin(sT*.42+2*Math.sin(sT*.17)))*(1+bump*.6);if(!down&&!panning)q=Math.max(q,formed?mix(.75,1.05,clamp(mt/1.4)):.4+.3*clamp(mt/1.6));if(formed&&mt>1.6)q*=1-ease(clamp((mt-1.6)/1.2))*.93;
+  if(down)q*=mix(.35,.8,vis)*(1-.92*clamp(perch));if(page)q*=.35;
+  L.wing=clamp(q,0,1.2);L.cut=mix(420,1250,clamp(q));L.pan=clamp((mx/w-.5)*1.7,-.75,.75);
+  const hush=formed?ease(clamp((mt-1.6)/1.2)):0;L.wind*=1-hush*.45;L.gust*=1-hush*.7;L.hum=down?0:(1-ease(clamp(pan)))*(1-hush*.4);if(page){L.gust*=.4;L.wind*=.7}return L}
+// when to play: the tune as the birds gather, the gong as the word locks, the tune upside down after the flip, then a phrase now and then as the flock sweeps by
+let gap=0,begun=false,locked=false,wasDown=null,wasPage=null,lastM=-1;
+function conduct(a,dt,t){if(LV.all===0||cvOn){gap=0;return}gap+=dt;const go=(ph,v)=>{gap=-a.reed(ph,v,LV.pan*.5,t)};
+  if(wasDown===null){wasDown=down;wasPage=page}
+  if(mode==='form'&&!locked&&mt>1.2){locked=true;a.bell(-7,.62,0,t)}if(mode!=='form')locked=false;
+  if(!down&&!panning){if(!begun&&step===0){begun=true;go(TUNE,.3)}wasDown=false;return}
+  if(!down)return;begun=false;
+  if(!wasDown){wasDown=true;a.bell(-7,.34,0,t);go(FLIP,.3);return}
+  if(page!==wasPage){wasPage=page;if(page)a.bell(11,.13,0,t)}
+  if(gap>(page?18:7)&&(qs>.7||gap>(page?32:14))){let i;do i=Math.floor(R()*MORE.length);while(i===lastM);lastM=i;go(MORE[i],page?.17:.26)}}
+function chime(d,v,x=0){if(on&&au&&ac.state==='running')au.bell(d,v,x)}
+function flapSound(v,x=0){if(on&&au&&ac.state==='running')au.flap(v,x)}
+let sAcc=0;function hear(dt){if(!on||!au)return;sAcc+=dt;if(sAcc<.07)return;au.set(listen(sAcc));conduct(au,sAcc);sAcc=0}
+sb.addEventListener('click',()=>{on=!on;sb.textContent=on?'mute':'sound';sb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
+  if(on){if(!ac){ac=new(self.AudioContext||self.webkitAudioContext)();au=makeSound(ac,ac.destination)}ac.resume()}
+  else if(au){au.master.gain.cancelScheduledValues(ac.currentTime);au.master.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{if(!on)ac.suspend()},1400)}});
+document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
+/*/snd*/
 /*cv*/
 // the resume: one red bird crosses the city, 1998 to today, and lands
 const cv2=$('resume'),stage=$('stage'),strip=$('strip'),fc=stage.firstChild,fg=fc.getContext('2d'),stops=[...cv2.querySelectorAll('.stop')],hang=$('hang'),RISE=[.2,.36,.15,.3,.2,.38,.17,.31,.15];
-let cvOn=false,cam=0,travel=0,pts=[],Lx=0,Ly=0,fh=0,fw=0,tile,ft=0,flap=0,energy=0,fold2=0,cvKeep=0,cvh=0;
+let rung=-1,cvOn=false,cam=0,travel=0,pts=[],Lx=0,Ly=0,fh=0,fw=0,tile,ft=0,flap=0,energy=0,fold2=0,cvKeep=0,cvh=0;
 function cvLayout(){const small=W<700;cvh=stage.clientHeight;const h=cvh,D2=Math.min(devicePixelRatio||1,2),gap=small?W*.86:Math.max(430,W*.4);
   fc.width=W*D2;fc.height=h*D2;fh=h*(small?.38:.52);fw=fh*1680/720;
   tile=document.createElement('canvas');tile.width=fw*D2;tile.height=fh*D2;tile.getContext('2d').drawImage(city,0,325,1680,395,0,tile.height*325/720,tile.width,tile.height*395/720);
@@ -409,6 +480,7 @@ function fly(dt){
   const p=travel?cam/travel:0,sp=Math.abs(cam-was)/(dt||.016)/W;energy+=(clamp(sp*2.2)-energy)*(1-Math.exp(-dt*3));
   const land=p>.997;fold2+=((land?1:0)-fold2)*(1-Math.exp(-dt*(land?5:9)));
   const sway=(1-fold2)*(RED?0:1)*clamp((1-p)*25),wx=mix(cam+W*mix(.14,.4,clamp(p*5)),Lx,ease(clamp((p-.8)/.2)))+Math.sin(ft*.7)*W*.012*sway,wy=way(wx)+(Math.sin(ft*1.5)*5+Math.sin(ft*.6)*7)*sway;
+  {let i=0;for(const e of stops)if(wx>e._x+e.offsetWidth*.3)i++;if(i!==rung){if(rung>=0&&i>0&&scrollY<max+cvh*.5)chime(7+CAREER[i>rung?i-1:i],.2,((wx-cam)/W-.5)*.9);rung=i}}
   strip.style.transform=`translate3d(${-cam}px,0,0)`;$('air').style.transform=`translate3d(${-W*.28*p}px,0,0)`;
   for(const e of stops)e.style.opacity=ease(clamp((cam+W*(W<700?1:.96)-e._x)/(W*(W<700?.42:.24))));
   $('top').classList.toggle('dark',$('flight').getBoundingClientRect().bottom<78);
@@ -419,7 +491,7 @@ function fly(dt){
   // a pencil line, wherever the bird has been
   x.strokeStyle='#19191b';x.lineWidth=1;x.globalAlpha=.42;x.beginPath();const end=wx-cam-20*(1-fold2);const dy=wy-way(wx);for(let q=-10;q<end+8;q+=8){const u=Math.min(q,end);x.lineTo(u,way(u+cam)+dy*ease(clamp(1-(end-u)/150)))}x.stroke();x.globalAlpha=1;
   skyline(x,cam,h);
-  const gl=.5+.5*Math.sin(ft*.55),am=Math.max(energy,gl>.62?.75:.12);flap+=dt*(6.5+energy*7);bird(x,wx-cam,wy-fold2*9,Math.atan2(way(wx+30)-way(wx-30),60)*.55*(1-fold2),RED?.3:Math.sin(flap)*mix(.22,1,am)+.18,fold2,clamp(h/760,.85,1.35)*(W<700?.95:1.15))}
+  const gl=.5+.5*Math.sin(ft*.55),am=Math.max(energy,gl>.62?.75:.12);{const f0=Math.floor(flap/TAU);flap+=dt*(6.5+energy*7);if(Math.floor(flap/TAU)>f0&&fold2<.5)flapSound(.1+am*.22,((wx-cam)/W-.5)*1.2)}bird(x,wx-cam,wy-fold2*9,Math.atan2(way(wx+30)-way(wx-30),60)*.55*(1-fold2),RED?.3:Math.sin(flap)*mix(.22,1,am)+.18,fold2,clamp(h/760,.85,1.35)*(W<700?.95:1.15))}
 function bird(x,px,py,rot,f,sit,s){x.save();x.translate(px,py);x.rotate(mix(rot,-.62,sit));x.scale(s,s);
   const wing=(f,c,k)=>{const o=1-sit,ty=mix(-2,-f*31*k,o)+sit*5,tx=mix(-23,-7-(1-Math.abs(f))*9,o);x.fillStyle=c;x.beginPath();x.moveTo(8,-2);x.bezierCurveTo(6,-2+(ty)*.45,tx+9,ty*.86,tx,ty);x.bezierCurveTo(tx+1,ty*.6,-8,ty*.25,-9,1);x.closePath();x.fill()};
   wing(f*.92+.08,'#8f1008',.86);
@@ -435,12 +507,13 @@ function rest(dt){const e=em.getBoundingClientRect(),vh=innerHeight;
   if(pt<0){if(e.top<vh*.86&&e.bottom>0){if(PW!==W)placePerch();pt=RED?9:0;head=[0,1];want=[0,1];next=1.6;idle=0}else return}
   if(e.top>vh*2){pt=-1;pg.clearRect(0,0,W,PH);return}
   if(e.bottom<0||e.top>vh+80)return;pt+=dt;
-  const T=3.1,k=clamp(pt/T),u=1-Math.pow(1-k,1.75),sit=ease(clamp((pt-T+.35)/.5)),x=pg;x.clearRect(0,0,W,PH);
+  const T=3.1,k0=clamp((pt-dt)/T),k=clamp(pt/T),u=1-Math.pow(1-k,1.75),sit=ease(clamp((pt-T+.35)/.5)),x=pg;x.clearRect(0,0,W,PH);
   // down in one long curve from the upper left, a small rise, then the landing
   const fx=PX-3.5*PS,fy=PY-11.7*PS,sx=PX-Math.max(W*.36,260),sy=-30,at=u=>[mix(sx,fx,u),mix(sy,fy,1-Math.pow(1-u,1.12))-Math.sin(clamp((u-.72)/.28)*Math.PI)*16*PS];
   const a=at(u),n=at(Math.min(1,u+.012)),slope=k<1?Math.atan2(n[1]-a[1],n[0]-a[0]||1):0,brake=clamp((k-.72)/.28);
-  if(sit>=1&&!RED){idle+=dt;if(idle>next){idle=0;const c=R();if(c<.62){want=[mix(-.22,.3,R()),mix(.72,1,R())];next=.9+R()*2.6}else if(c<.86){flick=1;next=1+R()*2}else{ruf=1;next=2+R()*2.5}}}
-  const q=1-Math.exp(-dt*16);head[0]+=(want[0]-head[0])*q;head[1]+=(want[1]-head[1])*q;flick=Math.max(0,flick-dt*3.2);ruf=Math.max(0,ruf-dt*1.7);
+  {const ph=(p,k)=>p*mix(9,21,clamp((k-.72)/.28));if(k<1&&Math.floor(ph(pt,k)/TAU)>Math.floor(ph(pt-dt,k0)/TAU))flapSound(mix(.12,.34,k),(a[0]/W-.5)*1.2)}
+  if(sit>=1&&!RED){idle+=dt;if(idle>next){idle=0;const c=R();if(c<.62){want=[mix(-.22,.3,R()),mix(.72,1,R())];next=.9+R()*2.6}else if(c<.86){flick=1;next=1+R()*2}else{ruf=1;[0,.07,.14].forEach(d=>setTimeout(flapSound,d*1000,.07));next=2+R()*2.5}}}
+  if(pt>=T&&pt-dt<T){chime(7,.24);chime(11,.1)}const q=1-Math.exp(-dt*16);head[0]+=(want[0]-head[0])*q;head[1]+=(want[1]-head[1])*q;flick=Math.max(0,flick-dt*3.2);ruf=Math.max(0,ruf-dt*1.7);
   const settle=pt>T?Math.exp(-(pt-T)*5)*Math.sin((pt-T)*15)*2.2:0;
   sitter(x,a[0],a[1]+settle,mix(slope*.6,-.35,brake)*(1-sit),Math.sin(pt*mix(9,21,brake))*mix(mix(.35,.8,clamp(Math.sin(pt*2.4)+.4)),1,brake)+.15,sit,PS,RED?0:Math.sin(pt*2.3)*.022*sit,Math.sin(flick*Math.PI)*.34+Math.sin(ruf*28)*ruf*.12,ruf*Math.abs(Math.sin(ruf*20))*.16)}
 function sitter(x,px,py,rot,f,sit,s,br,tail,ru){x.save();x.translate(px,py);x.rotate(mix(rot,-.62,sit));x.scale(s,s);const o=1-Math.max(0,sit-ru),A='#c4170c',B='#8f1008';
@@ -451,13 +524,13 @@ function sitter(x,px,py,rot,f,sit,s,br,tail,ru){x.save();x.translate(px,py);x.ro
   x.save();x.scale(1,1+br*2);x.beginPath();x.moveTo(14,-4.6);x.quadraticCurveTo(12,-5.4,10,-5.2);x.bezierCurveTo(2,-5.4,-8,-3.4,-15,-1);x.lineTo(-13,2.6);x.bezierCurveTo(-4,6.4,6,6,12,2);x.quadraticCurveTo(15,.4,15,-2);x.closePath();x.fill();x.restore();
   x.save();x.translate(11.5,-1.6);x.rotate(sit*.55+head[0]*sit);const t=mix(1,head[1],sit);x.beginPath();x.arc(0,0,4,0,7);x.fill();x.beginPath();x.moveTo(1.5*t,-3.6);x.quadraticCurveTo(5*t,-2.6,8.6*t,.2);x.quadraticCurveTo(4*t,1.6,1*t,3.6);x.closePath();x.fill();x.restore();
   wing(f,A,1);if(sit>.5){x.globalAlpha=(sit-.5)*2*(1-ru*3);x.strokeStyle=B;x.lineWidth=.9;x.beginPath();x.moveTo(6,-1);x.quadraticCurveTo(-6,5,-20,2.6);x.stroke()}x.restore()}
-function openCv(){cvKeep=scrollY;cvOn=true;root.classList.add('incv');cv2.hidden=false;jump(0);cvLayout();jump(0);cam=fold2=energy=0;pt=-1;placePerch();fly(.016);document.title='Resume, David Shih'}
+function openCv(){cvKeep=scrollY;cvOn=true;root.classList.add('incv');cv2.hidden=false;jump(0);cvLayout();jump(0);cam=fold2=energy=0;pt=-1;rung=0;placePerch();fly(.016);document.title='Resume, David Shih'}
 function closeCv(){cvOn=false;root.classList.remove('incv');cv2.hidden=true;setPan(1)}
 /*/cv*/
-let prev=0,rz;function loop(n){const dt=Math.min(.04,(n-prev)/1000||.016);prev=n;if(!self.HOLD&&cvOn)fly(dt);else if(!self.HOLD){tick(RED?dt*.35:dt);draw()}requestAnimationFrame(loop)}
+let prev=0,rz;function loop(n){const dt=Math.min(.04,(n-prev)/1000||.016);prev=n;if(!self.HOLD&&cvOn)fly(dt);else if(!self.HOLD){tick(RED?dt*.35:dt);draw()}hear(dt);requestAnimationFrame(loop)}
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W===innerWidth&&Math.abs(H-innerHeight)<90)return;const o=w;setup();if(cvOn)cvLayout();for(let i=0;i<N;i++)X[i]*=w/o;if(mode==='form')begin(WORDS[step])},200)});
 (async()=>{city=await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src='media/city.webp'});try{await document.fonts.load('560 300px Literata')}catch{}
 setup();for(let i=0;i<240;i++)tick(1/60);warm=false;time+=R()*200*0;mt=0;step=0;mode='free';root.classList.add('locked');words(line,LEAD);{const t=$('turn').firstChild;words(t,t.textContent)}setPan(0);if(location.hash&&location.hash!=='#home')route();
-self.T={run(s){const n=Math.round(s*60);for(let i=0;i<n;i++)tick(1/60);draw()},get s(){return{mode,step,mt:+mt.toFixed(1),down,near:+near.toFixed(2),vis:+vis.toFixed(2),y:scrollY}},drop,get pan(){return pan},move(x,y,k=20){for(let i=0;i<k;i++){moved({clientX:(x+Math.sin(i*.4)*.08)*W,clientY:(y+Math.cos(i*.4)*.08)*H});tick(1/60)}draw()},cost(){const a=performance.now();for(let i=0;i<30;i++)tick(1/60);const b=performance.now();for(let i=0;i<30;i++)draw();return[(b-a)/30,(performance.now()-b)/30]}};requestAnimationFrame(loop)})();
+self.T={makeSound,listen,conduct,run(s){const n=Math.round(s*60);for(let i=0;i<n;i++)tick(1/60);draw()},get s(){return{mode,step,mt:+mt.toFixed(1),down,near:+near.toFixed(2),vis:+vis.toFixed(2),y:scrollY}},drop,get pan(){return pan},move(x,y,k=20){for(let i=0;i<k;i++){moved({clientX:(x+Math.sin(i*.4)*.08)*W,clientY:(y+Math.cos(i*.4)*.08)*H});tick(1/60)}draw()},cost(){const a=performance.now();for(let i=0;i<30;i++)tick(1/60);const b=performance.now();for(let i=0;i<30;i++)draw();return[(b-a)/30,(performance.now()-b)/30]}};requestAnimationFrame(loop)})();
 }
 </script></body></html>
