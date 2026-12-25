@@ -33,7 +33,7 @@ main.on #turn>span{opacity:1;transition-delay:3.4s}
 #projects{padding:8vh 0 20vh}
 .proj{display:block;width:min(44vw,680px);margin:0 0 46vh 13vw;text-decoration:none}.proj:nth-child(even){margin-left:auto;margin-right:12vw;width:min(38vw,600px)}.proj:nth-child(3n){width:min(50vw,780px)}
 .proj img,.proj video{display:block;width:100%;height:auto;filter:grayscale(1) contrast(.94) brightness(1.04);transition:filter 1.6s}.proj.near img,.proj.near video,.proj:hover img,.proj:hover video,.proj:focus-visible img{filter:none}
-.proj b{display:block;margin-top:16px;font:300 30px/1.2 Literata,Georgia,serif}.proj span{color:#3f3f3f;font-size:16px;line-height:1.45;display:block;margin-top:4px}
+.proj b{display:block;margin-top:16px;font:300 30px/1.2 Literata,Georgia,serif}.proj span{color:#111;font-size:17px;font-weight:500;text-wrap:balance;line-height:1.45;display:block;margin-top:4px}
 section.read{padding:10vh 14vw 14vh}
 h2{font:250 clamp(34px,4.4vw,58px)/1.12 Literata,Georgia,serif;margin:0 0 36px;letter-spacing:-.01em;text-wrap:balance}
 #work ul{list-style:none;margin:0;padding:0}#work li{border-top:1px solid #17171738}#work li:last-child{border-bottom:1px solid #17171738}
@@ -320,7 +320,7 @@ function guide(dt){
         if(e.matches('.copy,.stats'))q=Math.max(q,clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/Math.min(H,b.height)*1.6-.55))}}
     q*=1-bw*.5}else{
     for(const e of main.querySelectorAll('.proj')){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60){e.classList.remove('near');continue}
-      const o=[(b.left+b.width/2)/H,(b.top+b.height/2)/H,b.width/2/H+.012,b.height/2/H+.012];rects.push(o);const a=clamp(1.55-Math.abs(o[1]-.57)/.42);e.classList.toggle('near',a>.62);if(a>bw){bw=a;best=o}}
+      const f=e.firstElementChild.getBoundingClientRect(),o=[(f.left+f.width/2)/H,(f.top+f.height/2)/H,f.width/2/H+.012,f.height/2/H+.012];rects.push(o);const a=clamp(1.55-Math.abs(o[1]-.57)/.42);e.classList.toggle('near',a>.62);if(a>bw){bw=a;best=o}}
     for(const e of main.querySelectorAll('[data-quiet]')){const b=e.getBoundingClientRect();const v=clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/H*1.7-.35);q=Math.max(q,v);if(v>.2){const c=e.querySelector('ul')||e;const r=c.getBoundingClientRect(),pd=c===e?W*.14:0;rects.push([(r.left+r.width/2)/H,(Math.max(b.top/H+.08,.1)+Math.min(b.bottom/H,1.2))/2,(r.width/2-(W<700?0:pd))/H+.02,Math.max(.05,(Math.min(b.bottom/H,1.2)-Math.max(b.top/H+.08,.1))/2)])}}
     
     const c=$('wires').getBoundingClientRect().top/H,cb=$('contact').getBoundingClientRect();wireY=c;pz=cb.top<H*.55?1:0}
