@@ -16,7 +16,7 @@ body{margin:0;color:#1b1b1b;font:500 17px/1.6 "Inter Tight",system-ui,sans-serif
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#b8160d}:focus-visible{outline:2px solid #b8160d;outline-offset:4px}
 /* two worlds, one above the other: the city, and the same city hanging below it */
 .world{position:fixed;left:0;top:0;width:100%;height:200vh;height:200lvh;pointer-events:none}.world canvas{position:absolute;left:0;width:100%;height:50%;display:block}.world canvas+canvas{top:calc(50% - 1px);transform:scaleY(-1)}
-#sky{z-index:0}#city{z-index:3}#birds{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#sky{z-index:0}#city{z-index:3}#birds{position:fixed;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}.folding #birds{z-index:2}
 header{position:fixed;z-index:5;top:0;left:0;width:100vw;display:flex;justify-content:space-between;align-items:center;padding:4px 5vw;transition:color 1.2s}
 header.dark{color:#f3f3f0}header.dark a:hover{color:#fff}
 #sound{font:inherit;font-size:15px;color:inherit;background:none;border:0;padding:0;margin:0;min-height:44px;min-width:46px;text-align:left;cursor:pointer}#sound:hover{text-decoration:underline}@media(max-width:700px){#sound{position:fixed;right:14px;bottom:14px;min-width:68px;text-align:center;border-radius:22px;background:#ecece9e8;color:#19191a}}
@@ -25,7 +25,7 @@ header>a{font:400 20px Literata,Georgia,serif}header nav{display:flex;gap:26px}
 .type{position:fixed;z-index:1;margin:0;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;padding:0 24px;font-family:Literata,Georgia,serif;line-height:1.3}.type.on{opacity:1}
 #line{top:15vh;font-weight:250;font-size:clamp(25px,3.1vw,46px)}
 .w{opacity:0;transition:opacity 1.2s}.on .w{opacity:1;transition-delay:calc(var(--i)*.42s)}
-main,.case{position:relative;z-index:1}main{opacity:0;transition:opacity 2s}main.on{opacity:1}
+main,.case{position:relative;z-index:2}.folding main,.folding .case{z-index:1}main{opacity:0;transition:opacity 2s}main.on{opacity:1}
 #turn p .w:last-child{color:#b3140b}#turn{width:100vw;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh 24px 0}
 #turn p{margin:0;font:250 clamp(32px,5vw,74px)/1.12 Literata,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
 #turn>span{opacity:0;transition:opacity 1.6s;margin-top:30px;font:300 19px/1.4 Literata,Georgia,serif;color:#3f3f3f}
@@ -46,7 +46,7 @@ h2{font:250 clamp(34px,4.4vw,58px)/1.12 Literata,Georgia,serif;margin:0 0 36px;l
 #mail{display:inline-block;font:250 clamp(26px,4.4vw,60px)/1.2 Literata,Georgia,serif;text-decoration:none;padding:8px 0}
 .links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}#contact .links{justify-content:center}.links a{display:inline-flex;align-items:center;min-height:44px}
 .incase main{display:none}
-#sheet{position:fixed;inset:0;z-index:1;background:#fff}#sheet i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#0000 32.9%,#00000014 33.3%,#0000 37%,#0000 66.2%,#00000014 66.7%,#0000 70%),linear-gradient(#0000 49.6%,#00000012 50%,#0000 54%)}
+#sheet{position:fixed;inset:0;z-index:0;background:#fff}.folding #sheet{z-index:1}#sheet i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#0000 32.9%,#00000014 33.3%,#0000 37%,#0000 66.2%,#00000014 66.7%,#0000 70%),linear-gradient(#0000 49.6%,#00000012 50%,#0000 54%)}
 .case{padding:0 0 12vh}.case[hidden]{display:none}
 .head{min-height:78vh;min-height:78svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18vh 24px 4vh}
 .head h1{margin:0;font:250 clamp(44px,6.6vw,104px)/1.04 Literata,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}.head p{margin:22px 0 0;font:300 clamp(20px,1.9vw,27px)/1.4 Literata,Georgia,serif;color:#4b4b4b;max-width:30ch;text-wrap:balance}
@@ -208,8 +208,9 @@ let soft=0,join=0,warm=true,pan=0,panning=false,down=false,lead=null,near=0,ring
 let W,H,D,w,N,sky,city,X,Y,Z,VX,VY,VZ,U,S,TX,TY,TZ,DL,DK,time=0,mode='free',mt=0,step=0,form=0,sinceTouch=99,still=0,ptr=null,pv=0,shapes={},wave=9,wo=[0,0,0];
 // everything is measured in screen heights: y 0..1, x 0..w, z about -.4 (near) to .4 (far)
 const CS=.075;let gx,gy,gz,gn,gvx,gvy,gvz;
+let CH=0;
 function setup(){
-  D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;w=W/H;cv.width=W*D;cv.height=H*D;
+  D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;w=W/H;CH=Math.max(H+(W<700?130:0),Math.round($('sky').offsetHeight/2)||0);cv.width=W*D;cv.height=CH*D;cv.style.height=CH+'px';
   const n=W<700?5200:13500;
   if(n!==N){N=n;[X,Y,Z,VX,VY,VZ,U,S,TX,TY,TZ,DL,DK]=Array.from({length:13},()=>new Float32Array(N));
     for(let i=0;i<N;i++){U[i]=R();S[i]=R();const a=R()*TAU;X[i]=w*(.5+(R()-.5)*.7);Y[i]=.4+(R()-.5)*.35;Z[i]=(R()-.5)*.5;VX[i]=Math.cos(a)*.25;VY[i]=Math.sin(a)*.12}}
@@ -316,12 +317,11 @@ function guide(dt){
     for(const e of page.children){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60)continue;
       if(e.matches('.m')){const t=(e.querySelector('figcaption')||e).getBoundingClientRect(),y0=Math.max(b.top/H,.1),y1=Math.min(b.bottom/H,1.05),o=[(b.left+b.width/2)/H,(b.top+b.height/2)/H,b.width/2/H+.012,b.height/2/H+.012];rects.push(o);
         const a=clamp((y1-y0)/Math.min(.62,b.height/H)*1.5-.5);if(a>bw){bw=a;best=[o[0],(y0+y1)/2,o[2],Math.min(o[3],(y1-y0)/2)]}}
-      else{const c=e.matches('.head')?e.firstChild.getBoundingClientRect():b,d=e.matches('.head')?e.lastChild.getBoundingClientRect():b,l=Math.min(c.left,d.left),r=Math.max(c.right,d.right);rects.push([(l+r)/2/H,(c.top+d.bottom)/2/H,(r-l)/2/H+.03,(d.bottom-c.top)/2/H+.03]);
-        if(e.matches('.copy,.stats'))q=Math.max(q,clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/Math.min(H,b.height)*1.6-.55))}}
+      else if(e.matches('.copy,.stats'))q=Math.max(q,clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/Math.min(H,b.height)*1.6-.55))}
     q*=1-bw*.5}else{
     for(const e of main.querySelectorAll('.proj')){const b=e.getBoundingClientRect();if(b.bottom<-60||b.top>H+60){e.classList.remove('near');continue}
       const f=e.firstElementChild.getBoundingClientRect(),o=[(f.left+f.width/2)/H,(f.top+f.height/2)/H,f.width/2/H+.012,f.height/2/H+.012];rects.push(o);const a=clamp(1.55-Math.abs(o[1]-.57)/.42);e.classList.toggle('near',a>.62);if(a>bw){bw=a;best=o}}
-    for(const e of main.querySelectorAll('[data-quiet]')){const b=e.getBoundingClientRect();const v=clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/H*1.7-.35);q=Math.max(q,v);if(v>.2){const c=e.querySelector('ul')||e;const r=c.getBoundingClientRect(),pd=c===e?W*.14:0;rects.push([(r.left+r.width/2)/H,(Math.max(b.top/H+.08,.1)+Math.min(b.bottom/H,1.2))/2,(r.width/2-(W<700?0:pd))/H+.02,Math.max(.05,(Math.min(b.bottom/H,1.2)-Math.max(b.top/H+.08,.1))/2)])}}
+    for(const e of main.querySelectorAll('[data-quiet]')){const b=e.getBoundingClientRect();const v=clamp((Math.min(b.bottom,H)-Math.max(b.top,0))/H*1.7-.35);q=Math.max(q,v);}
     
     const c=$('wires').getBoundingClientRect().top/H,cb=$('contact').getBoundingClientRect();wireY=c;pz=cb.top<H*.55?1:0}
   const k=1-Math.exp(-dt*2.2);near+=(ease(clamp(bw))*(1-q)-near)*k;quiet+=(q-quiet)*k;perch=pz?perch+dt:0;vis+=((pz?.03:mix(page?.42:1,W<700?.012:page?.07:.045,q))-vis)*(1-Math.exp(-dt*1.6));spin+=dt*.42;
@@ -336,7 +336,7 @@ function drop(){if(panning||down)return;panning=true;mode='free';line.classList.
 function land(){line.classList.remove('on');panning=false;down=true;pan=1;setPan(1);lead=lead||[X[0],Y[0]];lastY=scrollY;main.classList.add('on');root.classList.remove('locked')}
 const B=8,paths=[];
 function draw(){
-  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.lineJoin='round';g.lineCap='round';
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,CH);g.lineJoin='round';g.lineCap='round';
   for(let b=0;b<B;b++)paths[b]=new Path2D;
   const unit=clamp(H/760,.72,1.5);let red=null;const NP=perch?Math.min(N>>1,Math.round(W/8)*3):0,NV=Math.max(N*vis,NP);
   if(perch||wireY<1.2&&down&&wireY>-.2&&!page){g.strokeStyle='#19191b';g.globalAlpha=.75;g.lineWidth=1.2;for(let r=0;r<3;r++){g.beginPath();for(let x=-.02;x<=w+.04;x+=.03)g.lineTo(x*H,(wireY+r*.055+sag(r,x))*H);g.stroke()}g.globalAlpha=1}
@@ -345,8 +345,8 @@ function draw(){
     // wingtip, body, wingtip
     const ex=-dy*s*1.25,ey=dx*s*.75-fl*s*.55,ix=dy*s*1.25,iy=-dx*s*.75-fl*s*.55;
     if(i===0){red=[x,y,ex,ey,ix,iy,dx,dy];continue}
-    // birds pass behind pictures and words, never across them
-    if((down||soft>0)&&i>=NP){let hid=false;for(const o of rects)if(((o[4]??1)>=1||U[i]*.98+.01<o[4])&&Math.abs(x/H-o[0])<o[2]-.004-S[i]*.012&&Math.abs(y/H-o[1])<o[3]-.004-S[i]*.012){hid=true;break}if(hid)continue}
+    // words and pictures sit in front of the birds; only while a page unfolds must they be kept off the pictures by hand
+    if(folding&&i>=NP){let hid=false;for(const o of rects)if(((o[4]??1)>=1||U[i]*.98+.01<o[4])&&Math.abs(x/H-o[0])<o[2]-.004-S[i]*.012&&Math.abs(y/H-o[1])<o[3]-.004-S[i]*.012){hid=true;break}if(hid)continue}
     if(i<NP&&perch>U[i]*1.6+1.7){const q=paths[7],h=unit*(4+S[i]*2.4);q.moveTo(x-unit*.4,y);q.lineTo(x+unit*.4,y-h);q.lineTo(x-unit*1.1,y-h*.5);q.lineTo(x-unit*.9,y+h*.35);continue}
     const q=paths[clamp((p-.72)*7+DK[i]*3+settle*3.2|0,0,B-1)];q.moveTo(x+ex-dx*s*.5,y+ey-dy*s*.5);q.lineTo(x+dx*s*.45,y+dy*s*.45);q.lineTo(x+ix-dx*s*.5,y+iy-dy*s*.5)}
   g.strokeStyle='#19191b';for(let b=0;b<B;b++){g.globalAlpha=.34+b*.09;g.lineWidth=unit*(.75+b*.13);g.stroke(paths[b])}
@@ -362,9 +362,10 @@ addEventListener('keydown',e=>{if(!down&&(e.key==='ArrowDown'||e.key==='PageDown
 // a project unfolds from its picture into a white page, and folds back into it
 const sheet=$('sheet');let from=null,keep=null,turn=0,menu=false;
 const inset=b=>`inset(${Math.max(0,b.top)}px ${Math.max(0,innerWidth-b.right)}px ${Math.max(0,innerHeight-b.bottom)}px ${Math.max(0,b.left)}px)`;
-function fold(b,open){const a=inset(b),m=`inset(${Math.max(0,b.top)}px 0px ${Math.max(0,innerHeight-b.bottom)}px 0px)`,k=open?[a,m,'inset(0px)']:['inset(0px)',m,a],e='cubic-bezier(.6,0,.2,1)';
+let folding=0;
+function fold(b,open){folding++;root.classList.add('folding');const a=inset(b),m=`inset(${Math.max(0,b.top)}px 0px ${Math.max(0,innerHeight-b.bottom)}px 0px)`,k=open?[a,m,'inset(0px)']:['inset(0px)',m,a],e='cubic-bezier(.6,0,.2,1)';
   sheet.firstChild.animate(open?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:0},{opacity:1,offset:.3},{opacity:1}],{duration:open?1700:1200,fill:'forwards'});
-  return sheet.animate(k.map((c,i)=>({clipPath:c,easing:e,offset:i/2})),{duration:open?1700:1200,fill:'both'}).finished}
+  return sheet.animate(k.map((c,i)=>({clipPath:c,easing:e,offset:i/2})),{duration:open?1700:1200,fill:'both'}).finished.finally(()=>{if(!--folding)root.classList.remove('folding')})}
 function jump(y){scrollTo({top:y,behavior:'instant'});lastY=scrollY}
 async function route(){const id=location.hash.slice(1),t=id&&$(id),c=t?.matches('.case')?t:null,me=++turn,viaMenu=menu;menu=false;
   if(id&&id!=='home'&&t&&!down){soft=join=1;panning=true;land()}
