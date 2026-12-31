@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smiles by Vlad</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cosmetic dentistry, by introduction only. A parody by David V. Shih.">
+<meta name="theme-color" content="#0b0806">
+<link rel="canonical" href="https://www.davidvshih.com/vlad/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.davidvshih.com/vlad/">
+<meta property="og:title" content="Smiles by Vlad"><meta property="og:description" content="Cosmetic dentistry, by introduction only.">
+<meta property="og:image" content="https://www.davidvshih.com/vlad/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--night:#0b0806;--ivory:#ece3d6;--dim:#b3a797;--side:clamp(26px,6.5vw,120px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ivory);color-scheme:dark;font:400 19px/1.5 "Bodoni Moda","Bodoni 72",Didot,serif;font-optical-sizing:auto;overflow-x:clip}
+p,h1{margin:0;font-weight:400}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:8px}
+.fall{height:520vh;height:520svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pic{position:absolute;--s:128vh;--s:128svh;width:var(--s);height:var(--s);right:0;top:-10vh;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34%);mask:linear-gradient(90deg,transparent 4%,#000 34%);transform-origin:53% 39%;animation:arrive 4.5s cubic-bezier(.3,.4,.2,1) both}
+.pic img{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.pic img,#bite,.dusk{visibility:var(--v,visible)}
+/* the sun goes down. the light leaves the mouth last */
+.dusk{position:absolute;inset:-2px;background:radial-gradient(ellipse 100% 76% at 53% 39%,rgba(11,8,6,var(--c,0)) 0,rgba(11,8,6,var(--c,0)) calc(var(--r,150)*.02%),var(--night) calc(var(--r,150)*1%))}
+.words{position:absolute;left:var(--side);bottom:clamp(44px,9vh,96px);opacity:var(--w,1);animation:show 3s ease 1.6s both}
+h1{font-optical-sizing:none;font-variation-settings:"opsz" 40;font-size:clamp(84px,9.4vw,168px);line-height:.9;letter-spacing:-.03em;margin-left:-.03em}
+.words p{margin-top:1.5em;text-wrap:balance}.words a{display:inline-block;margin-top:1.1em;padding:10px 0}
+.zoom{position:absolute;inset:0;transform:scale(calc(1 + var(--p,0)*.55));transform-origin:53% 39%}
+#bite{position:absolute;left:31.8%;top:32.6%;width:25%;height:14.8%}
+.cities{position:absolute;left:var(--side);top:34px;color:var(--dim);display:flex;gap:1.7em;font-size:.9em;opacity:var(--w,1);animation:show 3s ease 2.6s both}
+.line{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 30px;opacity:0;visibility:hidden;font-size:clamp(30px,3.1vw,54px);line-height:1.2;letter-spacing:-.01em;font-optical-sizing:none;font-variation-settings:"opsz" 24;text-wrap:balance;margin:0}
+.last{position:relative;height:560vh;height:560svh;margin-top:-100vh;margin-top:-100svh}
+.last a{display:inline-block;margin-top:1.7em;padding:12px;font-size:19px;letter-spacing:0;font-optical-sizing:auto;font-variation-settings:normal}
+.fine{position:relative;padding:0 28px 34px;text-align:center;font-size:15px;color:var(--dim);text-wrap:balance}
+:focus-visible{outline:1px solid var(--ivory);outline-offset:6px}
+@keyframes arrive{from{opacity:0}}@keyframes show{from{opacity:0}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .cities{color:var(--ivory);top:26px}
+ .pic{--s:112vh;--s:112svh;right:auto;left:calc(50vw - var(--s)*.51);top:-7vh;-webkit-mask:none;mask:none}
+ .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,.88) 2%,rgba(11,8,6,.5) 11%,transparent 27%,transparent 50%,rgba(11,8,6,.93) 82%)}
+ .words{right:var(--side);bottom:34px}h1{font-size:clamp(84px,25vw,190px)}.words p{margin-top:1.2em}.words a{margin-top:.7em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="fall" id="fall"><div class="stage">
+<div class="pic" id="pic"><div class="zoom"><img src="img/mouth-1200.webp" srcset="img/mouth-1200.webp 1200w, img/mouth-2000.webp 2000w" sizes="(max-width:760px) 112vh, 128vh" alt="A woman’s open mouth and jaw in hard evening light. As you scroll, two of her teeth grow into fangs."><canvas id="bite" width="500" height="296" aria-hidden="true"></canvas><div class="dusk"></div></div></div>
+<p class="cities"><span>London</span><span>Paris</span><span>Bran</span></p>
+<div class="words"><h1>Vlad</h1><p>Cosmetic dentistry, by introduction only.</p><a href="#" id="ask">Request an introduction</a></div>
+</div></main>
+<section class="last" id="last"><div class="stage">
+<p class="line"><span>He sees one patient a night.</span></p>
+<p class="line"><span>His work has never needed replacing.</span></p>
+<p class="line"><span>In private practice since 1476.</span></p>
+<div class="line"><div><p>You’ll have to invite him in.</p><a href="#" id="invite">Invite him in</a></div></div>
+</div></section>
+<p class="fine">A parody by <a href="https://davidvshih.com/">David V. Shih</a>. Vlad is not a licensed dentist.</p>
+<script>
+{
+const $=s=>document.querySelector(s),r=document.documentElement.style,sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+// Between the two photographs: twenty-one small pictures of the same corner of her mouth, laid over the first as you scroll.
+const c=$('#bite'),g=c.getContext('2d'),N=20,CW=500,CH=296;let fr=null,was=-1;
+const bite=v=>{if(!fr||v===was)return;was=v;const f=v*N,i=Math.min(N-1,Math.floor(f)),b=f-i;g.clearRect(0,0,CW,CH);if(v<=0)return;const d=(n,a)=>{g.globalAlpha=a;g.drawImage(fr,n%7*CW,Math.floor(n/7)*CH,CW,CH,0,0,CW,CH)};d(i,1);if(b>.004)d(i+1,b);g.globalAlpha=1};
+{const m=new Image;m.onload=()=>{fr=m;go()};m.src='img/bite.webp'}
+let now=-1,raf=0;const tick=()=>{raf=0;const f=$('#fall'),want=Math.min(1,Math.max(0,scrollY/(f.offsetHeight-innerHeight)));now=now<0?want:now+(want-now)*.14;if(Math.abs(want-now)<.0005)now=want;
+  const p=now,k=sm(.38,.88,p);r.setProperty('--p',p.toFixed(4));r.setProperty('--r',(150*Math.pow(.060,k)).toFixed(2));r.setProperty('--c',sm(.86,.94,p).toFixed(3));r.setProperty('--v',p>.945?'hidden':'visible');r.setProperty('--w',(1-sm(.01,.10,p)).toFixed(3));bite(Math.min(1,Math.max(0,(p-.09)/.40)));$('.words').style.visibility=p>.1?'hidden':'';
+  if(now!==want)go();ends()};
+// four lines in the dark, one at a time. the last one stays
+const end=[...document.querySelectorAll('.line')],ends=()=>{const e=$('#last'),q=(scrollY-e.offsetTop)/(e.offsetHeight-innerHeight)*4;end.forEach((n,i)=>{const o=sm(i+.06,i+.34,q)*(i<3?1-sm(i+.72,i+.96,q):1);n.style.opacity=o.toFixed(3);n.style.visibility=o>.02?'visible':'hidden'})};
+const go=()=>{raf=raf||requestAnimationFrame(tick)};addEventListener('scroll',()=>{go();ends()},{passive:true});addEventListener('resize',()=>go());tick();
+$('#invite').onclick=e=>{e.preventDefault();e.currentTarget.textContent='He’s on his way'};
+$('#ask').onclick=e=>{e.preventDefault();e.currentTarget.textContent='He’ll find you'};
+}
+</script>
+</body>
+</html>
